@@ -23,6 +23,10 @@ NODES = (
 CAP_WARN, CAP_CRIT = 80.0, 70.0
 TEMP_WARN, TEMP_CRIT = 40.0, 45.0
 CYCLES_WARN = 800
+BATTERY_HEALTH_PAGE_HINT = (
+    "For the manufacturer's own figure, check the phone's battery health page if it has one "
+    "(ColorOS / realme UI: Settings > Battery > Battery health; Samsung: Settings > Battery > "
+    "Battery information, or the Samsung Members app).")
 
 
 def sysfs_read_cmd(supplies=SUPPLIES, nodes=NODES) -> str:
@@ -266,6 +270,21 @@ class BatteryCheck(Check):
         ctype = sysfs.get("battery", {}).get("charge_type")
         if ctype:
             metrics.append(Metric("Charge type", ctype, source="sysfs charge_type"))
+        # ColorOS / OPLUS extra block in dumpsys battery
+        chg_v = voltage_to_v(ds.get("charger voltage"))
+        if chg_v:
+            metrics.append(Metric("Charger input voltage", chg_v, "V", source="dumpsys battery (OPLUS)"))
+        cur = to_float(ds.get("battery current"))
+        if cur is not None:
+            note = ""
+            if status and status.lower() == "charging" and cur < 0:
+                note = "negative = charging on this device"
+            elif status and status.lower() == "discharging" and cur > 0:
+                note = "positive = discharging on this device"
+            metrics.append(Metric("Battery current (instant)", round(cur), "mA",
+                                  source="dumpsys battery (OPLUS)" + (f"; {note}" if note else "")))
+        if "chargefastcharger" in ds:
+            metrics.append(Metric("Fast charging active", ds["chargefastcharger"], source="dumpsys battery (OPLUS)"))
         value = f"{status or '?'}" + (f" via {', '.join(plugged)}" if plugged else "")
         if plugged and status and status.lower() == "discharging":
             return self.result("charging", title, Status.WARNING, value=value, kind=Kind.HARDWARE,
@@ -289,13 +308,13 @@ class BatteryCheck(Check):
                 why = "This phone does not expose battery capacity to ADB without root."
             r = self.unknown("capacity", title, why)
             r.metrics = metrics
-            r.recommendation = ("Check the phone's own battery health page if it has one (e.g. Settings > Battery > "
-                                "Battery health).")
+            r.recommendation = BATTERY_HEALTH_PAGE_HINT
             return r
         metrics.insert(0, Metric("Estimated remaining capacity", pct, "%", ">= 80 %"))
         details = f"Source: {source} (confidence: {conf})."
         if conf == "low":
-            details += " Android's learned capacity is a rough estimate and can be off by several percent."
+            details += (" Android's learned capacity is a rough estimate and can be off by several percent. "
+                        + BATTERY_HEALTH_PAGE_HINT)
         if pct < CAP_CRIT:
             st, rec = Status.CRITICAL, ("The battery has lost a lot of its capacity. Replacing it will restore "
                                         "battery life and reduce unexpected shutdowns.")
@@ -311,7 +330,11 @@ class BatteryCheck(Check):
         cycles, src = find_cycles(sysfs, bstats, ds)
         title = "Charge cycles"
         if cycles is None:
-            return self.unknown("cycles", title, "Cycle count is not exposed on this device.")
+            why = "Cycle count is not exposed on this device."
+            if not sysfs:
+                why = ("The phone's security policy (SELinux) blocks the battery files in "
+                       "/sys/class/power_supply, where the cycle count is kept. It needs root on this device.")
+            return self.unknown("cycles", title, why)
         m = [Metric("Charge cycles", cycles, "", f"< {CYCLES_WARN}", source=src)]
         if cycles >= CYCLES_WARN:
             return self.result("cycles", title, Status.WARNING, value=cycles, metrics=m,

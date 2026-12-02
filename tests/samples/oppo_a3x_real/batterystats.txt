@@ -1,0 +1,6 @@
+  Estimated battery capacity: 5100 mAh
+  Last learned battery capacity: 4327 mAh
+  Min learned battery capacity: 4281 mAh
+  Max learned battery capacity: 4327 mAh
+    Proc kworker/u16:2-page_recycle_stats_coll:
+      Service com.google.firebase.sessions.SessionLifecycleService:

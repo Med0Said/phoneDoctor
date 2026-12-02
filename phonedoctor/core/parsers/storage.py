@@ -101,11 +101,15 @@ def parse_diskstats(text: str) -> dict:
 
 
 def parse_sm_volumes(text: str) -> list[dict]:
-    """`sm list-volumes all` -> [{'id','state','uuid'}]."""
+    """`sm list-volumes all` -> [{'id','state','uuid'}].
+
+    Lines look like `private mounted null`, `emulated;0 mounted null`,
+    `public:179,65 mounted 3A2B-1C4D`.
+    """
     vols = []
     for line in (text or "").splitlines():
         parts = line.split()
-        if len(parts) >= 2 and ":" in parts[0]:
+        if len(parts) >= 2 and re.match(r"^(private|emulated|public|stub)\b", parts[0]):
             vols.append({
                 "id": parts[0],
                 "state": parts[1],

@@ -44,7 +44,9 @@
   table.metrics { width: 100%; border-collapse: collapse; font-size: .88rem; margin-top: 6px; }
   table.metrics th, table.metrics td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
   table.metrics th { color: var(--muted); font-weight: 600; }
-  table.metrics td.src { color: var(--muted); font-size: .8rem; overflow-wrap: anywhere; }
+  table.metrics td { overflow-wrap: anywhere; }
+  table.metrics td.src { color: var(--muted); font-size: .8rem; }
+  @media (max-width: 600px) { table.metrics .src, table.metrics th.src { display: none; } }
   .rec { background: #f0f6ff; border-radius: 8px; padding: 6px 10px; margin-top: 6px; font-size: .92rem; }
   details { margin-top: 6px; }
   details summary { cursor: pointer; color: var(--muted); font-size: .85rem; }
@@ -150,7 +152,7 @@
         {% if r.details %}<p class="muted">{{ r.details }}</p>{% endif %}
         {% if r.metrics %}
         <table class="metrics">
-          <tr><th>Measurement</th><th>Value</th><th>Normal range</th><th>Source</th></tr>
+          <tr><th>Measurement</th><th>Value</th><th>Normal range</th><th class="src">Source</th></tr>
           {% for m in r.metrics %}
           <tr><td>{{ m.label }}</td><td>{{ m.display() }}</td><td>{{ m.normal or "–" }}</td><td class="src">{{ m.source }}</td></tr>
           {% endfor %}

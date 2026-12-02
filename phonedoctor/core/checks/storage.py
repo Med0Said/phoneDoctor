@@ -56,7 +56,9 @@ class StorageCheck(Check):
         ]
         cats = ds.get("sizes", {})
         for name in ("App", "App Data", "App Cache", "Photos", "Videos", "Audio", "Downloads", "System", "Other"):
-            if name in cats and cats[name] >= 0:
+            # Some builds report a "System" figure larger than the whole partition
+            # (it counts the full chip); values that cannot fit are dropped.
+            if name in cats and 0 <= cats[name] <= total:
                 metrics.append(Metric(f"{name}", human_bytes(cats[name]), source="dumpsys diskstats"))
         value = f"{human_bytes(avail)} free of {human_bytes(total)}"
         if free_pct < FREE_CRIT_PCT or avail < FREE_CRIT_BYTES:

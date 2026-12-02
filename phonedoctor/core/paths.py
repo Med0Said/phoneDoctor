@@ -18,7 +18,9 @@ def app_data_dir() -> Path:
         base = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share")
         d = base / "phonedoctor"
     d.mkdir(parents=True, exist_ok=True)
-    return d
+    # Microsoft Store Python silently redirects AppData writes into its package
+    # folder; realpath() returns the location other programs (Explorer) can see.
+    return Path(os.path.realpath(d))
 
 
 def logs_dir() -> Path:

@@ -1,0 +1,32 @@
+Current OPLUS Battery Service state:
+  Charger voltage : 4770
+  Battery current : -424
+  ChargerTechnology: 0
+  ChargeFastCharger: false
+  PlugType: 2
+  UpdatesStopped: false
+  UsbHwStatus: 0
+  BatteryHwStatus: -2147483648
+  HwStatusIsSet: 1
+  BatteryIcStatus: -2147483648
+  IcStatusIsSet: 1
+
+  mUsbStatus: 0
+  PhoneTemp: 260
+  ThermalFeatureOn: true
+Current Battery Service state:
+  AC powered: false
+  USB powered: true
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 0
+  Max charging voltage: 0
+  Charge counter: 1398000
+  status: 2
+  health: 2
+  present: true
+  level: 33
+  scale: 100
+  voltage: 3885
+  temperature: 255
+  technology: Li-ion

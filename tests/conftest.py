@@ -13,7 +13,7 @@ from phonedoctor.core.adb import CommandResult, DeviceDisconnected  # noqa: E402
 from phonedoctor.core.checks.base import ScanContext, ScanOptions  # noqa: E402
 
 SAMPLES = Path(__file__).parent / "samples"
-VENDORS = ["pixel", "samsung", "xiaomi", "oppo"]
+VENDORS = ["pixel", "samsung", "xiaomi", "oppo", "oppo_a3x_real"]
 
 
 def sample(vendor: str, name: str) -> str:

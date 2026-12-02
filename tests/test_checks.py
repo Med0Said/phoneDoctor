@@ -145,3 +145,39 @@ def test_readonly_data_is_critical(make_ctx):
     ctx = make_ctx("oppo", extra={"cat /proc/mounts": "/dev/block/dm-45 /data f2fs ro,seclabel 0 0\n"})
     r = by_id(StorageCheck().run(ctx))
     assert r["storage.health"].status == Status.CRITICAL
+
+
+# ---------------------------------------------------------------- real capture: OPPO A3x (ColorOS 14)
+# Captured from a real phone. power_supply is empty because SELinux blocks every node.
+
+def test_real_oppo_a3x_identity(make_ctx):
+    ctx = make_ctx("oppo_a3x_real")
+    r = by_id(DeviceInfoCheck().run(ctx))
+    assert r["device.identity"].value == "OPPO A3x"
+    assert ctx.cache["device_summary"]["vendor_ui"] == "ColorOS 14.0"
+    assert r["device.bootloader"].value == "Locked"
+
+
+def test_real_oppo_a3x_battery(make_ctx):
+    r = by_id(BatteryCheck().run(make_ctx("oppo_a3x_real")))
+    cap = r["battery.capacity"]
+    assert cap.status == Status.OK and cap.value == "85% of original"   # 4327 / 5100 learned
+    assert "confidence: low" in cap.details
+    assert r["battery.cycles"].status == Status.UNKNOWN
+    assert "SELinux" in r["battery.cycles"].details
+    assert r["battery.temperature"].value == "25.5 °C"
+    m = {x.label: x for x in r["battery.charging"].metrics}
+    # OPLUS block: charging current is reported negative on this phone
+    assert m["Battery current (instant)"].value == -424
+    assert "negative = charging" in m["Battery current (instant)"].source
+    assert m["Charger input voltage"].value == 4.77
+    assert "battery.overridden" not in r
+
+
+def test_real_oppo_a3x_storage(make_ctx):
+    r = by_id(StorageCheck().run(make_ctx("oppo_a3x_real")))
+    assert r["storage.internal"].status == Status.OK
+    assert r["storage.sdcard"].value == "No SD card"
+    labels = [m.label for m in r["storage.internal"].metrics]
+    assert "System" not in labels          # 119 GB "System" > partition size: dropped
+    assert r["storage.apps"].status == Status.OK
