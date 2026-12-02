@@ -227,8 +227,8 @@ don't rely on it); mark root-only checks with `requires_root = True`.
 ## Packaging (Windows)
 
 ```powershell
-.uild.ps1             # dist\PhoneDoctor\PhoneDoctor.exe (folder build, ~565 MB, mostly Qt WebEngine)
-.uild.ps1 -BundleAdb  # also downloads Google's platform-tools and bundles adb
+.\build.ps1             # dist\PhoneDoctor\PhoneDoctor.exe (folder build, ~565 MB, mostly Qt WebEngine)
+.\build.ps1 -BundleAdb  # also downloads Google's platform-tools and bundles adb
 ```
 
 `phonedoctor.spec` also builds on macOS (`.app`) and Linux with `pyinstaller phonedoctor.spec`;
