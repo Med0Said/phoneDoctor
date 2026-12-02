@@ -66,6 +66,27 @@ class FakeDevice:
             return pk
         if cmd.startswith("service call iphonesubinfo"):
             return sample("adb", "service_call_imei.txt")
+        # ---- stage 2
+        if cmd.startswith("settings get "):
+            key = cmd[len("settings get "):]
+            for line in s("settings.txt").splitlines():
+                if line.startswith(key + "="):
+                    return line.split("=", 1)[1] + "\n"
+            return "null\n"
+        stage2 = [
+            ("cat /proc/meminfo", "meminfo.txt"), ("for c in /sys/devices/system/cpu", "cpu.txt"),
+            ("for z in /sys/class/thermal", "thermal_zones.txt"), ("dumpsys thermalservice", "thermalservice.txt"),
+            ("cat /proc/loadavg", "loadavg.txt"), ("dumpsys display", "display.txt"), ("wm size", "wm.txt"),
+            ("dumpsys power", "power.txt"), ("dumpsys sensorservice", "sensorservice.txt"),
+            ("pm list features", "features.txt"), ("dumpsys wifi", "wifi.txt"),
+            ("dumpsys bluetooth_manager", "bluetooth.txt"), ("dumpsys telephony.registry", "telephony.txt"),
+            ("dumpsys nfc", "nfc.txt"), ("dumpsys location", "location.txt"), ("dumpsys usb", "usb.txt"),
+            ("dumpsys media.camera", "camera.txt"), ("dumpsys media.audio_policy", "audio_policy.txt"),
+            ("logcat ", "logcat.txt"),
+        ]
+        for prefix, name in stage2:
+            if cmd.startswith(prefix):
+                return s(name)
         return ""
 
     def shell(self, cmd: str, timeout=None) -> CommandResult:

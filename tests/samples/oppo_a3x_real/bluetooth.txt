@@ -1,0 +1,8 @@
+Bluetooth Status
+  enabled: false
+  state: OFF
+  address: <mac>
+  name: OPPO A3x
+
+Enable log:
+  10-31 02:51:19.782  Enabled  due to APPLICATION_REQUEST by android

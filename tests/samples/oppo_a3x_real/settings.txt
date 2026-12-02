@@ -1,0 +1,5 @@
+system screen_brightness=27
+system screen_brightness_mode=1
+system screen_off_timeout=120000
+global airplane_mode_on=0
+secure location_mode=0

@@ -62,3 +62,4 @@
 [ro.soc.manufacturer]: [QTI]
 [ro.soc.model]: [SM6115]
 [ro.vendor.oplus.market.name]: [OPPO A3x]
+[gsm.sim.state]: [LOADED,LOADED]

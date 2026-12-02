@@ -33,6 +33,16 @@ WEIGHTS: dict[str, float] = {
     "device.root": 1.0,
     "device.bootloader": 1.0,
     "device.android": 0.5,
+    "memory.thermal": 2.0,
+    "memory.ram": 1.0,
+    "display.errors": 1.0,
+    "sensors.missing": 3.0,
+    "camera_audio.cameras": 3.0,
+    "camera_audio.audio": 3.0,
+    "camera_audio.camera_errors": 1.0,
+    "camera_audio.audio_errors": 1.0,
+    "connectivity.mobile": 2.0,
+    "connectivity.wifi": 1.5,
 }
 
 

@@ -3,13 +3,23 @@ from __future__ import annotations
 
 from .base import Check, ScanContext, ScanOptions
 from .battery import BatteryCheck
+from .camera_audio import CameraAudioCheck
+from .connectivity import ConnectivityCheck
 from .device_info import DeviceInfoCheck
+from .display import DisplayCheck
+from .memory_cpu import MemoryCpuCheck
+from .sensors import SensorsCheck
 from .storage import StorageCheck
 
 ALL_CHECKS: list[type[Check]] = [
     DeviceInfoCheck,
     BatteryCheck,
     StorageCheck,
+    MemoryCpuCheck,
+    DisplayCheck,
+    SensorsCheck,
+    ConnectivityCheck,
+    CameraAudioCheck,
 ]
 
 

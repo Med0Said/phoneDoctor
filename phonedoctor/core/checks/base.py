@@ -7,6 +7,7 @@ from typing import Any, Callable
 
 from ..adb import CommandResult, Device
 from ..models import CheckResult, Kind, Status
+from ..redact import redact
 
 log = logging.getLogger(__name__)
 
@@ -32,18 +33,48 @@ class ScanContext:
     # raw outputs of the check currently running: {command: stdout}
     current_raw: dict[str, str] = field(default_factory=dict)
 
-    def shell(self, cmd: str, timeout: float | None = None) -> CommandResult:
+    def shell(self, cmd: str, timeout: float | None = None, private: bool = False) -> CommandResult:
+        """Run a read-only command. private=True strips personal identifiers
+        (MAC, IP, SSID, coordinates, cell IDs) from the copy kept as raw data."""
         r = self.device.shell(cmd, timeout=timeout)
         text = r.stdout if not r.timed_out else f"[timed out after {r.duration:.0f}s]\n{r.stdout}"
         if r.returncode not in (0, -1) and r.stderr.strip():
             text += f"\n[stderr rc={r.returncode}] {r.stderr.strip()}"
+        if private:
+            text = redact(text)
         self.current_raw[cmd] = text[:RAW_LIMIT]
         return r
 
-    def shell_text(self, cmd: str, timeout: float | None = None) -> str:
+    def shell_text(self, cmd: str, timeout: float | None = None, private: bool = False) -> str:
         """stdout of a command ('' on failure / timeout)."""
-        r = self.shell(cmd, timeout)
+        r = self.shell(cmd, timeout, private)
         return "" if r.timed_out else r.stdout
+
+    def features(self) -> set[str]:
+        """Hardware/software features the phone declares (`pm list features`)."""
+        def load() -> set[str]:
+            out = self.shell_text("pm list features", timeout=30)
+            return {ln.split(":", 1)[1].split("=")[0].strip()
+                    for ln in out.splitlines() if ln.startswith("feature:")}
+        return self.cached("features", load)
+
+    def logcat(self):
+        """Recent logcat (main/system/crash), parsed once and shared by all checks.
+
+        The full log is never stored in the scan (it can hold personal data);
+        checks keep only the matching evidence lines, redacted.
+        """
+        from ..parsers.logcat import parse_logcat
+
+        def load():
+            n = 100_000 if self.options.full else 30_000
+            r = self.device.shell(f"logcat -d -b main,system,crash -v threadtime -t {n}", timeout=90)
+            return parse_logcat("" if r.timed_out else r.stdout)
+        return self.cached("logcat", load)
+
+    def settings(self, namespace: str, key: str) -> str | None:
+        v = self.shell_text(f"settings get {namespace} {key}").strip()
+        return None if v in ("", "null") else v
 
     def cached(self, key: str, fn: Callable[[], Any]) -> Any:
         if key not in self.cache:

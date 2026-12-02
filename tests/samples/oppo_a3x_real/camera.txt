@@ -1,0 +1,34 @@
+Number of camera devices: 2
+Number of normal camera devices: 2
+--
+== Camera device 0 dynamic info: ==
+  Device 0 is closed, no client instance
+== Camera device 1 dynamic info: ==
+  Device 1 is closed, no client instance
+--
+      android.flash.info.available (50000): byte[1]
+        [TRUE ]
+--
+      android.lens.facing (80005): byte[1]
+        [BACK ]
+--
+      android.sensor.info.pixelArraySize (f0006): int32[2]
+        [3264 2448 ]
+--
+      android.info.supportedHardwareLevel (150000): byte[1]
+        [3 ]
+--
+      android.flash.info.available (50000): byte[1]
+        [FALSE ]
+--
+      android.lens.facing (80005): byte[1]
+        [FRONT ]
+--
+      android.sensor.info.pixelArraySize (f0006): int32[2]
+        [2592 1944 ]
+--
+      android.info.supportedHardwareLevel (150000): byte[1]
+        [3 ]
+--
+== Camera error traces (0): ==
+  No camera traces collected.

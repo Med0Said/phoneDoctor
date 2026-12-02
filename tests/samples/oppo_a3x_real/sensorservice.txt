@@ -1,0 +1,578 @@
+Captured at: 22:40:16.802
+Sensor Device:
+Total 24 h/w sensors, 24 running 0 disabled clients:
+0x00000052) active-count = 1; sampling_period(ms) = {66.7}, selected = 66.67 ms; batching_period(ms) = {0.0}, selected = 0.00 ms
+0x000000ac) active-count = 1; sampling_period(ms) = {1.0}, selected = 1.00 ms; batching_period(ms) = {0.0}, selected = 0.00 ms
+0x000000bf) active-count = 1; sampling_period(ms) = {200.0}, selected = 200.00 ms; batching_period(ms) = {0.0}, selected = 0.00 ms
+Sensor List:
+0x0000000b) stk83xx Accelerometer Non-wakeup | sensortek       | ver: 69376 | type: android.sensor.accelerometer(1) | perm: n/a | flags: 0x00000000
+	continuous | minRate=1.00Hz | maxRate=400.00Hz | FIFO (max,reserved) = (10000, 3000) events | non-wakeUp | 
+0x00000015) mxg4300 Magnetometer Non-wakeup | haechitech      | ver: 66048 | type: android.sensor.magnetic_field(2) | perm: n/a | flags: 0x00000000
+	continuous | minRate=1.00Hz | maxRate=100.00Hz | FIFO (max,reserved) = (10000, 600) events | non-wakeUp | 
+0x0000001f) Rotation Vector  Non-wakeup | oplus           | ver: 1 | type: android.sensor.orientation(3) | perm: n/a | flags: 0x00000000
+	continuous | minRate=5.00Hz | maxRate=100.00Hz | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x00000029) oem-pseudo-gyro  Non-wakeup | oplus           | ver: 1 | type: android.sensor.gyroscope(4) | perm: n/a | flags: 0x00000000
+	continuous | minRate=1.00Hz | maxRate=100.00Hz | FIFO (max,reserved) = (10000, 300) events | non-wakeUp | 
+0x00000033) stk33c02 Ambient Light Sensor Non-wakeup | oplus           | ver: 1 | type: android.sensor.light(5) | perm: n/a | flags: 0x00000002
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x00000052) stk33c02 Proximity Sensor Wakeup | oplus           | ver: 205 | type: android.sensor.proximity(8) | perm: n/a | flags: 0x00000003
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 300) events | wakeUp | 
+0x0000005b) gravity  Non-wakeup       | oplus           | ver: 1 | type: android.sensor.gravity(9) | perm: n/a | flags: 0x00000000
+	continuous | minRate=5.00Hz | maxRate=100.00Hz | FIFO (max,reserved) = (10000, 300) events | non-wakeUp | 
+0x00000065) linear_acceleration       | oplus           | ver: 1 | type: android.sensor.linear_acceleration(10) | perm: n/a | flags: 0x00000000
+	continuous | minRate=5.00Hz | maxRate=100.00Hz | FIFO (max,reserved) = (10000, 300) events | non-wakeUp | 
+0x0000006f) Rotation Vector  Non-wakeup | oplus           | ver: 1 | type: android.sensor.rotation_vector(11) | perm: n/a | flags: 0x00000000
+	continuous | minRate=5.00Hz | maxRate=100.00Hz | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x0000008d) mxg4300 Magnetometer-Uncalibrated Non-wakeup | haechitech      | ver: 66048 | type: android.sensor.magnetic_field_uncalibrated(14) | perm: n/a | flags: 0x00000000
+	continuous | minRate=1.00Hz | maxRate=100.00Hz | FIFO (max,reserved) = (10000, 600) events | non-wakeUp | 
+0x00000097) Game Rotation Vector  Non-wakeup | oplus           | ver: 1 | type: android.sensor.game_rotation_vector(15) | perm: n/a | flags: 0x00000000
+	continuous | minRate=5.00Hz | maxRate=100.00Hz | FIFO (max,reserved) = (10000, 300) events | non-wakeUp | 
+0x000000ac) sns_smd  Wakeup           | qualcomm        | ver: 1 | type: android.sensor.significant_motion(17) | perm: n/a | flags: 0x00000005
+	one-shot | maxDelay=0us | minDelay=-1us | no batching | wakeUp | 
+0x000000b5) pedometer  Non-wakeup     | oplus           | ver: 1 | type: android.sensor.step_detector(18) | perm: android.permission.ACTIVITY_RECOGNITION | flags: 0x00000006
+	special-trigger | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 300) events | non-wakeUp | 
+0x000000bf) pedometer  Non-wakeup     | oplus           | ver: 1 | type: android.sensor.step_counter(19) | perm: android.permission.ACTIVITY_RECOGNITION | flags: 0x00000002
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 300) events | non-wakeUp | 
+0x000000c9) sns_geomag_rv  Non-wakeup | qualcomm        | ver: 1 | type: android.sensor.geomagnetic_rotation_vector(20) | perm: n/a | flags: 0x00000000
+	continuous | minRate=5.00Hz | maxRate=100.00Hz | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x000000de) pick_up_motion  Wakeup    | oplus           | ver: 1 | type: android.sensor.tilt_detector(22) | perm: n/a | flags: 0x00000007
+	special-trigger | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | wakeUp | 
+0x0000010f) device_orient  Non-wakeup | oplus           | ver: 1 | type: android.sensor.device_orientation(27) | perm: n/a | flags: 0x00000002
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x00000110) device_orient  Wakeup     | oplus           | ver: 1 | type: android.sensor.device_orientation(27) | perm: n/a | flags: 0x00000003
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | wakeUp | 
+0x00000123) stationary_detect         | qualcomm        | ver: 1 | type: android.sensor.stationary_detect(29) | perm: n/a | flags: 0x00000004
+	one-shot | maxDelay=0us | minDelay=-1us | no batching | non-wakeUp | 
+0x0000012d) motion_detect             | qualcomm        | ver: 1 | type: android.sensor.motion_detect(30) | perm: n/a | flags: 0x00000004
+	one-shot | maxDelay=0us | minDelay=-1us | no batching | non-wakeUp | 
+0x0000015f) stk83xx Accelerometer-Uncalibrated Non-wakeup | sensortek       | ver: 69376 | type: android.sensor.accelerometer_uncalibrated(35) | perm: n/a | flags: 0x00000000
+	continuous | minRate=1.00Hz | maxRate=400.00Hz | FIFO (max,reserved) = (10000, 3000) events | non-wakeUp | 
+0x000004d9) sensor_logger  Non-wakeup | oplus           | ver: 1 | type: qti.sensor.sensor_logger(33171024) | perm: n/a | flags: 0x00000002
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x00000605) sip1221lr1n Flicker Sensor Rear Non-wakeup | oplus           | ver: 17 | type: qti.sensor.flicker_rear(33171054) | perm: n/a | flags: 0x00000002
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x0000060f) sip1221lr1n Ambient Light Sensor Rear Non-wakeup | oplus           | ver: 17 | type: qti.sensor.light_rear(33171055) | perm: n/a | flags: 0x00000002
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x5f636779) Corrected Gyroscope Sensor | AOSP            | ver: 1 | type: android.sensor.gyroscope(4) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x5f676172) Game Rotation Vector Sensor | AOSP            | ver: 3 | type: android.sensor.game_rotation_vector(15) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=400.00Hz | no batching | non-wakeUp | 
+0x5f676273) Gyroscope Bias (debug)    | AOSP            | ver: 1 | type: android.sensor.accelerometer(1) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=400.00Hz | no batching | non-wakeUp | 
+0x5f67656f) GeoMag Rotation Vector Sensor | AOSP            | ver: 3 | type: android.sensor.geomagnetic_rotation_vector(20) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=400.00Hz | no batching | non-wakeUp | 
+0x5f677276) Gravity Sensor            | AOSP            | ver: 3 | type: android.sensor.gravity(9) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=400.00Hz | no batching | non-wakeUp | 
+0x5f6c696e) Linear Acceleration Sensor | AOSP            | ver: 3 | type: android.sensor.linear_acceleration(10) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=400.00Hz | no batching | non-wakeUp | 
+0x5f726f76) Rotation Vector Sensor    | AOSP            | ver: 3 | type: android.sensor.rotation_vector(11) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=400.00Hz | no batching | non-wakeUp | 
+0x5f797072) Orientation Sensor        | AOSP            | ver: 1 | type: android.sensor.orientation(3) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=400.00Hz | no batching | non-wakeUp | 
+Fusion States:
+9-axis fusion disabled (0 clients), gyro-rate= 200.00Hz, q=< 0, 0, 0, 0 > (0), b=< 0, 0, 0 >
+game fusion(no mag) disabled (0 clients), gyro-rate= 200.00Hz, q=< 0, 0, 0, 0 > (0), b=< 0, 0, 0 >
+geomag fusion (no gyro) disabled (0 clients), gyro-rate= 200.00Hz, q=< 0, 0, 0, 0 > (0), b=< 0, 0, 0 >
+Recent Sensor events:
+device_orient  Wakeup: last 10 events
+	 1 (ts=2835428.388218040, wall=22:26:00.522) 3.00, 
+	 2 (ts=2835429.205023925, wall=22:26:01.337) 0.00, 
+	 3 (ts=2835438.439355203, wall=22:26:10.585) 4.00, 
+	 4 (ts=2835474.370092234, wall=22:26:46.509) 1.00, 
+	 5 (ts=2835475.980686974, wall=22:26:48.116) 4.00, 
+	 6 (ts=2835497.861513670, wall=22:27:10.005) 1.00, 
+	 7 (ts=2835503.171587056, wall=22:27:15.306) 1.00, 
+	 8 (ts=2835505.579893827, wall=22:27:17.721) 4.00, 
+	 9 (ts=2835538.320615962, wall=22:27:50.464) 1.00, 
+	10 (ts=2835539.719751379, wall=22:27:51.856) 4.00, 
+pedometer  Non-wakeup: last 50 events
+	 1 (ts=2831949.764713034, wall=21:28:56.326) [value masked]
+	 2 (ts=2831949.764743555, wall=21:28:56.326) [value masked]
+	 3 (ts=2831951.757784492, wall=21:28:56.326) [value masked]
+	 4 (ts=2831951.757815013, wall=21:28:56.326) [value masked]
+	 5 (ts=2831953.750916992, wall=21:28:56.326) [value masked]
+	 6 (ts=2831953.750947513, wall=21:28:56.326) [value masked]
+	 7 (ts=2831953.750978034, wall=21:28:56.326) [value masked]
+	 8 (ts=2831955.744171575, wall=21:28:56.326) [value masked]
+	 9 (ts=2831955.744202096, wall=21:28:56.326) [value masked]
+	10 (ts=2831955.744232617, wall=21:28:56.326) [value masked]
+	11 (ts=2831955.744263138, wall=21:28:56.326) [value masked]
+	12 (ts=2831995.606574407, wall=21:28:56.326) [value masked]
+	13 (ts=2831995.606604928, wall=21:28:56.326) [value masked]
+	14 (ts=2831997.599371178, wall=21:28:56.326) [value masked]
+	15 (ts=2831997.599401698, wall=21:28:56.326) [value masked]
+	16 (ts=2831997.599432219, wall=21:28:56.326) [value masked]
+	17 (ts=2831997.599462740, wall=21:28:56.326) [value masked]
+	18 (ts=2831999.592198469, wall=21:28:56.326) [value masked]
+	19 (ts=2831999.592228990, wall=21:28:56.326) [value masked]
+	20 (ts=2831999.592259511, wall=21:28:56.326) [value masked]
+	21 (ts=2832001.585269928, wall=21:28:56.326) [value masked]
+	22 (ts=2832001.585300448, wall=21:28:56.367) [value masked]
+	23 (ts=2832001.585330969, wall=21:28:56.367) [value masked]
+	24 (ts=2832145.088095493, wall=21:31:24.062) [value masked]
+	25 (ts=2832145.088126014, wall=21:31:24.062) [value masked]
+	26 (ts=2832147.081105910, wall=21:31:24.062) [value masked]
+	27 (ts=2832147.081136431, wall=21:31:24.062) [value masked]
+	28 (ts=2832147.081166952, wall=21:31:24.062) [value masked]
+	29 (ts=2832149.073994243, wall=21:31:24.062) [value masked]
+	30 (ts=2832149.074024764, wall=21:31:24.062) [value masked]
+	31 (ts=2832149.074055285, wall=21:31:24.062) [value masked]
+	32 (ts=2832151.066943618, wall=21:31:24.062) [value masked]
+	33 (ts=2832151.066974139, wall=21:31:24.062) [value masked]
+	34 (ts=2832153.059692108, wall=21:31:25.190) [value masked]
+	35 (ts=2832153.059715025, wall=21:31:25.193) [value masked]
+	36 (ts=2832153.059736639, wall=21:31:25.193) [value masked]
+	37 (ts=2832155.052886171, wall=21:31:27.671) [value masked]
+	38 (ts=2832155.052909608, wall=21:31:27.671) [value masked]
+	39 (ts=2832155.052932004, wall=21:31:27.671) [value masked]
+	40 (ts=2832157.046064087, wall=21:31:29.178) [value masked]
+	41 (ts=2832157.046088566, wall=21:31:29.180) [value masked]
+	42 (ts=2832157.046109921, wall=21:31:29.180) [value masked]
+	43 (ts=2832159.039365598, wall=21:31:31.893) [value masked]
+	44 (ts=2832159.039390858, wall=21:31:31.893) [value masked]
+	45 (ts=2832159.039412733, wall=21:31:31.893) [value masked]
+	46 (ts=2832161.032775389, wall=21:31:33.211) [value masked]
+	47 (ts=2832161.032798566, wall=21:31:33.211) [value masked]
+	48 (ts=2832161.032821223, wall=21:31:33.211) [value masked]
+	49 (ts=2832161.032844400, wall=21:31:33.211) [value masked]
+	50 (ts=2832182.960792629, wall=21:31:55.488) [value masked]
+Rotation Vector  Non-wakeup: last 10 events
+	 1 (ts=2819982.618962214, wall=18:08:34.751) 0.23, -0.11, -0.80, 0.55, -1.00, 
+	 2 (ts=2819982.638962214, wall=18:08:34.770) 0.24, -0.13, -0.81, 0.52, -1.00, 
+	 3 (ts=2832539.148085628, wall=21:37:51.292) -0.02, 0.28, -0.92, 0.29, -1.00, 
+	 4 (ts=2832539.168085628, wall=21:37:51.300) -0.10, 0.14, -0.73, 0.67, -1.00, 
+	 5 (ts=2832539.188085628, wall=21:37:51.320) 0.07, -0.10, -0.58, 0.81, -1.00, 
+	 6 (ts=2832539.208085628, wall=21:37:51.340) 0.13, -0.07, -0.61, 0.78, -1.00, 
+	 7 (ts=2832539.228085628, wall=21:37:51.360) -0.04, -0.05, -0.75, 0.66, -1.00, 
+	 8 (ts=2832539.248085628, wall=21:37:51.381) -0.01, -0.01, -0.82, 0.57, -1.00, 
+	 9 (ts=2832539.268085628, wall=21:37:51.400) 0.02, -0.04, -0.83, 0.55, -1.00, 
+	10 (ts=2832539.288085628, wall=21:37:51.421) 0.01, -0.03, -0.84, 0.54, -1.00, 
+linear_acceleration: last 10 events
+	 1 (ts=2835847.907840617, wall=22:33:00.041) 0.06, -0.08, 0.01, 
+	 2 (ts=2835848.107840617, wall=22:33:00.240) 0.03, -0.07, -0.03, 
+	 3 (ts=2835848.307840617, wall=22:33:00.440) 0.05, -0.09, 0.05, 
+	 4 (ts=2835848.507840617, wall=22:33:00.640) 0.04, -0.09, -0.03, 
+	 5 (ts=2835848.707840617, wall=22:33:00.840) 0.08, -0.08, -0.02, 
+	 6 (ts=2835848.907840617, wall=22:33:01.040) 0.10, -0.04, -0.01, 
+	 7 (ts=2835849.107840617, wall=22:33:01.240) 0.07, -0.08, 0.02, 
+	 8 (ts=2835849.307840617, wall=22:33:01.440) 0.11, -0.08, 0.00, 
+	 9 (ts=2835849.507840617, wall=22:33:01.640) 0.08, -0.05, -0.03, 
+	10 (ts=2835849.707840617, wall=22:33:01.840) 0.07, -0.02, -0.07, 
+gravity  Non-wakeup: last 10 events
+	 1 (ts=2785789.668473427, wall=08:38:41.801) -9.37, 0.45, 2.88, 
+	 2 (ts=2785789.868473427, wall=08:38:42.001) -9.38, 0.46, 2.87, 
+	 3 (ts=2785790.068473427, wall=08:38:42.200) -9.38, 0.45, 2.87, 
+	 4 (ts=2785790.268473427, wall=08:38:42.403) -9.38, 0.45, 2.87, 
+	 5 (ts=2785790.468473427, wall=08:38:42.602) -9.38, 0.45, 2.88, 
+	 6 (ts=2785790.668473427, wall=08:38:42.802) -9.38, 0.46, 2.88, 
+	 7 (ts=2785790.868473427, wall=08:38:43.000) -9.38, 0.45, 2.88, 
+	 8 (ts=2785791.068473427, wall=08:38:43.200) -9.38, 0.45, 2.87, 
+	 9 (ts=2785791.268473427, wall=08:38:43.401) -9.37, 0.45, 2.88, 
+	10 (ts=2785791.468473427, wall=08:38:43.601) -9.38, 0.45, 2.88, 
+Game Rotation Vector  Non-wakeup: last 3 events
+	 1 (ts=2197240.567699301, wall=13:09:34.776) 0.22, 0.09, 0.33, 0.91, 
+	 2 (ts=2197240.584365291, wall=13:09:34.792) 0.02, 0.01, 0.61, 0.79, 
+	 3 (ts=2197240.601031280, wall=13:09:34.810) -0.03, -0.04, 0.55, 0.83, 
+stk33c02 Proximity Sensor Wakeup: last 30 events
+	 1 (ts=2821143.613642519, wall=18:27:55.756) 5.00, 0.00, 0.00, 
+	 2 (ts=2821144.122687571, wall=18:27:56.272) 0.00, 0.00, 0.00, 
+	 3 (ts=2821144.631703821, wall=18:27:56.775) 5.00, 0.00, 0.00, 
+	 4 (ts=2821147.531058509, wall=18:27:59.666) 0.00, 0.00, 0.00, 
+	 5 (ts=2821147.736598040, wall=18:27:59.887) 5.00, 0.00, 0.00, 
+	 6 (ts=2821185.243837024, wall=18:28:37.380) 0.00, 0.00, 0.00, 
+	 7 (ts=2821185.346626190, wall=18:28:37.483) 5.00, 0.00, 0.00, 
+	 8 (ts=2821188.979951295, wall=18:28:41.114) 5.00, 0.00, 0.00, 
+	 9 (ts=2823194.205959342, wall=19:02:06.354) 0.00, 0.00, 0.00, 
+	10 (ts=2823208.709899290, wall=19:02:20.861) 5.00, 0.00, 0.00, 
+	11 (ts=2823211.457185488, wall=19:02:23.609) 0.00, 0.00, 0.00, 
+	12 (ts=2823224.438727549, wall=19:02:36.581) 5.00, 0.00, 0.00, 
+	13 (ts=2823334.366783430, wall=19:04:26.783) 0.00, 0.00, 0.00, 
+	14 (ts=2823335.079317023, wall=19:04:27.222) 5.00, 0.00, 0.00, 
+	15 (ts=2823335.486470721, wall=19:04:27.626) 0.00, 0.00, 0.00, 
+	16 (ts=2823335.736503169, wall=19:04:27.872) 5.00, 0.00, 0.00, 
+	17 (ts=2825796.829100833, wall=19:45:28.971) 5.00, 0.00, 0.00, 
+	18 (ts=2825801.119743853, wall=19:45:33.264) 0.00, 0.00, 0.00, 
+	19 (ts=2825801.222507499, wall=19:45:33.362) 5.00, 0.00, 0.00, 
+	20 (ts=2825845.224363437, wall=19:46:17.377) 0.00, 0.00, 0.00, 
+	21 (ts=2825845.429797812, wall=19:46:17.574) 5.00, 0.00, 0.00, 
+	22 (ts=2829407.569282599, wall=20:45:40.003) 0.00, 0.00, 0.00, 
+	23 (ts=2829407.671166662, wall=20:45:40.009) 5.00, 0.00, 0.00, 
+	24 (ts=2832304.305344418, wall=21:33:56.447) 5.00, 0.00, 0.00, 
+	25 (ts=2832313.983945460, wall=21:34:06.123) 5.00, 0.00, 0.00, 
+	26 (ts=2834754.245130982, wall=22:14:46.415) 5.00, 0.00, 0.00, 
+	27 (ts=2834770.558341399, wall=22:15:02.716) 0.00, 0.00, 0.00, 
+	28 (ts=2834770.661135566, wall=22:15:02.799) 5.00, 0.00, 0.00, 
+	29 (ts=2835411.126599133, wall=22:25:43.296) 5.00, 0.00, 0.00, 
+	30 (ts=2835425.654419342, wall=22:25:57.793) 5.00, 0.00, 0.00, 
+stk33c02 Ambient Light Sensor Non-wakeup: last 50 events
+	 1 (ts=2835650.233536228, wall=22:29:42.366) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 2 (ts=2835650.433529249, wall=22:29:42.565) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 3 (ts=2835650.633529197, wall=22:29:42.765) 0.78, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 4 (ts=2835650.833529093, wall=22:29:42.966) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 5 (ts=2835651.033528103, wall=22:29:43.165) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 6 (ts=2835651.233522530, wall=22:29:43.366) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 7 (ts=2835651.433524041, wall=22:29:43.565) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 8 (ts=2835651.633521749, wall=22:29:43.766) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 9 (ts=2835651.833520239, wall=22:29:43.965) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	10 (ts=2835652.033517166, wall=22:29:44.165) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	11 (ts=2835652.233515395, wall=22:29:44.366) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	12 (ts=2835652.433514145, wall=22:29:44.566) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	13 (ts=2835652.633511072, wall=22:29:44.766) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	14 (ts=2835652.833510603, wall=22:29:44.967) 0.78, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	15 (ts=2835653.033503780, wall=22:29:45.164) 0.39, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	16 (ts=2835653.233495395, wall=22:29:45.366) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	17 (ts=2835653.433504249, wall=22:29:45.565) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	18 (ts=2835653.633500916, wall=22:29:45.765) 0.78, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	19 (ts=2835653.833499405, wall=22:29:45.965) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	20 (ts=2835654.033497634, wall=22:29:46.166) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	21 (ts=2835654.233496124, wall=22:29:46.366) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	22 (ts=2835654.433493572, wall=22:29:46.565) 0.78, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	23 (ts=2835654.633489978, wall=22:29:46.765) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	24 (ts=2835654.833489770, wall=22:29:46.965) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	25 (ts=2835655.033487999, wall=22:29:47.165) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	26 (ts=2835655.233485707, wall=22:29:47.366) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	27 (ts=2835655.433484718, wall=22:29:47.565) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	28 (ts=2835655.633478103, wall=22:29:47.765) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	29 (ts=2835655.833480655, wall=22:29:47.964) 0.39, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	30 (ts=2835656.033477061, wall=22:29:48.165) 0.39, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	31 (ts=2835656.233482843, wall=22:29:48.367) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	32 (ts=2835656.433480811, wall=22:29:48.566) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	33 (ts=2835656.633479301, wall=22:29:48.766) 0.78, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	34 (ts=2835656.833473884, wall=22:29:48.966) 1.18, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	35 (ts=2835657.033466124, wall=22:29:49.165) 0.39, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	36 (ts=2835657.233464874, wall=22:29:49.365) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	37 (ts=2835657.433461801, wall=22:29:49.565) 1.18, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	38 (ts=2835657.633461853, wall=22:29:49.765) 0.39, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	39 (ts=2835657.833460603, wall=22:29:49.965) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	40 (ts=2835658.033457009, wall=22:29:50.165) 0.78, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	41 (ts=2835658.233455759, wall=22:29:50.365) 1.18, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	42 (ts=2835658.433451905, wall=22:29:50.565) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	43 (ts=2835658.633450916, wall=22:29:50.765) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	44 (ts=2835658.833452791, wall=22:29:50.965) 0.39, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	45 (ts=2835659.033443832, wall=22:29:51.166) 1.18, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	46 (ts=2835659.233445343, wall=22:29:51.365) 0.78, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	47 (ts=2835659.433442009, wall=22:29:51.565) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	48 (ts=2835659.633440759, wall=22:29:51.765) 1.18, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	49 (ts=2835659.833439249, wall=22:29:51.967) 1.18, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	50 (ts=2835660.033436436, wall=22:29:52.164) 0.39, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+oem-pseudo-gyro  Non-wakeup: last 10 events
+	 1 (ts=2825912.500037946, wall=19:47:24.632) -0.34, 0.31, 0.02, 
+	 2 (ts=2825912.700037946, wall=19:47:24.833) -0.36, -0.07, -0.23, 
+	 3 (ts=2825912.900037946, wall=19:47:25.033) -0.56, -0.02, -0.27, 
+	 4 (ts=2825913.100037946, wall=19:47:25.232) -0.62, 0.13, -0.19, 
+	 5 (ts=2825913.300037946, wall=19:47:25.432) -0.49, 0.05, -0.34, 
+	 6 (ts=2825913.500037946, wall=19:47:25.632) -0.02, 0.20, -0.44, 
+	 7 (ts=2825913.700037946, wall=19:47:25.852) -0.39, -0.11, -0.30, 
+	 8 (ts=2825913.900037946, wall=19:47:26.033) -0.59, -0.46, 0.19, 
+	 9 (ts=2825914.100037946, wall=19:47:26.232) -0.13, 0.11, 0.10, 
+	10 (ts=2825914.300037946, wall=19:47:26.432) -0.39, -1.32, 0.01, 
+sip1221lr1n Ambient Light Sensor Rear Non-wakeup: last 10 events
+	 1 (ts=2835659.034800291, wall=22:29:51.171) 0.00, 0.00, 27610.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 2 (ts=2835659.159802270, wall=22:29:51.295) 0.00, 0.00, 27615.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 3 (ts=2835659.284801749, wall=22:29:51.417) 0.00, 0.00, 27620.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 4 (ts=2835659.409801749, wall=22:29:51.543) 0.00, 0.00, 27625.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 5 (ts=2835659.534802530, wall=22:29:51.667) 0.00, 0.00, 27630.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 6 (ts=2835659.659801749, wall=22:29:51.792) 0.00, 0.00, 27635.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 7 (ts=2835659.784801228, wall=22:29:51.918) 0.00, 0.00, 27640.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 8 (ts=2835659.909792999, wall=22:29:52.041) 0.00, 0.00, 27645.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 9 (ts=2835660.034799249, wall=22:29:52.167) 0.00, 0.00, 27650.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	10 (ts=2835660.159803051, wall=22:29:52.291) 0.00, 0.00, 27655.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+mxg4300 Magnetometer-Uncalibrated Non-wakeup: last 10 events
+	 1 (ts=2575595.493099103, wall=22:15:27.633) -123.92, -236.81, -379.24, -106.96, -218.33, -379.37, 
+	 2 (ts=2575595.513099103, wall=22:15:27.656) -123.94, -237.04, -379.31, -106.96, -218.33, -379.37, 
+	 3 (ts=2575595.533099103, wall=22:15:27.672) -123.92, -237.21, -379.18, -106.96, -218.33, -379.37, 
+	 4 (ts=2575595.553099103, wall=22:15:27.695) -124.01, -237.39, -379.22, -106.96, -218.33, -379.37, 
+	 5 (ts=2575595.573099103, wall=22:15:27.712) -124.13, -237.56, -379.20, -106.96, -218.33, -379.37, 
+	 6 (ts=2575595.593099103, wall=22:15:27.733) -124.22, -237.68, -379.16, -106.96, -218.33, -379.37, 
+	 7 (ts=2575595.613099103, wall=22:15:27.752) -124.09, -237.73, -378.99, -106.96, -218.33, -379.37, 
+	 8 (ts=2575595.633099103, wall=22:15:27.826) -124.05, -237.60, -378.99, -106.96, -218.33, -379.37, 
+	 9 (ts=2575595.653099103, wall=22:15:27.826) -123.96, -237.54, -378.86, -106.96, -218.33, -379.37, 
+	10 (ts=2575595.673099103, wall=22:15:27.826) -123.99, -237.60, -378.66, -106.96, -218.33, -379.37, 
+mxg4300 Magnetometer Non-wakeup: last 10 events
+	 1 (ts=2785655.020679018, wall=08:36:27.250) 25.26, 16.78, -16.48, 
+	 2 (ts=2785655.220679018, wall=08:36:27.450) 25.31, 16.59, -16.37, 
+	 3 (ts=2785655.420679018, wall=08:36:27.650) 25.33, 16.33, -16.18, 
+	 4 (ts=2785655.620679018, wall=08:36:27.850) 25.39, 16.14, -16.16, 
+	 5 (ts=2785655.820679018, wall=08:36:28.050) 25.39, 16.05, -16.18, 
+	 6 (ts=2785656.020679018, wall=08:36:28.252) 25.37, 16.12, -16.14, 
+	 7 (ts=2785656.220679018, wall=08:36:28.450) 25.31, 16.31, -16.22, 
+	 8 (ts=2785656.420679018, wall=08:36:28.650) 25.33, 16.39, -16.18, 
+	 9 (ts=2785656.620679018, wall=08:36:28.855) 25.33, 16.48, -16.11, 
+	10 (ts=2785656.820679018, wall=08:36:29.051) 25.33, 16.54, -16.09, 
+stk83xx Accelerometer Non-wakeup: last 50 events
+	 1 (ts=2835650.268644145, wall=22:29:43.481) 1.02, 0.12, 9.79, 
+	 2 (ts=2835650.467986749, wall=22:29:43.481) 1.02, 0.11, 9.83, 
+	 3 (ts=2835650.667338051, wall=22:29:43.481) 1.00, 0.11, 9.82, 
+	 4 (ts=2835650.866689145, wall=22:29:43.481) 0.99, 0.12, 9.81, 
+	 5 (ts=2835651.066054197, wall=22:29:43.481) 0.99, 0.12, 9.79, 
+	 6 (ts=2835651.265669718, wall=22:29:45.481) 1.04, 0.10, 9.83, 
+	 7 (ts=2835651.467669718, wall=22:29:45.481) 1.07, 0.10, 9.81, 
+	 8 (ts=2835651.669669718, wall=22:29:45.481) 1.07, 0.11, 9.79, 
+	 9 (ts=2835651.871667530, wall=22:29:45.481) 1.07, 0.08, 9.82, 
+	10 (ts=2835652.070850707, wall=22:29:45.481) 1.10, 0.08, 9.80, 
+	11 (ts=2835652.270229666, wall=22:29:45.481) 1.07, 0.08, 9.81, 
+	12 (ts=2835652.469602791, wall=22:29:45.481) 1.06, 0.09, 9.78, 
+	13 (ts=2835652.668949041, wall=22:29:45.481) 1.08, 0.07, 9.83, 
+	14 (ts=2835652.868310707, wall=22:29:45.481) 1.09, 0.07, 9.82, 
+	15 (ts=2835653.067691020, wall=22:29:45.481) 1.05, 0.11, 9.82, 
+	16 (ts=2835653.277640499, wall=22:29:47.481) 0.96, 0.16, 9.81, 
+	17 (ts=2835653.479640395, wall=22:29:47.481) 0.90, 0.20, 9.83, 
+	18 (ts=2835653.681640395, wall=22:29:47.481) 0.87, 0.24, 9.82, 
+	19 (ts=2835653.881162114, wall=22:29:47.481) 0.82, 0.28, 9.79, 
+	20 (ts=2835654.089848780, wall=22:29:47.481) 0.86, 0.25, 9.83, 
+	21 (ts=2835654.291848676, wall=22:29:47.481) 0.90, 0.25, 9.82, 
+	22 (ts=2835654.496954822, wall=22:29:47.481) 0.96, 0.19, 9.82, 
+	23 (ts=2835654.698954718, wall=22:29:47.481) 1.02, 0.16, 9.77, 
+	24 (ts=2835654.899834249, wall=22:29:47.481) 1.03, 0.10, 9.82, 
+	25 (ts=2835655.099178676, wall=22:29:47.481) 1.06, 0.09, 9.82, 
+	26 (ts=2835655.299168676, wall=22:29:49.481) 1.04, 0.12, 9.79, 
+	27 (ts=2835655.511849145, wall=22:29:49.481) 1.06, 0.12, 9.83, 
+	28 (ts=2835655.713849145, wall=22:29:49.481) 1.05, 0.12, 9.82, 
+	29 (ts=2835655.914507634, wall=22:29:49.481) 1.01, 0.14, 9.81, 
+	30 (ts=2835656.113840968, wall=22:29:49.481) 0.95, 0.17, 9.81, 
+	31 (ts=2835656.313179197, wall=22:29:49.481) 0.97, 0.16, 9.85, 
+	32 (ts=2835656.512522478, wall=22:29:49.481) 0.95, 0.16, 9.81, 
+	33 (ts=2835656.711912582, wall=22:29:49.481) 0.94, 0.17, 9.82, 
+	34 (ts=2835656.911293572, wall=22:29:49.481) 0.94, 0.21, 9.83, 
+	35 (ts=2835657.110653676, wall=22:29:49.481) 1.01, 0.16, 9.81, 
+	36 (ts=2835657.310797270, wall=22:29:51.481) 1.02, 0.18, 9.82, 
+	37 (ts=2835657.511432999, wall=22:29:51.481) 0.98, 0.17, 9.80, 
+	38 (ts=2835657.710733155, wall=22:29:51.481) 0.98, 0.17, 9.83, 
+	39 (ts=2835657.910148311, wall=22:29:51.481) 0.98, 0.19, 9.83, 
+	40 (ts=2835658.109535916, wall=22:29:51.481) 1.01, 0.18, 9.81, 
+	41 (ts=2835658.308914249, wall=22:29:51.481) 0.96, 0.20, 9.80, 
+	42 (ts=2835658.508267270, wall=22:29:51.481) 0.95, 0.20, 9.83, 
+	43 (ts=2835658.707600499, wall=22:29:51.481) 0.95, 0.19, 9.81, 
+	44 (ts=2835658.906957270, wall=22:29:51.481) 0.92, 0.20, 9.81, 
+	45 (ts=2835659.106307895, wall=22:29:51.481) 0.92, 0.20, 9.81, 
+	46 (ts=2835659.306462061, wall=22:29:52.283) 0.92, 0.21, 9.82, 
+	47 (ts=2835659.508462061, wall=22:29:52.283) 0.95, 0.19, 9.81, 
+	48 (ts=2835659.710350707, wall=22:29:52.283) 0.97, 0.21, 9.80, 
+	49 (ts=2835659.909719770, wall=22:29:52.283) 0.99, 0.18, 9.84, 
+	50 (ts=2835660.118021905, wall=22:29:52.360) 1.00, 0.18, 9.82, 
+Active sensors:
+stk33c02 Proximity Sensor Wakeup (handle=0x00000052, connections=1)
+sns_smd  Wakeup (handle=0x000000ac, connections=1)
+pedometer  Non-wakeup (handle=0x000000bf, connections=1)
+Socket Buffer size = 984 events
+WakeLock Status: not held 
+Mode : NORMAL
+Sensor Privacy: disabled
+3 active connections
+Connection Number: 0 
+	Operating Mode: NORMAL
+	 i.b | WakeLockRefCount 0 | uid 1000 | pid 5744| cache size 0 | max cache size 0
+	 pedometer  Non-wakeup 0x000000bf | status: active | pending flush events 0 
+	 events recvd: 153416 | sent 153416 | cache 0 | dropped 0 | total_acks_needed 0 | total_acks_recvd 0
+Connection Number: 1 
+	Operating Mode: NORMAL
+	 com.android.server.DeviceIdleController | WakeLockRefCount 0 | uid 1000 | pid 3134| cache size 0 | max cache size 0
+	 sns_smd  Wakeup 0x000000ac | status: active | pending flush events 0 
+	 events recvd: 0 | sent 0 | cache 0 | dropped 0 | total_acks_needed 0 | total_acks_recvd 0
+Connection Number: 2 
+	Operating Mode: NORMAL
+	 com.android.server.biometrics.sensors.fingerprint.util.ProximitySensorManager | WakeLockRefCount 0 | uid 1000 | pid 3134| cache size 0 | max cache size 0
+	 stk33c02 Proximity Sensor Wakeup 0x00000052 | status: active | pending flush events 0 
+	 events recvd: 1 | sent 1 | cache 0 | dropped 0 | total_acks_needed 1 | total_acks_recvd 1
+0 direct connections
+Previous Registrations:
+22:33:01 - 0x00000065 pid=15807 uid=10314 package=X.05ee
+22:29:52 - 0x0000000b pid= 3134 uid= 1000 package=com.android.server.power.FaceDownDetector
+22:29:52 - 0x00000052 pid= 3134 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController
+22:29:52 - 0x0000060f pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController
+22:29:52 - 0x00000110 pid= 3134 uid= 1000 package=com.android.server.wm.WindowOrientationListener
+22:29:52 - 0x00000033 pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController
+22:29:52 + 0x00000052 pid= 3134 uid= 1000 package=com.android.server.biometrics.sensors.fingerprint.util.ProximitySensorManager samplingPeriod=66667us batchingPeriod=0us
+22:27:15 - 0x00000052 pid= 5819 uid=10203 package=com.oplus.systemui.preventmode.ProximitySensorEventListener
+22:27:15 + 0x0000000b pid= 3134 uid= 1000 package=com.android.server.power.FaceDownDetector samplingPeriod=200000us batchingPeriod=2000000us
+22:27:15 - 0x00000052 pid= 5819 uid=10203 package=com.android.systemui.util.sensors.ThresholdSensorImpl
+22:27:15 - 0x00000052 pid= 3134 uid= 1000 package=com.android.server.biometrics.sensors.fingerprint.util.ProximitySensorManager
+22:27:15 + 0x00000110 pid= 3134 uid= 1000 package=com.android.server.wm.WindowOrientationListener samplingPeriod=66667us batchingPeriod=0us
+22:27:15 - 0x00000033 pid= 3134 uid= 1000 package=com.android.server.biometrics.log.ALSProbe
+22:27:15 + 0x00000033 pid= 3134 uid= 1000 package=com.android.server.biometrics.log.ALSProbe samplingPeriod=200000us batchingPeriod=0us
+22:27:15 + 0x00000052 pid= 5819 uid=10203 package=com.android.systemui.util.sensors.ThresholdSensorImpl samplingPeriod=20000us batchingPeriod=0us
+22:27:14 + 0x00000052 pid= 5819 uid=10203 package=com.oplus.systemui.preventmode.ProximitySensorEventListener samplingPeriod=200000us batchingPeriod=0us
+22:27:14 + 0x00000052 pid= 3134 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController samplingPeriod=250000us batchingPeriod=0us
+22:27:14 + 0x0000060f pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController samplingPeriod=200000us batchingPeriod=0us
+22:27:14 + 0x00000033 pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController samplingPeriod=200000us batchingPeriod=0us
+22:27:13 - 0x0000000b pid= 3134 uid= 1000 package=com.android.server.power.FaceDownDetector
+22:27:13 - 0x00000052 pid= 3134 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController
+22:27:13 - 0x0000060f pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController
+22:27:13 - 0x00000033 pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController
+22:27:13 - 0x00000110 pid= 3134 uid= 1000 package=com.android.server.wm.WindowOrientationListener
+22:27:13 + 0x00000052 pid= 3134 uid= 1000 package=com.android.server.biometrics.sensors.fingerprint.util.ProximitySensorManager samplingPeriod=66667us batchingPeriod=0us
+22:26:12 - 0x00000033 pid=10994 uid=10378 package=X.03pR
+22:26:08 + 0x00000033 pid=10994 uid=10378 package=X.03pR samplingPeriod=10000000us batchingPeriod=10000000us
+22:26:07 - 0x0000000b pid=10994 uid=10378 package=X.07cp
+22:26:05 + 0x0000000b pid=10994 uid=10378 package=X.07cp samplingPeriod=66667us batchingPeriod=0us
+22:26:02 - 0x00000052 pid= 5819 uid=10203 package=com.oplus.systemui.preventmode.ProximitySensorEventListener
+22:26:01 - 0x00000052 pid= 5819 uid=10203 package=com.android.systemui.util.sensors.ThresholdSensorImpl
+22:26:01 - 0x00000033 pid= 3134 uid= 1000 package=com.android.server.biometrics.log.ALSProbe
+22:26:01 + 0x00000033 pid= 3134 uid= 1000 package=com.android.server.biometrics.log.ALSProbe samplingPeriod=200000us batchingPeriod=0us
+22:25:58 + 0x00000110 pid= 3134 uid= 1000 package=com.android.server.wm.WindowOrientationListener samplingPeriod=66667us batchingPeriod=0us
+22:25:57 + 0x0000000b pid= 3134 uid= 1000 package=com.android.server.power.FaceDownDetector samplingPeriod=200000us batchingPeriod=2000000us
+22:25:57 + 0x00000052 pid= 5819 uid=10203 package=com.android.systemui.util.sensors.ThresholdSensorImpl samplingPeriod=20000us batchingPeriod=0us
+22:25:57 + 0x00000052 pid= 5819 uid=10203 package=com.oplus.systemui.preventmode.ProximitySensorEventListener samplingPeriod=200000us batchingPeriod=0us
+22:25:57 + 0x00000052 pid= 3134 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController samplingPeriod=250000us batchingPeriod=0us
+22:25:57 + 0x0000060f pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController samplingPeriod=200000us batchingPeriod=0us
+22:25:57 + 0x00000033 pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController samplingPeriod=200000us batchingPeriod=0us
+22:25:53 - 0x0000000b pid= 3134 uid= 1000 package=com.android.server.power.FaceDownDetector
+22:25:53 - 0x00000052 pid= 5819 uid=10203 package=com.oplus.systemui.preventmode.ProximitySensorEventListener
+22:25:53 - 0x00000052 pid= 5819 uid=10203 package=com.android.systemui.util.sensors.ThresholdSensorImpl
+22:25:53 - 0x00000052 pid= 3134 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController
+22:25:53 - 0x0000060f pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController
+22:25:53 - 0x00000033 pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController
+22:25:53 - 0x00000110 pid= 3134 uid= 1000 package=com.android.server.wm.WindowOrientationListener
+22:25:43 + 0x00000110 pid= 3134 uid= 1000 package=com.android.server.wm.WindowOrientationListener samplingPeriod=66667us batchingPeriod=0us
+22:25:43 + 0x0000000b pid= 3134 uid= 1000 package=com.android.server.power.FaceDownDetector samplingPeriod=200000us batchingPeriod=2000000us
+22:25:43 + 0x00000052 pid= 5819 uid=10203 package=com.android.systemui.util.sensors.ThresholdSensorImpl samplingPeriod=20000us batchingPeriod=0us
+22:25:43 + 0x00000052 pid= 3134 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController samplingPeriod=250000us batchingPeriod=0us
+22:25:43 + 0x0000060f pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController samplingPeriod=200000us batchingPeriod=0us
+22:25:43 + 0x00000033 pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController samplingPeriod=200000us batchingPeriod=0us
+22:25:43 + 0x00000052 pid= 5819 uid=10203 package=com.oplus.systemui.preventmode.ProximitySensorEventListener samplingPeriod=200000us batchingPeriod=0us
+22:21:00 + 0x00000065 pid=15807 uid=10314 package=X.05ee samplingPeriod=200000us batchingPeriod=0us
+22:18:07 - 0x00000033 pid=10994 uid=10378 package=X.03pR
+22:18:04 - 0x00000052 pid= 5819 uid=10203 package=com.oplus.systemui.preventmode.ProximitySensorEventListener
+22:18:04 - 0x00000052 pid= 5819 uid=10203 package=com.android.systemui.util.sensors.ThresholdSensorImpl
+22:18:03 - 0x00000052 pid= 3134 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController
+22:18:03 - 0x0000060f pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController
+22:18:03 - 0x00000033 pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController
+22:18:03 - 0x00000110 pid= 3134 uid= 1000 package=com.android.server.wm.WindowOrientationListener
+22:18:03 + 0x00000110 pid= 3134 uid= 1000 package=com.android.server.wm.WindowOrientationListener samplingPeriod=66667us batchingPeriod=0us
+22:18:03 - 0x00000052 pid= 3134 uid= 1000 package=com.android.server.biometrics.sensors.fingerprint.util.ProximitySensorManager
+22:18:03 + 0x00000052 pid= 5819 uid=10203 package=com.android.systemui.util.sensors.ThresholdSensorImpl samplingPeriod=20000us batchingPeriod=0us
+22:18:03 + 0x00000052 pid= 5819 uid=10203 package=com.oplus.systemui.preventmode.ProximitySensorEventListener samplingPeriod=200000us batchingPeriod=0us
+22:18:02 - 0x0000000b pid= 3134 uid= 1000 package=com.android.server.power.FaceDownDetector
+22:18:02 + 0x00000052 pid= 3134 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController samplingPeriod=250000us batchingPeriod=0us
+22:18:02 + 0x0000060f pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController samplingPeriod=200000us batchingPeriod=0us
+22:18:02 + 0x00000033 pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController samplingPeriod=200000us batchingPeriod=0us
+22:18:02 - 0x0000000b pid=10994 uid=10378 package=X.07cp
+22:18:02 - 0x00000052 pid= 3134 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController
+22:18:02 - 0x0000060f pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController
+22:18:02 - 0x00000033 pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController
+22:18:02 - 0x00000110 pid= 3134 uid= 1000 package=com.android.server.wm.WindowOrientationListener
+22:18:02 + 0x00000052 pid= 3134 uid= 1000 package=com.android.server.biometrics.sensors.fingerprint.util.ProximitySensorManager samplingPeriod=66667us batchingPeriod=0us
+22:17:26 + 0x0000000b pid=10994 uid=10378 package=X.07cp samplingPeriod=66667us batchingPeriod=0us
+22:17:26 - 0x0000000b pid=10994 uid=10378 package=X.07cp
+22:17:22 + 0x0000000b pid=10994 uid=10378 package=X.07cp samplingPeriod=66667us batchingPeriod=0us
+22:17:22 - 0x0000000b pid=10994 uid=10378 package=X.07cp
+22:17:16 + 0x0000000b pid=10994 uid=10378 package=X.07cp samplingPeriod=66667us batchingPeriod=0us
+22:17:16 - 0x0000000b pid=10994 uid=10378 package=X.07cp
+22:17:12 + 0x0000000b pid=10994 uid=10378 package=X.07cp samplingPeriod=66667us batchingPeriod=0us
+22:17:12 - 0x0000000b pid=10994 uid=10378 package=X.07cp
+22:16:52 + 0x0000000b pid=10994 uid=10378 package=X.07cp samplingPeriod=66667us batchingPeriod=0us
+22:16:52 - 0x0000000b pid=10994 uid=10378 package=X.07cp
+22:16:24 + 0x0000000b pid=10994 uid=10378 package=X.07cp samplingPeriod=66667us batchingPeriod=0us
+22:16:23 - 0x0000000b pid=10994 uid=10378 package=X.07cp
+22:16:11 - 0x0000000b pid=10994 uid=10378 package=android.view.OrientationEventListener
+22:16:11 + 0x0000000b pid=10994 uid=10378 package=X.07cp samplingPeriod=66667us batchingPeriod=0us
+22:16:11 - 0x0000000b pid=10994 uid=10378 package=android.view.OrientationEventListener
+22:16:11 - 0x0000000b pid=10994 uid=10378 package=X.07cp
+22:16:10 + 0x0000000b pid=10994 uid=10378 package=android.view.OrientationEventListener samplingPeriod=200000us batchingPeriod=0us
+22:16:08 + 0x0000000b pid=10994 uid=10378 package=android.view.OrientationEventListener samplingPeriod=200000us batchingPeriod=0us
+22:15:45 + 0x0000000b pid=10994 uid=10378 package=X.07cp samplingPeriod=66667us batchingPeriod=0us
+22:15:45 - 0x0000000b pid=10994 uid=10378 package=X.07cp
+22:15:45 + 0x0000000b pid=10994 uid=10378 package=X.07cp samplingPeriod=66667us batchingPeriod=0us
+22:15:45 - 0x0000000b pid=10994 uid=10378 package=X.07cp
+22:15:26 + 0x0000000b pid=10994 uid=10378 package=X.07cp samplingPeriod=66667us batchingPeriod=0us
+22:15:26 - 0x0000000b pid=10994 uid=10378 package=X.07cp
+22:15:10 + 0x00000033 pid=10994 uid=10378 package=X.03pR samplingPeriod=10000000us batchingPeriod=10000000us
+22:15:08 + 0x0000000b pid=10994 uid=10378 package=X.07cp samplingPeriod=66667us batchingPeriod=0us
+22:15:08 - 0x0000000b pid=10994 uid=10378 package=X.07cp
+22:15:08 + 0x0000000b pid=10994 uid=10378 package=X.07cp samplingPeriod=66667us batchingPeriod=0us
+22:14:47 + 0x0000000b pid= 3134 uid= 1000 package=com.android.server.power.FaceDownDetector samplingPeriod=200000us batchingPeriod=2000000us
+22:14:47 - 0x00000052 pid= 3134 uid= 1000 package=com.android.server.biometrics.sensors.fingerprint.util.ProximitySensorManager
+22:14:47 + 0x00000110 pid= 3134 uid= 1000 package=com.android.server.wm.WindowOrientationListener samplingPeriod=66667us batchingPeriod=0us
+22:14:47 - 0x00000052 pid= 5819 uid=10203 package=com.oplus.systemui.preventmode.ProximitySensorEventListener
+22:14:46 - 0x00000052 pid= 5819 uid=10203 package=com.android.systemui.util.sensors.ThresholdSensorImpl
+22:14:46 + 0x00000052 pid= 5819 uid=10203 package=com.android.systemui.util.sensors.ThresholdSensorImpl samplingPeriod=20000us batchingPeriod=0us
+22:14:46 - 0x00000033 pid= 3134 uid= 1000 package=com.android.server.biometrics.log.ALSProbe
+22:14:46 + 0x00000052 pid= 5819 uid=10203 package=com.oplus.systemui.preventmode.ProximitySensorEventListener samplingPeriod=200000us batchingPeriod=0us
+22:14:46 + 0x00000052 pid= 3134 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController samplingPeriod=250000us batchingPeriod=0us
+22:14:46 + 0x0000060f pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController samplingPeriod=200000us batchingPeriod=0us
+22:14:46 + 0x00000033 pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController samplingPeriod=200000us batchingPeriod=0us
+22:14:46 + 0x00000033 pid= 3134 uid= 1000 package=com.android.server.biometrics.log.ALSProbe samplingPeriod=200000us batchingPeriod=0us
+22:14:46 + 0x00000052 pid= 3134 uid= 1000 package=com.android.server.biometrics.sensors.fingerprint.util.ProximitySensorManager samplingPeriod=66667us batchingPeriod=0us
+21:59:11 - 0x00000065 pid= 1204 uid=10314 package=X.05ee
+21:55:07 + 0x00000065 pid= 1204 uid=10314 package=X.05ee samplingPeriod=200000us batchingPeriod=0us
+21:53:06 - 0x00000065 pid=32556 uid=10314 package=X.05ee
+21:51:28 + 0x00000065 pid=32556 uid=10314 package=X.05ee samplingPeriod=200000us batchingPeriod=0us
+21:37:51 - 0x00000065 pid=31651 uid=10110 package=com.google.ccc.abuse.droidguard.events.b
+21:37:51 - 0x0000006f pid=31651 uid=10110 package=com.google.ccc.abuse.droidguard.events.b
+21:37:51 + 0x0000006f pid=31651 uid=10110 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+21:37:51 + 0x00000065 pid=31651 uid=10110 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+21:34:20 - 0x0000000b pid= 3134 uid= 1000 package=com.android.server.power.FaceDownDetector
+21:34:20 - 0x00000052 pid= 5819 uid=10203 package=com.oplus.systemui.preventmode.ProximitySensorEventListener
+21:34:20 - 0x00000052 pid= 5819 uid=10203 package=com.android.systemui.util.sensors.ThresholdSensorImpl
+21:34:20 - 0x00000052 pid= 3134 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController
+21:34:20 - 0x0000060f pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController
+21:34:20 - 0x00000033 pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController
+21:34:20 - 0x00000110 pid= 3134 uid= 1000 package=com.android.server.wm.WindowOrientationListener
+21:34:06 + 0x00000110 pid= 3134 uid= 1000 package=com.android.server.wm.WindowOrientationListener samplingPeriod=66667us batchingPeriod=0us
+21:34:06 + 0x0000000b pid= 3134 uid= 1000 package=com.android.server.power.FaceDownDetector samplingPeriod=200000us batchingPeriod=2000000us
+21:34:05 + 0x00000052 pid= 5819 uid=10203 package=com.android.systemui.util.sensors.ThresholdSensorImpl samplingPeriod=20000us batchingPeriod=0us
+21:34:05 + 0x00000052 pid= 5819 uid=10203 package=com.oplus.systemui.preventmode.ProximitySensorEventListener samplingPeriod=200000us batchingPeriod=0us
+21:34:05 + 0x00000052 pid= 3134 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController samplingPeriod=250000us batchingPeriod=0us
+21:34:05 + 0x0000060f pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController samplingPeriod=200000us batchingPeriod=0us
+21:34:05 + 0x00000033 pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController samplingPeriod=200000us batchingPeriod=0us
+21:33:57 - 0x00000052 pid= 5819 uid=10203 package=com.oplus.systemui.preventmode.ProximitySensorEventListener
+21:33:57 - 0x00000052 pid= 5819 uid=10203 package=com.android.systemui.util.sensors.ThresholdSensorImpl
+21:33:57 - 0x00000052 pid= 3134 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController
+21:33:57 - 0x0000060f pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController
+21:33:57 - 0x00000033 pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController
+21:33:57 - 0x00000110 pid= 3134 uid= 1000 package=com.android.server.wm.WindowOrientationListener
+21:33:57 - 0x00000052 pid= 3134 uid= 1000 package=com.android.server.biometrics.sensors.fingerprint.util.ProximitySensorManager
+21:33:56 + 0x00000110 pid= 3134 uid= 1000 package=com.android.server.wm.WindowOrientationListener samplingPeriod=66667us batchingPeriod=0us
+21:33:56 + 0x00000052 pid= 5819 uid=10203 package=com.android.systemui.util.sensors.ThresholdSensorImpl samplingPeriod=20000us batchingPeriod=0us
+21:33:56 + 0x00000052 pid= 5819 uid=10203 package=com.oplus.systemui.preventmode.ProximitySensorEventListener samplingPeriod=200000us batchingPeriod=0us
+21:33:56 + 0x00000052 pid= 3134 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController samplingPeriod=250000us batchingPeriod=0us
+21:33:56 + 0x0000060f pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController samplingPeriod=200000us batchingPeriod=0us
+21:33:56 + 0x00000033 pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController samplingPeriod=200000us batchingPeriod=0us
+21:33:56 + 0x00000052 pid= 3134 uid= 1000 package=com.android.server.biometrics.sensors.fingerprint.util.ProximitySensorManager samplingPeriod=66667us batchingPeriod=0us
+21:19:31 - 0x00000033 pid= 3134 uid= 1000 package=com.android.server.biometrics.log.ALSProbe
+21:04:30 - 0x0000000b pid= 3134 uid= 1000 package=com.android.server.power.FaceDownDetector
+21:04:30 - 0x00000052 pid= 5819 uid=10203 package=com.oplus.systemui.preventmode.ProximitySensorEventListener
+21:04:30 - 0x00000052 pid= 5819 uid=10203 package=com.android.systemui.util.sensors.ThresholdSensorImpl
+21:04:30 - 0x00000052 pid= 3134 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController
+21:04:30 - 0x00000110 pid= 3134 uid= 1000 package=com.android.server.wm.WindowOrientationListener
+21:04:30 - 0x0000060f pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController
+21:04:30 - 0x00000033 pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController
+21:04:20 + 0x0000000b pid= 3134 uid= 1000 package=com.android.server.power.FaceDownDetector samplingPeriod=200000us batchingPeriod=2000000us
+21:04:19 - 0x00000052 pid= 3134 uid= 1000 package=com.android.server.biometrics.sensors.fingerprint.util.ProximitySensorManager
+21:04:19 + 0x00000110 pid= 3134 uid= 1000 package=com.android.server.wm.WindowOrientationListener samplingPeriod=66667us batchingPeriod=0us
+21:04:19 + 0x00000033 pid= 3134 uid= 1000 package=com.android.server.biometrics.log.ALSProbe samplingPeriod=200000us batchingPeriod=0us
+21:04:19 + 0x00000052 pid= 5819 uid=10203 package=com.android.systemui.util.sensors.ThresholdSensorImpl samplingPeriod=20000us batchingPeriod=0us
+21:04:19 + 0x00000052 pid= 3134 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController samplingPeriod=250000us batchingPeriod=0us
+21:04:19 + 0x0000060f pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController samplingPeriod=200000us batchingPeriod=0us
+21:04:19 + 0x00000033 pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController samplingPeriod=200000us batchingPeriod=0us
+21:04:19 + 0x00000052 pid= 5819 uid=10203 package=com.oplus.systemui.preventmode.ProximitySensorEventListener samplingPeriod=200000us batchingPeriod=0us
+21:02:53 - 0x0000000b pid= 3134 uid= 1000 package=com.android.server.power.FaceDownDetector
+21:02:52 - 0x00000052 pid= 3134 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController
+21:02:52 - 0x0000060f pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController
+21:02:52 - 0x00000033 pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController
+21:02:52 - 0x00000110 pid= 3134 uid= 1000 package=com.android.server.wm.WindowOrientationListener
+21:02:52 + 0x00000052 pid= 3134 uid= 1000 package=com.android.server.biometrics.sensors.fingerprint.util.ProximitySensorManager samplingPeriod=66667us batchingPeriod=0us
+20:51:38 - 0x00000065 pid=16204 uid=10314 package=X.05ee
+20:51:28 + 0x0000000b pid= 3134 uid= 1000 package=com.android.server.power.FaceDownDetector samplingPeriod=200000us batchingPeriod=2000000us
+20:51:28 - 0x00000052 pid= 3134 uid= 1000 package=com.android.server.biometrics.sensors.fingerprint.util.ProximitySensorManager
+20:51:28 + 0x00000110 pid= 3134 uid= 1000 package=com.android.server.wm.WindowOrientationListener samplingPeriod=66667us batchingPeriod=0us
+20:51:27 - 0x00000052 pid= 5819 uid=10203 package=com.oplus.systemui.preventmode.ProximitySensorEventListener
+20:51:27 - 0x00000052 pid= 5819 uid=10203 package=com.android.systemui.util.sensors.ThresholdSensorImpl
+20:51:27 + 0x00000052 pid= 5819 uid=10203 package=com.android.systemui.util.sensors.ThresholdSensorImpl samplingPeriod=20000us batchingPeriod=0us
+20:51:27 - 0x00000033 pid= 3134 uid= 1000 package=com.android.server.biometrics.log.ALSProbe
+20:51:27 + 0x00000033 pid= 3134 uid= 1000 package=com.android.server.biometrics.log.ALSProbe samplingPeriod=200000us batchingPeriod=0us
+20:51:27 + 0x00000052 pid= 3134 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController samplingPeriod=250000us batchingPeriod=0us
+20:51:27 + 0x0000060f pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController samplingPeriod=200000us batchingPeriod=0us
+20:51:27 + 0x00000052 pid= 5819 uid=10203 package=com.oplus.systemui.preventmode.ProximitySensorEventListener samplingPeriod=200000us batchingPeriod=0us
+20:51:27 + 0x00000033 pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController samplingPeriod=200000us batchingPeriod=0us
+20:16:18 + 0x00000065 pid=16204 uid=10314 package=X.05ee samplingPeriod=200000us batchingPeriod=0us
+20:16:04 - 0x0000000b pid= 3134 uid= 1000 package=com.android.server.power.FaceDownDetector
+20:16:03 - 0x00000052 pid= 3134 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController
+20:16:03 - 0x0000060f pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController
+20:16:03 - 0x00000033 pid= 3134 uid= 1000 package=com.android.server.display.OplusLightSensorController
+20:16:03 - 0x00000110 pid= 3134 uid= 1000 package=com.android.server.wm.WindowOrientationListener
+20:16:03 + 0x00000052 pid= 3134 uid= 1000 package=com.android.server.biometrics.sensors.fingerprint.util.ProximitySensorManager samplingPeriod=66667us batchingPeriod=0us
+20:11:44 - 0x00000052 pid= 5819 uid=10203 package=com.oplus.systemui.preventmode.ProximitySensorEventListener
+20:11:44 + 0x0000000b pid= 3134 uid= 1000 package=com.android.server.power.FaceDownDetector samplingPeriod=200000us batchingPeriod=2000000us
+20:11:44 - 0x00000052 pid= 5819 uid=10203 package=com.android.systemui.util.sensors.ThresholdSensorImpl
+20:11:44 - 0x00000052 pid= 3134 uid= 1000 package=com.android.server.biometrics.sensors.fingerprint.util.ProximitySensorManager

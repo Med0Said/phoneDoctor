@@ -4,8 +4,9 @@ A desktop tool that scans a USB-connected Android phone (Android 8+, any brand) 
 produces a health report: battery, storage, device state and more. It is **read-only**: it never
 changes settings, deletes data or installs anything on the phone.
 
-> Status: **stage 1 (vertical slice)**. Device info, battery and storage checks, the GUI shell,
-> JSON save/load and the HTML report work. Other categories, the liquid and charging tests,
+> Status: **stage 2**. Device, battery, storage, memory/CPU, display, sensors, connectivity and
+> camera/audio checks, the GUI shell,
+> JSON save/load and the HTML report work. Software health, apps, security, the liquid and charging tests,
 > interactive hardware tests, PDF export, scan comparison and packaging come in later stages.
 
 ## Install (development)
@@ -57,6 +58,29 @@ Headless scan (handy for testing):
 | Battery | charge cycles | `cycle_count`, `battery_cc` (OPPO), `battery_cycle` (Samsung) |
 | Storage | internal space, partitions, largest apps, SD card | `df`, `dumpsys diskstats`, `sm list-volumes` |
 | Storage | basic health | read-only `/data` mount, write latency (flash wear needs root, later stage) |
+| Memory & CPU | RAM, swap, low-memory kills | `/proc/meminfo`, logcat |
+| Memory & CPU | CPU clusters, capped cores, load | cpufreq sysfs, `/proc/loadavg` |
+| Memory & CPU | thermal state | `dumpsys thermalservice` status + active cooling, thermal zones (≥75 °C Warning, ≥90 °C Critical) |
+| Display | panel | resolution, size, refresh rates, HDR, luminance, state, brightness |
+| Display | errors in logs | panel / DSI / ESD / HWC failures in the recent log |
+| Sensors | list, declared-but-missing | `pm list features` vs `dumpsys sensorservice` (missing = Critical) |
+| Sensors | per sensor | recent readings: working, frozen (Warning), no recent data (Unknown), software-emulated |
+| Connectivity | Wi-Fi, Bluetooth, mobile/SIM, NFC, GPS, USB | GPS uses Android's GNSS statistics (fixes, satellite CN0) |
+| Camera & Audio | cameras, audio devices | facing, MP, flash, API level; speaker/earpiece/mic registered; re-read when the vendor HAL is restarting |
+| Camera & Audio | errors in logs | strong failure patterns only (HAL died, camera error state, amplifier faults) |
+
+### Privacy
+
+Reports are meant to be shared with repair shops, so personal identifiers are stripped from all
+stored raw output of the connectivity and location commands: MAC and IP addresses, Wi-Fi names,
+coordinates, cell-tower IDs and IMEI/IMSI-length numbers. The full system log is never stored; only
+the redacted lines that matched an error pattern are kept. (`--debug` captures are local and are
+**not** redacted.)
+
+### Log-based checks
+
+The system log only keeps recent history (on a busy phone that can be just minutes). Every
+log-based result states the time window it covered; "none found" means none in that window.
 
 ### Statuses and score
 

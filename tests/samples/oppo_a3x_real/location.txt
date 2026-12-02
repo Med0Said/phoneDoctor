@@ -1,0 +1,130 @@
+Location Manager State:
+  User Info:
+    current users: u[0]
+  Location Settings:
+    Location Setting: false
+    Location Allow/Deny Packages:
+    Throttling Allow Packages:
+      com.oplus.location
+      com.google.android.gms
+      com.coloros.findmyphone
+    Emergency Bypass Allow Packages:
+      com.google.android.dialer[*]
+      com.google.android.gms[.thunderbird]
+  Location Controller Extra Package: com.google.android.gms.location.history [disabled]
+  Location Providers:
+    passive provider:
+      service: unregistered
+      listeners:
+        1000/android[SensorNotificationService]/B658EE5F Request[PASSIVE, minUpdateInterval=+30m0s0ms, minUpdateDistance=100000.0, WorkSource{1000 android}] (inactive)
+        1001/com.oplus.nhs/D1606A23 {na} Request[PASSIVE, minUpdateInterval=0, WorkSource{1001 com.oplus.nhs}] (inactive)
+      last location=null
+      enabled=false
+      allowed=true
+      identity=1000/android[LocationService]
+      properties=ProviderProperties[powerUsage=Low, accuracy=Fine]
+    fused provider:
+      service: ProviderRequest[OFF]
+      last location=null
+      enabled=false
+      allowed=true
+      identity=10110/com.google.android.gms[fused_location_provider]
+      extra attribution tags={awareness_provider, activity_recognition_provider, network_location_provider, gnss_location_provider, network_location_calibration, current_semantic_location, fused_location_provider, wearable_flp_shim, geofencer_provider}
+      properties=ProviderProperties[powerUsage=Low, accuracy=Fine, supports=[bearing,speed,altitude]]
+      stationary throttled=false (not idle) (not stationary)
+      target service=10110/com.google.android.gms/com.google.android.location.fused.FusedLocationService@1
+      connected=true
+    gps provider:
+      service: ProviderRequest[OFF]
+      last location=null
+      enabled=false
+      allowed=true
+      identity=1000/android[GnssService]
+      properties=ProviderProperties[powerUsage=High, accuracy=Fine, requires=satellite, supports=[bearing,speed,altitude]]
+      stationary throttled=false (not idle) (not stationary)
+      mStarted=false   (changed +10d5h42m4s326ms ago)
+      isInPowerSavingMode=false
+      mBatchingEnabled=true
+      mBatchingStarted=false
+      mBatchSize=20
+      mFixInterval=0
+      GNSS_KPI_START
+        KPI logging start time: +2m4s413ms
+        KPI logging end time: +32d19h51m25s860ms
+        Number of location reports: 4193
+        Percentage location failure: 0.14309563558311472
+        Number of TTFF reports: 9
+        TTFF mean (sec): 3.7441111111111116
+        TTFF standard deviation (sec): 2.2792888971219085
+        Number of position accuracy reports: 4187
+        Position accuracy mean (m): 8.427550517490607
+        Position accuracy standard deviation (m): 3.2832789022731435
+        Number of CN0 reports: 3903
+        Top 4 Avg CN0 mean (dB-Hz): 33.00799383373099
+        Top 4 Avg CN0 standard deviation (dB-Hz): 3.8082350159410447
+        Total number of sv status messages processed: 144920
+        Total number of L5 sv status messages processed: 0
+        Total number of sv status messages processed, where sv is used in fix: 89895
+        Total number of L5 sv status messages processed, where sv is used in fix: 0
+        Number of L5 CN0 reports: 0
+        Used-in-fix constellation types: GPS GLONASS BEIDOU GALILEO 
+      GNSS_KPI_END
+      Power Metrics
+        Time on battery (min): 208.52045
+        Amount of time (while on battery) Top 4 Avg CN0 > 20.0 dB-Hz (min): 0.0
+        Amount of time (while on battery) Top 4 Avg CN0 <= 20.0 dB-Hz (min): 0.0
+        Energy consumed while on battery (mAh): 0.0
+      Hardware Version: 
+    network provider:
+      service: ProviderRequest[OFF]
+      listeners:
+        10235/com.google.android.as/57CE425C {na} (COARSE) Request[@+6h0m0s0ms LOW_POWER, minUpdateDistance=100000.0, WorkSource{10235 com.google.android.as}] (inactive)
+      last location=null
+      enabled=false
+      allowed=true
+      identity=10110/com.google.android.gms[network_location_provider]
+      extra attribution tags={awareness_provider, activity_recognition_provider, network_location_provider, gnss_location_provider, network_location_calibration, current_semantic_location, fused_location_provider, wearable_flp_shim, geofencer_provider}
+      properties=ProviderProperties[powerUsage=Medium, accuracy=Fine, requires=network, supports=[altitude]]
+      stationary throttled=false (not idle) (not stationary)
+      target service=10110/com.google.android.gms/com.google.android.location.network.NetworkLocationService@2
+      connected=true
+  Historical Aggregate Location Provider Data:
+    GnssMeasurement:
+      10154/com.google.android.apps.maps: min/max interval = 0s/0s, total/active/foreground duration = +11s110ms/0/0, locations = 0
+    passive:
+      10110/com.google.android.gms[fused_location_provider]: min/max interval = 0s/<id>s, total/active/foreground duration = +1d3h59m29s324ms/+2h9m44s910ms/+1d3h59m29s307ms, locations = 8442
+      1000/android: min/max interval = passive/passive, total/active/foreground duration = +1h10m26s176ms/+1h10m25s756ms/+1h10m26s157ms, locations = 8408
+      1000/android[SensorNotificationService]: min/max interval = passive/passive, total/active/foreground duration = +32d19h49m12s591ms/+2h9m47s868ms/+32d19h49m12s589ms, locations = 3
+      10175/com.coloros.weather.service: min/max interval = passive/passive, total/active/foreground duration = +1m12s299ms/+45s385ms/0, locations = 1
+      10179/com.coloros.weather2: min/max interval = passive/passive, total/active/foreground duration = +2h17m27s744ms/+12m31s742ms/+1m2s652ms, locations = 5
+      10294/com.glovo: min/max interval = passive/passive, total/active/foreground duration = +1h23m14s942ms/0/+8m46s240ms, locations = 0
+      1001/com.oplus.nhs: min/max interval = passive/passive, total/active/foreground duration = +32d19h49m17s392ms/+2h9m45s29ms/+32d19h49m17s391ms, locations = 8430
+    gps:
+      10110/com.google.android.gms[fused_location_provider]: min/max interval = 0s/1s, total/active/foreground duration = +26m11s958ms/+26m11s814ms/+26m11s921ms, locations = 1545
+      10175/com.coloros.weather.service: min/max interval = 5s/5s, total/active/foreground duration = +1s516ms/+1s511ms/0, locations = 0
+      10179/com.coloros.weather2: min/max interval = 5s/5s, total/active/foreground duration = +477ms/+316ms/+317ms, locations = 0
+      10154/com.google.android.apps.maps: min/max interval = 0s/0s, total/active/foreground duration = +1h10m28s951ms/+1h10m21s636ms/+1h10m21s215ms, locations = 6801
+    network:
+      10175/com.coloros.weather.service: min/max interval = 5s/5s, total/active/foreground duration = +4s540ms/+4s539ms/0, locations = 1
+      10235/com.google.android.as: min/max interval = 21600s/21600s, total/active/foreground duration = +32d12h44m49s353ms/+2h9m45s920ms/+32d12h44m49s132ms, locations = 4
+      1000/android[GnssService]: min/max interval = 1s/1s, total/active/foreground duration = +12s367ms/+12s194ms/+12s254ms, locations = 7
+      10179/com.coloros.weather2: min/max interval = 5s/5s, total/active/foreground duration = +4s167ms/+4s114ms/+4s135ms, locations = 5
+      10154/com.google.android.apps.maps: min/max interval = 0s/0s, total/active/foreground duration = +617ms/+616ms/+616ms, locations = 1
+  GNSS Manager:
+    Capabilities: [SCHEDULING MSB GEOFENCING LOW_POWER_MODE SATELLITE_BLOCKLIST]
+    GNSS Hardware Model Name: aidl-impl
+    Status Provider:
+      service: unregistered
+      listeners:
+        1001/com.oplus.nhs/DFDE84ED {na} (inactive)
+        10110/com.google.android.gms[network_location_provider]/0EE48D38 (inactive)
+    Measurements Provider:
+      service: unregistered
+    Antenna Info Provider:
+      Antenna Infos: null
+      service: unregistered
+  Geofence Manager:
+    service: unregistered
+  Event Log:
+    10-31 02:51:00.600: passive provider +registration 1001/com.oplus.nhs/D1606A23 -> Request[PASSIVE, minUpdateInterval=0, WorkSource{1001 com.oplus.nhs}]
+    10-31 02:51:03.856: [u0] visible
