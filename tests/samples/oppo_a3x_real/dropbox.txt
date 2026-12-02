@@ -1,0 +1,11 @@
+Drop box contents: 4 entries
+Max entries: 1000
+Low priority rate limit period: 2000 ms
+Low priority tags: {data_app_wtf, keymaster, system_server_wtf, system_app_strictmode, system_app_wtf, system_server_strictmode, data_app_strictmode, netstats}
+
+2026-12-02 09:53:14 data_app_anr (compressed text, 4503 bytes)
+2026-12-02 12:22:41 data_app_anr (compressed text, 25019 bytes)
+2026-12-02 12:23:08 data_app_anr (compressed text, 125147 bytes)
+2026-12-02 12:31:27 data_app_anr (compressed text, 119567 bytes)
+
+Usage: dumpsys dropbox [--print|--file] [YYYY-mm-dd] [HH:MM:SS] [tag]

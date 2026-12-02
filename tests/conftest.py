@@ -45,7 +45,7 @@ class FakeDevice:
             return s("dumpsys_battery.txt")
         if cmd.startswith("for d in battery bms"):
             return s("power_supply.txt")
-        if cmd.startswith("dumpsys batterystats"):
+        if cmd.startswith("dumpsys batterystats | grep -iE"):
             return s("batterystats.txt")
         if cmd.startswith("df -k"):
             return s("df.txt")
@@ -83,6 +83,17 @@ class FakeDevice:
             ("dumpsys nfc", "nfc.txt"), ("dumpsys location", "location.txt"), ("dumpsys usb", "usb.txt"),
             ("dumpsys media.camera", "camera.txt"), ("dumpsys media.audio_policy", "audio_policy.txt"),
             ("logcat ", "logcat.txt"),
+            # ---- stage 3 (order matters: specific prefixes first)
+            ("dumpsys batterystats | grep -A60", "power_use.txt"),
+            ("dumpsys dropbox --print data_app_anr", "dropbox_data_app_anr.txt"),
+            ("dumpsys dropbox --print data_app_crash", "dropbox_data_app_crash.txt"),
+            ("dumpsys dropbox --print SYSTEM_RESTART", "dropbox_SYSTEM_RESTART.txt"),
+            ("dumpsys dropbox", "dropbox.txt"),
+            ("pm list packages -3 -i -U", "pm_user.txt"), ("pm list packages -s -U", "pm_system.txt"),
+            ("pm list packages -d", "pm_disabled.txt"), ("dumpsys package packages", "permissions.txt"),
+            ("getenforce", "getenforce.txt"), ("appops query-op", "appops_install.txt"),
+            ("dumpsys device_policy", "device_policy.txt"), ("dmesg", "dmesg.txt"),
+            ("su -c id", "su_id.txt"), ("su -c 'dmesg", "root_dmesg.txt"), ("su -c 'for f in", "root_flash.txt"),
         ]
         for prefix, name in stage2:
             if cmd.startswith(prefix):

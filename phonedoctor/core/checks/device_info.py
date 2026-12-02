@@ -94,6 +94,9 @@ class DeviceInfoCheck(Check):
         results.append(self._uptime(ctx))
         results.append(self._root(ctx, props))
         results.append(self._bootloader(props))
+        for r in results:
+            if r.id in ("device.root", "device.bootloader"):
+                r.category = "security"
         return results
 
     # ---------------------------------------------------------------------

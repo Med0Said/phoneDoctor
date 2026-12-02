@@ -160,7 +160,9 @@ class ResultsView(QWidget):
             cl = QVBoxLayout(card)
             t = QLabel(cs.title)
             t.setObjectName("h2")
-            sc = QLabel(("–" if cs.score is None else str(cs.score)) + f"   {STATUS_TEXT[cs.worst]}")
+            unk = cs.counts.get("UNKNOWN", 0)
+            sc = QLabel(("–" if cs.score is None else str(cs.score)) + f"   {STATUS_TEXT[cs.worst]}"
+                        + (f"  ({unk} not readable)" if unk and cs.worst != Status.UNKNOWN else ""))
             sc.setStyleSheet(f"font-size: 18px; font-weight: 700; color: {STATUS_COLOR[cs.worst]};")
             cl.addWidget(t)
             cl.addWidget(sc)

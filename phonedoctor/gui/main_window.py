@@ -122,8 +122,14 @@ class MainWindow(QMainWindow):
             ("root", "Root extras (requires root)"),
         )):
             cb = QCheckBox(label)
-            cb.setEnabled(False)
-            cb.setToolTip("Coming in a later stage")
+            if key == "security":
+                cb.setChecked(True)
+                cb.setToolTip("Patch level, SELinux, encryption, unknown sources, Play Protect, risky apps")
+            elif key == "root":
+                cb.setToolTip("Only runs on a rooted phone. Accept the root prompt on the phone. Read-only.")
+            else:
+                cb.setEnabled(False)
+                cb.setToolTip("Coming in a later stage")
             self.extra_boxes[key] = cb
             ol.addWidget(cb, 1 + i // 3, 1 + i % 3)
         self.debug_cb = QCheckBox("Debug: save raw command outputs")
@@ -278,7 +284,9 @@ class MainWindow(QMainWindow):
         if not (self.adb and d and d.ready):
             QMessageBox.warning(self, APP_NAME, "No authorised phone is connected.")
             return
-        options = ScanOptions(full=self.full_rb.isChecked(), debug=self.debug_cb.isChecked())
+        options = ScanOptions(full=self.full_rb.isChecked(), debug=self.debug_cb.isChecked(),
+                              security=self.extra_boxes["security"].isChecked(),
+                              root_extras=self.extra_boxes["root"].isChecked())
         checks = checks_for(options)
         self.scan_checks = checks
         while self.card_grid.count():

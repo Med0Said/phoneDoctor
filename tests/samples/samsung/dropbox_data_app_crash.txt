@@ -1,0 +1,7 @@
+2026-11-28 09:10:00 data_app_crash (text, 3000 bytes)
+Process: com.example.flaky
+Subject: java.lang.NullPointerException
+2026-11-28 09:12:00 data_app_crash (text, 3000 bytes)
+Process: com.example.flaky
+2026-11-28 09:15:00 data_app_crash (text, 3000 bytes)
+Process: com.example.flaky

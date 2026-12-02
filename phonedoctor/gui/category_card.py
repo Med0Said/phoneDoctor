@@ -47,4 +47,7 @@ class CategoryCard(QFrame):
         text = STATUS_TEXT[cs.worst]
         if n_bad:
             text += f" · {n_bad} issue{'s' if n_bad > 1 else ''}"
+        n_unknown = sum(1 for x in self.results if x.status == Status.UNKNOWN)
+        if n_unknown and cs.worst != Status.UNKNOWN:
+            text += f" · {n_unknown} not readable"
         self._paint(cs.worst, text)

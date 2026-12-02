@@ -56,6 +56,7 @@ def build_context(scan: ScanResult) -> dict:
             "score_color": svg_chart.score_color(cs.score),
             "worst": cs.worst,
             "coverage": cs.coverage,
+            "unknown": cs.counts.get("UNKNOWN", 0),
             "bar": svg_chart.bar(cs.score),
             "results": results,
         })

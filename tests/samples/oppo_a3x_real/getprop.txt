@@ -63,3 +63,10 @@
 [ro.soc.model]: [SM6115]
 [ro.vendor.oplus.market.name]: [OPPO A3x]
 [gsm.sim.state]: [LOADED,LOADED]
+[persist.sys.boot.reason.history]: [reboot,ota,1793411480
+reboot,novib,1793411406
+reboot,novib,1792545591
+reboot,,1791269969]
+[sys.boot.reason]: [reboot,ota]
+[ro.crypto.state]: [encrypted]
+[ro.crypto.type]: [file]

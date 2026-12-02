@@ -1,0 +1,4 @@
+[ 1201.112233] mmc0: Timeout waiting for hardware interrupt.
+[ 1201.112290] blk_update_request: I/O error, dev mmcblk0, sector 123456 op 0x0:(READ)
+[ 1305.000001] EXT4-fs error (device mmcblk0p42): ext4_find_entry:1455: inode #2: comm init: reading directory lblock 0
+[ 1400.000000] healthd: battery l=31 v=3311 t=30.1 h=2 st=3

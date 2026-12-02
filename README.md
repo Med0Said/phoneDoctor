@@ -4,10 +4,10 @@ A desktop tool that scans a USB-connected Android phone (Android 8+, any brand) 
 produces a health report: battery, storage, device state and more. It is **read-only**: it never
 changes settings, deletes data or installs anything on the phone.
 
-> Status: **stage 2**. Device, battery, storage, memory/CPU, display, sensors, connectivity and
-> camera/audio checks, the GUI shell,
-> JSON save/load and the HTML report work. Software health, apps, security, the liquid and charging tests,
-> interactive hardware tests, PDF export, scan comparison and packaging come in later stages.
+> Status: **stage 3**. All automatic Phase 1 checks (device, battery, storage, memory/CPU, display,
+> sensors, connectivity, camera/audio, software health, apps, security, root extras), the GUI,
+> JSON save/load and the HTML report work. The liquid and charging tests, interactive hardware
+> tests, PDF export, scan comparison and packaging come in later stages.
 
 ## Install (development)
 
@@ -43,6 +43,7 @@ Headless scan (handy for testing):
 .\.venv\Scripts\python.exe -m phonedoctor --scan-to scan.json --html report.html --debug
 ```
 
+Options: `--full`, `--no-security`, `--root-extras` (rooted phones; accept the root prompt).
 `--debug` writes verbose logs and saves every raw command output to
 `%LOCALAPPDATA%\PhoneDoctor\debug\<timestamp>\`. Logs are in `%LOCALAPPDATA%\PhoneDoctor\logs\`.
 
@@ -68,6 +69,21 @@ Headless scan (handy for testing):
 | Connectivity | Wi-Fi, Bluetooth, mobile/SIM, NFC, GPS, USB | GPS uses Android's GNSS statistics (fixes, satellite CN0) |
 | Camera & Audio | cameras, audio devices | facing, MP, flash, API level; speaker/earpiece/mic registered; re-read when the vendor HAL is restarting |
 | Camera & Audio | errors in logs | strong failure patterns only (HAL died, camera error state, amplifier faults) |
+
+| Software health | app crashes, ANRs | `dumpsys dropbox` history + recent log; same app 3+ times = Warning |
+| Software health | system crashes | system_server restarts, watchdog, tombstones, kernel crash logs |
+| Software health | restarts | `persist.sys.boot.reason.history`: panic / watchdog / thermal = unexpected |
+| Software health | SELinux denials, kernel log | info only; kernel log needs root |
+| Apps | inventory, battery use, sources, permissions | per-UID power use since last charge (background ≥3 % of capacity = Warning); apps from outside stores with SMS/mic/contacts = Warning |
+| Security | patch age, Android support | patch >12 months Warning, >24 Critical; approximate Google support dates |
+| Security | SELinux, encryption, Play Protect | `getenforce`, `ro.crypto.*`, verifier settings |
+| Security | developer options | flagged but **not scored** (USB debugging must be on to scan) |
+| Security | unknown sources, risky apps | apps allowed to install apps; `core/data/known_risky.json`; accessibility / notification / device-admin access held by apps from outside stores |
+| Security | root, bootloader | reported by the device check under Security |
+| Root extras | flash wear, kernel errors, partition integrity | only if root is detected **and** the option is ticked; `su -c` read-only; eMMC/UFS JEDEC life estimates, dmesg, dm-verity |
+
+`core/data/known_risky.json` is deliberately short: add package names only from verified indicator
+sources. The risky-apps check is not a malware scanner.
 
 ### Privacy
 

@@ -43,6 +43,21 @@ WEIGHTS: dict[str, float] = {
     "camera_audio.audio_errors": 1.0,
     "connectivity.mobile": 2.0,
     "connectivity.wifi": 1.5,
+    "software.system": 2.0,
+    "software.reboots": 2.5,
+    "software.crashes": 1.5,
+    "software.anrs": 1.0,
+    "apps.battery": 1.0,
+    "apps.permissions": 0.5,
+    "security.patch": 2.0,
+    "security.support": 1.0,
+    "security.selinux": 2.0,
+    "security.risky": 3.0,
+    "security.unknown_sources": 0.5,
+    "security.play_protect": 1.0,
+    "root.flash": 3.0,
+    "root.integrity": 3.0,
+    "root.kernel": 1.5,
 }
 
 
@@ -55,9 +70,13 @@ def is_scorable(r: CheckResult) -> bool:
 
 
 def worst_status(results: list[CheckResult]) -> Status:
-    if not results:
-        return Status.SKIPPED
-    return max((r.status for r in results), key=lambda s: SEVERITY[s])
+    """Headline status of a group: a real problem wins; otherwise OK if anything
+    was verified OK (unread items are counted separately), else UNKNOWN/SKIPPED."""
+    statuses = {r.status for r in results}
+    for s in (Status.CRITICAL, Status.WARNING, Status.OK, Status.UNKNOWN):
+        if s in statuses:
+            return s
+    return Status.SKIPPED
 
 
 def score_category(cat_id: str, results: list[CheckResult]) -> CategoryScore:

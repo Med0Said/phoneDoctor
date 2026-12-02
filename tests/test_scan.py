@@ -93,3 +93,12 @@ def test_html_report_self_contained():
     assert not re.search(r'(src|href)\s*=\s*["\']https?://', html)
     assert "<script" not in html
     assert "Battery capacity (wear)" in html
+
+
+def test_category_headline_status():
+    from phonedoctor.core.scoring import worst_status
+    ok, unk, warn = _r("battery.a", Status.OK), _r("battery.b", Status.UNKNOWN), _r("battery.c", Status.WARNING)
+    assert worst_status([ok, unk]) == Status.OK          # one unreadable item does not hide verified OKs
+    assert worst_status([ok, unk, warn]) == Status.WARNING
+    assert worst_status([unk]) == Status.UNKNOWN
+    assert worst_status([]) == Status.SKIPPED

@@ -9,7 +9,8 @@ from . import APP_NAME, __version__
 from .core.paths import setup_logging
 
 
-def _cli_scan(out_json: str, html: str | None, full: bool, debug: bool, serial: str | None) -> int:
+def _cli_scan(out_json: str, html: str | None, full: bool, debug: bool, serial: str | None,
+              security: bool = True, root_extras: bool = False) -> int:
     """Headless scan (no GUI) - handy for testing on a real phone."""
     from .core.adb import Adb, find_adb
     from .core.checks import ScanOptions
@@ -33,7 +34,7 @@ def _cli_scan(out_json: str, html: str | None, full: bool, debug: bool, serial: 
         print("Several devices connected; pass --serial:", ", ".join(d.serial for d in ready), file=sys.stderr)
         return 4
     dev = adb.device(ready[0].serial)
-    scan = run_scan(dev, ScanOptions(full=full, debug=debug),
+    scan = run_scan(dev, ScanOptions(full=full, debug=debug, security=security, root_extras=root_extras),
                     on_progress=lambda i, n, name: print(f"[{i}/{n}] {name}"))
     scan.save(out_json)
     print(f"Saved {out_json}; overall score {scan.overall_score}")
@@ -50,13 +51,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--html", metavar="FILE", help="with --scan-to: also write an HTML report")
     ap.add_argument("--full", action="store_true", help="with --scan-to: full scan")
     ap.add_argument("--serial", help="with --scan-to: device serial when several are connected")
+    ap.add_argument("--no-security", action="store_true", help="with --scan-to: skip security checks")
+    ap.add_argument("--root-extras", action="store_true", help="with --scan-to: run root-only checks if rooted")
     args = ap.parse_args(argv)
 
     log_file = setup_logging(args.debug)
     logging.getLogger(__name__).info("%s %s starting, log at %s", APP_NAME, __version__, log_file)
 
     if args.scan_to:
-        return _cli_scan(args.scan_to, args.html, args.full, args.debug, args.serial)
+        return _cli_scan(args.scan_to, args.html, args.full, args.debug, args.serial,
+                         security=not args.no_security, root_extras=args.root_extras)
 
     from PySide6.QtCore import QTimer
     from PySide6.QtWidgets import QApplication

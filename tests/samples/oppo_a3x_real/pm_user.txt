@@ -1,0 +1,5 @@
+package:com.example.browser  installer=com.android.vending uid:10375
+package:com.example.social  installer=com.android.vending uid:10378
+package:com.example.video  installer=com.android.vending uid:10155
+package:com.example.sideload  installer=null uid:10390
+package:com.coloros.note  installer=null uid:10203

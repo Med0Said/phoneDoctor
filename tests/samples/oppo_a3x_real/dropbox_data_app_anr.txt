@@ -1,0 +1,50 @@
+2026-12-02 09:53:14 data_app_anr (compressed text, 4503 bytes)
+Process: com.example.app1
+Package: com.example.app1 v2024800040 (48.0.4)
+Subject: No response to onStartJob
+Cmd line: com.example.app1
+Cmd line: com.example.app1
+2026-12-02 12:22:41 data_app_anr (compressed text, 25019 bytes)
+Process: com.example.app2
+Package: com.example.app2 v2646007 (26.46.7)
+Subject: No response to onStartJob
+Cmd line: com.example.app2
+Cmd line: com.example.app2
+2026-12-02 12:23:08 data_app_anr (compressed text, 125147 bytes)
+Process: com.example.app3
+Package: com.example.app3 v430005904 (1.100.59)
+Subject: Input dispatching timed out (c3b4ddb com.example.app3/com.example.app4 (server) is not responding. Waited 5000ms for FocusEvent(hasFocus=true))
+Cmd line: com.example.app3
+Cmd line: com.example.app3
+Cmd line: system_server
+Cmd line: system_server
+Cmd line: com.example.app5
+Cmd line: com.example.app5
+Cmd line: com.example.app6
+Cmd line: com.example.app6
+Cmd line: com.example.app7
+Cmd line: com.example.app7
+Cmd line: com.example.app8
+Cmd line: com.example.app8
+Cmd line: app.olauncher
+Cmd line: app.olauncher
+Cmd line: com.example.app3:sandboxed_process0:com.example.app9:0
+Cmd line: com.example.app3:sandboxed_process0:com.example.app9:0
+2026-12-02 12:31:27 data_app_anr (compressed text, 119567 bytes)
+Process: com.example.app3
+Package: com.example.app3 v430005904 (1.100.59)
+Subject: Input dispatching timed out (88d12ed com.example.app3/com.example.app4 (server) is not responding. Waited 5000ms for FocusEvent(hasFocus=true))
+Cmd line: com.example.app3
+Cmd line: com.example.app3
+Cmd line: system_server
+Cmd line: system_server
+Cmd line: com.example.app5
+Cmd line: com.example.app5
+Cmd line: com.example.app6
+Cmd line: com.example.app6
+Cmd line: com.example.app7
+Cmd line: com.example.app7
+Cmd line: com.example.app8
+Cmd line: com.example.app8
+Cmd line: app.olauncher
+Cmd line: app.olauncher

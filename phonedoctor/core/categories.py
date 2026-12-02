@@ -27,6 +27,7 @@ CATEGORIES: dict[str, Category] = {c.id: c for c in [
     Category("liquid", "Liquid exposure", 1.0, "Indicators of liquid exposure"),
     Category("charging", "Charging", 2.0, "Measured charging performance"),
     Category("hardware_tests", "Hardware tests", 2.0, "Interactive hardware tests"),
+    Category("root", "Root extras", 1.5, "Flash wear, kernel log and partition integrity (requires root)"),
 ]}
 
 

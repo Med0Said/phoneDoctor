@@ -1,0 +1,8 @@
+  Package [com.example.social] (aab87de):
+        android.permission.CAMERA: granted=true, flags=[ USER_SET]
+        android.permission.RECORD_AUDIO: granted=true, flags=[ USER_SET]
+        android.permission.READ_CONTACTS: granted=true, flags=[ USER_SET]
+  Package [com.example.browser] (1783fd5):
+        android.permission.CAMERA: granted=true, flags=[ USER_SET]
+  Package [com.example.sideload] (1783fd6):
+        android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET]

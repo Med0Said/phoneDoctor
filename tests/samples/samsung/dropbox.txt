@@ -1,0 +1,12 @@
+Drop box contents: 9 entries
+Max entries: 1000
+
+2026-11-28 08:01:02 SYSTEM_BOOT (text, 512 bytes)
+2026-11-28 09:10:00 data_app_crash (text, 3000 bytes)
+2026-11-28 09:12:00 data_app_crash (text, 3000 bytes)
+2026-11-28 09:15:00 data_app_crash (text, 3000 bytes)
+2026-11-29 10:00:00 SYSTEM_RESTART (text, 9000 bytes)
+2026-11-29 10:00:30 SYSTEM_RESTART (text, 9000 bytes)
+2026-11-30 11:00:00 SYSTEM_RESTART (text, 9000 bytes)
+2026-11-30 12:00:00 data_app_anr (text, 1000 bytes)
+2026-11-30 13:00:00 system_app_wtf (text, 100 bytes)

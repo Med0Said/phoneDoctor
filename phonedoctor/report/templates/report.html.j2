@@ -95,7 +95,8 @@
       <div class="muted">{{ s.title }}</div>
       <div class="score">{{ s.score if s.score is not none else "–" }}</div>
       {{ s.bar | safe }}
-      <div><span class="badge {{ s.worst | status_class }}">{{ s.worst | status_label }}</span></div>
+      <div><span class="badge {{ s.worst | status_class }}">{{ s.worst | status_label }}</span>
+        {% if s.unknown and s.worst.value != "UNKNOWN" %}<span class="badge tag">{{ s.unknown }} not readable</span>{% endif %}</div>
     </div>
     {% endfor %}
   </div>

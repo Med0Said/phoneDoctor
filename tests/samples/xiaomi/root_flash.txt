@@ -1,0 +1,2 @@
+/sys/class/mmc_host/mmc0/mmc0:0001/life_time=0x0a 0x09
+/sys/class/mmc_host/mmc0/mmc0:0001/pre_eol_info=0x02

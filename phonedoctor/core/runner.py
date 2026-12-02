@@ -72,7 +72,12 @@ def run_scan(
                 if check.requires_root and not ctx.cache.get("root_detected"):
                     res = [CheckResult(id=check.id, category=check.category, title=check.title,
                                        status=Status.SKIPPED, requires_root=True,
-                                       details="Requires root; root was not detected.", kind=Kind.INFO)]
+                                       details="Requires root; root was not detected on this phone.",
+                                       kind=Kind.INFO)]
+                elif check.option and not getattr(options, check.option, False):
+                    res = [CheckResult(id=check.id, category=check.category, title=check.title,
+                                       status=Status.SKIPPED, requires_root=check.requires_root,
+                                       details="Not selected in the scan options.", kind=Kind.INFO)]
                 else:
                     res = check.run(ctx)
             except (DeviceDisconnected, DeviceUnauthorized) as e:

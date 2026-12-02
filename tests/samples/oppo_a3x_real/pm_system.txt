@@ -1,0 +1,4 @@
+package:android uid:1000
+package:com.android.systemui uid:10110
+package:com.google.android.gms uid:10250
+package:com.android.chrome uid:10180

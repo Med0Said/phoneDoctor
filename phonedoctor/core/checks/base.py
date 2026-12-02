@@ -17,11 +17,12 @@ RAW_LIMIT = 200_000  # chars of raw output kept per command in a scan file
 @dataclass
 class ScanOptions:
     full: bool = False            # Full scan (slower commands) vs Quick
+    security: bool = True
     root_extras: bool = False
     debug: bool = False
 
     def to_dict(self) -> dict:
-        return {"mode": "full" if self.full else "quick",
+        return {"mode": "full" if self.full else "quick", "security": self.security,
                 "root_extras": self.root_extras, "debug": self.debug}
 
 
@@ -103,18 +104,19 @@ class Check:
     title: str = ""
     requires_root: bool = False
     full_only: bool = False
+    option: str | None = None     # ScanOptions flag that must be on (None = always runs)
 
     def run(self, ctx: ScanContext) -> list[CheckResult]:
         raise NotImplementedError
 
     # helpers --------------------------------------------------------------
     def result(self, sub_id: str, title: str, status: Status, **kw) -> CheckResult:
+        kw.setdefault("requires_root", self.requires_root)
         return CheckResult(
             id=f"{self.id}.{sub_id}" if sub_id else self.id,
             category=self.category,
             title=title,
             status=status,
-            requires_root=self.requires_root,
             **kw,
         )
 

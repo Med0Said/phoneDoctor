@@ -1,0 +1,6 @@
+{
+  "_comment": "Package names of known malicious or stalkerware apps. Extend this list from trusted indicator sources (e.g. the Echap stalkerware-indicators project). Format: package -> reason. Only add entries you have verified.",
+  "packages": {
+    "ahmyth.mine.king.ahmyth": "AhMyth remote-access trojan (default build package name)"
+  }
+}
