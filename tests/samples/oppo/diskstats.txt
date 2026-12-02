@@ -1,0 +1,17 @@
+Latency: 3ms [512B Data Write]
+Recent Disk Write Speed (kB/s) = 30112
+Data-Free: 41835320K / 112090684K total = 37% free
+File-based Encryption: true
+App Size: 8123456789
+App Data Size: 6123456789
+App Cache Size: 912345678
+Photos Size: 15123456789
+Videos Size: 9123456789
+Audio Size: 23456789
+Downloads Size: 523456789
+System Size: 18123456789
+Other Size: 1123456789
+Package Names: ["com.instagram.android","com.facebook.katana"]
+App Sizes: [212345678,312345678]
+App Data Sizes: [1123456789,823456789]
+Cache Sizes: [412345678,212345678]

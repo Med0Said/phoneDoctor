@@ -1,0 +1,22 @@
+Current Battery Service state:
+  (UPDATES STOPPED -- use 'reset' to restart)
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Max charging current: 3000000
+  Max charging voltage: 9000000
+  Charge counter: 2210000
+  status: 2
+  health: 2
+  present: true
+  level: 55
+  scale: 100
+  voltage: 3912
+  temperature: 412
+  technology: Li-ion
+  LED charging: true
+  current now: 1450
+  charge counter: 2210000
+  Adaptive Fast Charging Settings: true
+  Super Fast Charging Settings: true
+  FEATURE_WIRELESS_FAST_CHARGER_CONTROL: true

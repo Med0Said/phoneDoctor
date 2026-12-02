@@ -1,0 +1,2 @@
+Latency: 4ms [512B Data Write]
+Data-Free: 12860020K / 53003396K total = 24% free

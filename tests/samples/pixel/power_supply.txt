@@ -1,0 +1,14 @@
+battery/present=1
+battery/status=Charging
+battery/health=Good
+battery/capacity=75
+battery/technology=Li-ion
+battery/temp=286
+battery/voltage_now=4155000
+battery/current_now=812000
+battery/charge_full=3950000
+battery/charge_full_design=4355000
+battery/charge_counter=3166000
+battery/cycle_count=212
+battery/charge_type=Fast
+battery/charge_full=

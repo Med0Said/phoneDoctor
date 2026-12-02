@@ -1,0 +1,13 @@
+battery/present=1
+battery/status=Charging
+battery/health=Good
+battery/capacity=64
+battery/temp=335
+battery/voltage_now=4012
+battery/current_now=-1830
+battery/battery_fcc=3420
+battery/battery_soh=76
+battery/battery_cc=455
+battery/battery_rm=2190
+battery/design_capacity=4500
+battery/charge_type=

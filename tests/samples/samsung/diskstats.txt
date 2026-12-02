@@ -1,0 +1,13 @@
+Latency: 312ms [512B Data Write]
+Recent Disk Write Speed (kB/s) = 2311
+Data-Free: 4214432K / 110559656K total = 3% free
+File-based Encryption: true
+App Size: 12345678901
+App Data Size: 23456789012
+App Cache Size: 3456789012
+Photos Size: 34567890123
+Videos Size: 21234567890
+Audio Size: 1234567890
+Downloads Size: 2345678901
+System Size: 15000000000
+Other Size: 3456789012

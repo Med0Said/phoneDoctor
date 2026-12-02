@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ app }} report – {{ device_name }}</title>
+<style>
+  :root {
+    --ink: #1d232b; --muted: #5b6470; --line: #e3e6ea; --bg: #f6f7f9; --card: #fff;
+    --ok: #2e9e5b; --warning: #e08a00; --critical: #d64545; --unknown: #8a8f98; --skipped: #b5bac2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+         color: var(--ink); background: var(--bg); }
+  .page { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1, h2, h3 { line-height: 1.25; margin: 0 0 .4em; }
+  h2 { font-size: 1.35rem; margin-top: 1.6em; }
+  h3 { font-size: 1.05rem; }
+  .muted { color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin: 12px 0; }
+  .cover { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+  .cover .meta { flex: 1 1 320px; }
+  .cover h1 { font-size: 1.9rem; }
+  .kv { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; font-size: .92rem; }
+  .kv dt { color: var(--muted); } .kv dd { margin: 0; overflow-wrap: anywhere; }
+  .badge { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: .78rem; font-weight: 600;
+           color: #fff; white-space: nowrap; vertical-align: middle; }
+  .badge.ok { background: var(--ok); } .badge.warning { background: var(--warning); }
+  .badge.critical { background: var(--critical); } .badge.unknown { background: var(--unknown); }
+  .badge.skipped { background: var(--skipped); }
+  .badge.tag { background: #eef1f4; color: var(--muted); font-weight: 500; }
+  .cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .cat { border: 1px solid var(--line); border-left: 5px solid var(--unknown); border-radius: 10px; padding: 10px 12px; background: var(--card); }
+  .cat .score { font-size: 1.5rem; font-weight: 700; }
+  .issue { border-left: 4px solid var(--warning); padding: 8px 12px; margin: 8px 0; background: #fffaf2; border-radius: 0 8px 8px 0; }
+  .issue.critical { border-color: var(--critical); background: #fdf3f3; }
+  .issue p { margin: .2em 0; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 700px) { .split { grid-template-columns: 1fr; } }
+  .result { border-top: 1px solid var(--line); padding: 12px 0; }
+  .result:first-of-type { border-top: 0; }
+  .result-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .result-head .value { font-weight: 600; }
+  table.metrics { width: 100%; border-collapse: collapse; font-size: .88rem; margin-top: 6px; }
+  table.metrics th, table.metrics td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.metrics th { color: var(--muted); font-weight: 600; }
+  table.metrics td.src { color: var(--muted); font-size: .8rem; overflow-wrap: anywhere; }
+  .rec { background: #f0f6ff; border-radius: 8px; padding: 6px 10px; margin-top: 6px; font-size: .92rem; }
+  details { margin-top: 6px; }
+  details summary { cursor: pointer; color: var(--muted); font-size: .85rem; }
+  pre { white-space: pre-wrap; word-break: break-all; font-size: .75rem; background: #f3f4f6; padding: 8px; border-radius: 6px; max-height: 360px; overflow: auto; }
+  .disclaimer { font-size: .85rem; color: var(--muted); border-top: 1px solid var(--line); margin-top: 32px; padding-top: 12px; }
+  @media print {
+    body { background: #fff; font-size: 11pt; }
+    .page { max-width: none; padding: 0; }
+    .card, .cat { break-inside: avoid; }
+    .section { break-before: page; }
+    details { display: none; }
+    .issue, .badge, .cat { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ======================= COVER ======================= -->
+  <section class="card cover">
+    <div>{{ gauge | safe }}</div>
+    <div class="meta">
+      <div class="muted">{{ app }} health report</div>
+      <h1>{{ device_name }}</h1>
+      <dl class="kv">
+        <dt>Date</dt><dd>{{ date }}</dd>
+        {% if device.android %}<dt>Android</dt><dd>{{ device.android }}{% if device.vendor_ui %} · {{ device.vendor_ui }}{% endif %}</dd>{% endif %}
+        {% if device.security_patch %}<dt>Security patch</dt><dd>{{ device.security_patch }}</dd>{% endif %}
+        {% if device.serial %}<dt>Serial</dt><dd>{{ device.serial }}</dd>{% endif %}
+        <dt>Overall health</dt><dd><strong>{{ scan.overall_score if scan.overall_score is not none else "?" }}/100</strong> – {{ score_label }}</dd>
+        <dt>Data coverage</dt><dd>{{ coverage_pct }}% of scored checks could be read
+          {% if coverage_pct < 70 %}<span class="badge unknown">low confidence</span>{% endif %}</dd>
+        <dt>Scan</dt><dd>{{ scan.options.mode | default("quick") | capitalize }} scan, {{ app }} {{ version }}</dd>
+      </dl>
+      {% if not scan.complete %}
+      <p class="issue critical"><strong>Incomplete scan.</strong> {{ scan.errors | join("; ") }}</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- ======================= SUMMARY ======================= -->
+  <h2>Summary</h2>
+  <div class="cats">
+    {% for s in sections %}
+    <div class="cat" style="border-left-color: {{ s.score_color }}">
+      <div class="muted">{{ s.title }}</div>
+      <div class="score">{{ s.score if s.score is not none else "–" }}</div>
+      {{ s.bar | safe }}
+      <div><span class="badge {{ s.worst | status_class }}">{{ s.worst | status_label }}</span></div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="card">
+    <h3>What needs attention</h3>
+    {% if top_issues %}
+      {% for r in top_issues %}
+      <div class="issue {{ r.status | status_class }}">
+        <p><span class="badge {{ r.status | status_class }}">{{ r.status | status_label }}</span>
+           <strong>{{ category_title(r.category) }} – {{ r.title }}</strong>{% if r.value is not none %}: {{ r.value }}{% endif %}</p>
+        {% if r.recommendation %}<p>{{ r.recommendation }}</p>{% endif %}
+      </div>
+      {% endfor %}
+    {% else %}
+      <p>No problems were found in the checks that could be read.
+      {% if unknown_results %}{{ unknown_results | length }} check(s) could not be read on this phone and are marked “Unknown”: they were <em>not</em> counted as passed.{% endif %}</p>
+    {% endif %}
+  </div>
+
+  <div class="split">
+    <div class="card">
+      <h3>Hardware issues</h3>
+      {% for r in hardware_issues %}<p><span class="badge {{ r.status | status_class }}">{{ r.status | status_label }}</span> {{ r.title }}{% if r.value is not none %} – {{ r.value }}{% endif %}</p>
+      {% else %}<p class="muted">None found.</p>{% endfor %}
+    </div>
+    <div class="card">
+      <h3>Software & security issues</h3>
+      {% for r in software_issues %}<p><span class="badge {{ r.status | status_class }}">{{ r.status | status_label }}</span> {{ r.title }}{% if r.value is not none %} – {{ r.value }}{% endif %}</p>
+      {% else %}<p class="muted">None found.</p>{% endfor %}
+    </div>
+  </div>
+
+  <!-- ======================= CATEGORY SECTIONS ======================= -->
+  {% for s in sections %}
+  <section class="section">
+    <h2>{{ s.title }}
+      <span class="badge {{ s.worst | status_class }}">{{ s.worst | status_label }}</span>
+      {% if s.score is not none %}<span class="badge tag">{{ s.score }}/100</span>{% endif %}
+    </h2>
+    <p class="muted">{{ s.description }}</p>
+    <div class="card">
+      {% for r in s.results %}
+      <div class="result">
+        <div class="result-head">
+          <div><span class="badge {{ r.status | status_class }}">{{ r.status | status_label }}</span>
+            <strong>{{ r.title }}</strong>
+            {% if r.kind.value == "hardware" %}<span class="badge tag">hardware</span>{% elif r.kind.value == "software" %}<span class="badge tag">software</span>{% endif %}
+            {% if r.requires_root %}<span class="badge tag">requires root</span>{% endif %}
+          </div>
+          <div class="value">{{ r.value if r.value is not none else "not available" }}</div>
+        </div>
+        {% if r.recommendation %}<div class="rec">{{ r.recommendation }}</div>{% endif %}
+        {% if r.details %}<p class="muted">{{ r.details }}</p>{% endif %}
+        {% if r.metrics %}
+        <table class="metrics">
+          <tr><th>Measurement</th><th>Value</th><th>Normal range</th><th>Source</th></tr>
+          {% for m in r.metrics %}
+          <tr><td>{{ m.label }}</td><td>{{ m.display() }}</td><td>{{ m.normal or "–" }}</td><td class="src">{{ m.source }}</td></tr>
+          {% endfor %}
+        </table>
+        {% endif %}
+      </div>
+      {% endfor %}
+      {% if s.raw %}
+      <details><summary>Technical details: raw command output ({{ s.raw | length }} commands)</summary>
+        {% for cmd, out in s.raw.items() %}<pre>$ {{ cmd }}
+{{ out[:6000] }}{% if out | length > 6000 %}
+… ({{ out | length }} characters, truncated – full output in the saved scan JSON){% endif %}</pre>{% endfor %}
+      </details>
+      {% endif %}
+    </div>
+  </section>
+  {% endfor %}
+
+  <div class="disclaimer">
+    <p><strong>Disclaimer.</strong> This report is an indication based on what the phone's software reports over
+    ADB. It is not a certified hardware test. Values reported by manufacturers' drivers can be inaccurate, and
+    checks marked “Unknown” could not be read on this phone and were not counted as passed.
+    Liquid (water) damage can never be confirmed or ruled out by software.</p>
+    <p>Generated by {{ app }} {{ version }}. The scan only read information; nothing was changed on the phone.</p>
+  </div>
+</div>
+</body>
+</html>

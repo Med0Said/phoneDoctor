@@ -1,0 +1,11 @@
+battery/present=1
+battery/status=Discharging
+battery/health=Good
+battery/capacity=31
+battery/temp=301
+battery/voltage_now=3311000
+battery/current_now=-450000
+bms/charge_full=3380000
+bms/charge_full_design=5000000
+bms/cycle_count=642
+bms/voltage_now=3311000

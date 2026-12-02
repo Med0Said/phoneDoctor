@@ -1,0 +1,133 @@
+# PhoneDoctor
+
+A desktop tool that scans a USB-connected Android phone (Android 8+, any brand) over ADB and
+produces a health report: battery, storage, device state and more. It is **read-only**: it never
+changes settings, deletes data or installs anything on the phone.
+
+> Status: **stage 1 (vertical slice)**. Device info, battery and storage checks, the GUI shell,
+> JSON save/load and the HTML report work. Other categories, the liquid and charging tests,
+> interactive hardware tests, PDF export, scan comparison and packaging come in later stages.
+
+## Install (development)
+
+Requires Python 3.11+.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m phonedoctor
+```
+
+On macOS/Linux use `.venv/bin/python` instead.
+
+### ADB
+
+PhoneDoctor looks for `adb` in this order: `PHONEDOCTOR_ADB` env var, `PATH`, the app data folder
+(`%LOCALAPPDATA%\PhoneDoctor\platform-tools` on Windows), a bundled copy, then the usual Android SDK
+locations. If none is found it **asks** before downloading Google's official platform-tools from
+`dl.google.com` into the app data folder. You can also pick an adb binary via *File > Choose adb…*.
+
+## Usage
+
+1. On the phone, enable *Developer options* and *USB debugging* (the app shows per-brand steps).
+2. Connect the cable and accept the *Allow USB debugging?* prompt.
+3. Click **Scan phone**. Category cards fill in live.
+4. On the results page: overall score, issues sorted by severity (expand for details and advice),
+   all checks, and raw command output. **Export HTML** writes a single self-contained file;
+   **Save scan** writes JSON that can be reopened later with **Open scan…**.
+
+Headless scan (handy for testing):
+
+```powershell
+.\.venv\Scripts\python.exe -m phonedoctor --scan-to scan.json --html report.html --debug
+```
+
+`--debug` writes verbose logs and saves every raw command output to
+`%LOCALAPPDATA%\PhoneDoctor\debug\<timestamp>\`. Logs are in `%LOCALAPPDATA%\PhoneDoctor\logs\`.
+
+## Checks in this stage
+
+| Category | Check | Notes |
+|---|---|---|
+| Device | identity, Android version, uptime | model, market name, chipset, build, vendor UI (ColorOS, One UI, MIUI…) |
+| Device | IMEI | only Android 8–9; Android 10+ blocks it (reported as Skipped) |
+| Device | root, bootloader | su binary / root-manager apps / verified-boot props |
+| Battery | level, health flag, temperature, voltage, charging state | `dumpsys battery` + whitelisted `/sys/class/power_supply` nodes |
+| Battery | capacity (wear) | vendor state-of-health, or `charge_full`/`charge_full_design`, or OPPO `battery_fcc`, or batterystats learned capacity; <80 % Warning, <70 % Critical |
+| Battery | charge cycles | `cycle_count`, `battery_cc` (OPPO), `battery_cycle` (Samsung) |
+| Storage | internal space, partitions, largest apps, SD card | `df`, `dumpsys diskstats`, `sm list-volumes` |
+| Storage | basic health | read-only `/data` mount, write latency (flash wear needs root, later stage) |
+
+### Statuses and score
+
+`OK`, `WARNING`, `CRITICAL`, `UNKNOWN` (data could not be read: **never** counted as a pass) and
+`SKIPPED`. Category score = weighted average of OK (100) / WARNING (55) / CRITICAL (10) results;
+UNKNOWN, SKIPPED and informational results are excluded. Any CRITICAL caps the overall score at 59.
+The report shows *data coverage* so a high score from few readable checks is visible.
+
+Note: `dumpsys diskstats` makes Android write and delete a 512-byte temp file in `/data/system`
+to measure latency. That is the system's own self-test; no user data or settings are touched.
+
+## Project layout
+
+```
+phonedoctor/
+  core/adb.py            adb discovery/download, device list, timeouts, disconnect detection
+  core/models.py         CheckResult / Metric / ScanResult (+ JSON)
+  core/units.py          uV/mV, uA/mA, uAh/mAh, deci-degC normalisation (sign preserved)
+  core/parsers/          pure text parsers (unit-tested)
+  core/checks/           one module per check + registry in __init__.py
+  core/scoring.py        category and overall scores
+  core/runner.py         run_scan() + ScanWorker (QThread signals)
+  gui/                   PySide6 main window, connect guide, cards, results view
+  report/                Jinja2 template + HTML writer + inline SVG
+tests/                   pytest; samples/<vendor>/ hold command outputs
+```
+
+## Tests
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+No phone is needed. `tests/samples/` has outputs for Pixel, Samsung, Xiaomi and OPPO, including
+an overridden battery (`UPDATES STOPPED`), a sign-inverted `current_now` (OPPO), a full and slow
+storage, an unlocked/rooted device, and `adb devices` in every state.
+**These samples are hand-built from the documented output formats, not captured from real phones.**
+To add real ones, run a scan with `--debug` and copy the files from the debug folder into a new
+`tests/samples/<vendor>/` folder using the same file names.
+
+## Adding a new check
+
+1. Create `phonedoctor/core/checks/my_check.py`:
+
+```python
+from ..models import Kind, Metric, Status
+from .base import Check
+
+class MyCheck(Check):
+    id = "mything"          # result ids become "mything.<sub>"
+    category = "memory"     # a key of core/categories.py
+    title = "My thing"
+
+    def run(self, ctx):
+        text = ctx.shell_text("cat /proc/meminfo")       # recorded as raw data automatically
+        if not text:
+            return [self.unknown("total", "RAM", "meminfo not readable")]
+        ...
+        return [self.result("total", "RAM", Status.OK, value="8 GB",
+                            metrics=[Metric("Total", 8, "GB")])]
+```
+
+2. Put the parsing in `core/parsers/` as a pure function and test it with sample text.
+3. Register the class in `ALL_CHECKS` in `core/checks/__init__.py`; optionally add weights in
+   `core/scoring.py`.
+
+Rules: read-only commands only; return `UNKNOWN` with an explanation when a value is missing or
+implausible; never raise for vendor differences (the runner turns crashes into `UNKNOWN`, but
+don't rely on it); mark root-only checks with `requires_root = True`.
+
+## Disclaimer
+
+The report is an indication based on what the phone's software reports. It is not a certified
+hardware test, and liquid damage can never be confirmed or ruled out by software.

@@ -1,0 +1,4 @@
+    Estimated battery capacity: 4355 mAh
+    Last learned battery capacity: 3950 mAh
+    Min learned battery capacity: 3900 mAh
+    Max learned battery capacity: 4010 mAh

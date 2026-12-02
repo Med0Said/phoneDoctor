@@ -1,0 +1,7 @@
+Filesystem                     1K-blocks     Used Available Use% Mounted on
+/dev/block/dm-0                  6012300  5998012         0 100% /
+/dev/block/dm-2                  1218352  1215408         0 100% /vendor
+/dev/block/bootdevice/by-name/userdata
+                               110559656 106213840   4214432  97% /data
+/dev/fuse                      110559656 106213840   4214432  97% /storage/emulated
+/mnt/media_rw/3A2B-1C4D         62504960  20123456  42381504  33% /mnt/media_rw/3A2B-1C4D

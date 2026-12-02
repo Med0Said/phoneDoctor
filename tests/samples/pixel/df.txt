@@ -1,0 +1,8 @@
+Filesystem        1K-blocks     Used Available Use% Mounted on
+/dev/block/dm-6      832492   830016         0 100% /
+tmpfs               3881080     1588   3879492   1% /dev
+/dev/block/dm-7      316012   315060         0 100% /system_ext
+/dev/block/dm-8     2370132  2363748         0 100% /product
+/dev/block/dm-9      606120   604292         0 100% /vendor
+/dev/block/dm-48  119199880 98422188  20646620  83% /data
+/dev/fuse         119199880 98422188  20646620  83% /storage/emulated

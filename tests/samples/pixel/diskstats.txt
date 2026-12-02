@@ -1,0 +1,19 @@
+Latency: 1ms [512B Data Write]
+Recent Disk Write Speed (kB/s) = 41231
+Data-Free: 20646620K / 119199880K total = 17% free
+Cache-Free: 20646620K / 119199880K total = 17% free
+System-Free: 0K / 832492K total = 0% free
+File-based Encryption: true
+App Size: 9878543212
+App Data Size: 12873412311
+App Cache Size: 1873654321
+Photos Size: 31234567890
+Videos Size: 18765432101
+Audio Size: 123456789
+Downloads Size: 987654321
+System Size: 16123456789
+Other Size: 2345678901
+Package Names: ["com.google.android.youtube","com.whatsapp","com.spotify.music"]
+App Sizes: [312345678,98765432,87654321]
+App Data Sizes: [123456789,4123456789,512345678]
+Cache Sizes: [512345678,123456789,987654321]

@@ -1,0 +1,5 @@
+Filesystem        1K-blocks     Used Available Use% Mounted on
+/dev/block/dm-4     1534044  1529908         0 100% /
+/dev/block/dm-7      884300   882116         0 100% /my_product
+/dev/block/dm-45  112090684 70123908  41835320  63% /data
+/dev/fuse         112090684 70123908  41835320  63% /storage/emulated

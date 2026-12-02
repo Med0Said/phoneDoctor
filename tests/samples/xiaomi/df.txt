@@ -1,0 +1,4 @@
+Filesystem            1K-blocks    Used Available Use% Mounted on
+/dev/block/dm-3         3135216 3125432         0 100% /
+/dev/block/dm-5        53003396 40011920  12860020  76% /data
+/data/media            53003396 40011920  12860020  76% /storage/emulated
