@@ -16,11 +16,11 @@ USB MANAGER STATE (dumpsys usb):
     }
     USB Event Log=UsbDeviceManager activity
     USB Event=[
-      10-31 <ipv6> USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31100000 (has extras) }
-      12-02 <ipv6> USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=1225476, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
-      12-02 <ipv6> USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=1225477, ACTION=change, USB_STATE=CONFIGURED, DEVPATH=/devices/virtual/android_usb/android0}
-      12-02 <ipv6> USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31100000 (has extras) }
-      12-02 <ipv6> USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31100000 (has extras) }
+      10-31 02:51:19:830 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31100000 (has extras) }
+      12-02 22:25:57:849 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=1225476, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      12-02 22:25:57:952 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=1225477, ACTION=change, USB_STATE=CONFIGURED, DEVPATH=/devices/virtual/android_usb/android0}
+      12-02 22:25:58:003 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31100000 (has extras) }
+      12-02 22:25:58:039 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31100000 (has extras) }
     ]
   }
   host_manager={

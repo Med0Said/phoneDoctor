@@ -57,6 +57,7 @@ class ResultsView(QWidget):
     save_scan = Signal()
     open_scan = Signal()
     compare = Signal()
+    liquid_checklist = Signal()
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -74,6 +75,8 @@ class ResultsView(QWidget):
             ("Export HTML", self.export_html, True, "Save a self-contained HTML report"),
             ("Export PDF", self.export_pdf, False, "Coming in a later stage"),
             ("Save scan (JSON)", self.save_scan, True, "Save all results and raw data"),
+            ("Liquid checklist…", self.liquid_checklist, True,
+             "Check the liquid indicator sticker and answer a few questions"),
             ("Open scan…", self.open_scan, True, "Open a previously saved scan"),
             ("Compare…", self.compare, False, "Coming in a later stage"),
         ):
@@ -82,6 +85,8 @@ class ResultsView(QWidget):
             b.setToolTip(tip)
             b.clicked.connect(sig)
             bar.addWidget(b)
+            if text.startswith("Liquid"):
+                self.liquid_btn = b
         lay.addLayout(bar)
 
         self.tabs = QTabWidget()
@@ -136,6 +141,7 @@ class ResultsView(QWidget):
     # ------------------------------------------------------------------
     def show_scan(self, scan: ScanResult) -> None:
         self.scan = scan
+        self.liquid_btn.setEnabled(any(r.id == "liquid.risk" for r in scan.results))
         self.gauge.load(QByteArray(svg_chart.gauge(scan.overall_score, 170, score_label(scan.overall_score)).encode()))
         self.device_label.setText(scan.device_name())
         score = "?" if scan.overall_score is None else scan.overall_score

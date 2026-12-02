@@ -51,6 +51,11 @@
   details { margin-top: 6px; }
   details summary { cursor: pointer; color: var(--muted); font-size: .85rem; }
   pre { white-space: pre-wrap; word-break: break-all; font-size: .75rem; background: #f3f4f6; padding: 8px; border-radius: 6px; max-height: 360px; overflow: auto; }
+  .card.liquid { border-left: 6px solid var(--ok); }
+  .card.liquid.warning { border-left-color: var(--warning); }
+  .card.liquid.critical { border-left-color: var(--critical); }
+  .card.liquid.unknown { border-left-color: var(--unknown); }
+  .risk-level { font-size: 1.6rem; font-weight: 700; margin: 2px 0 8px; }
   .disclaimer { font-size: .85rem; color: var(--muted); border-top: 1px solid var(--line); margin-top: 32px; padding-top: 12px; }
   @media print {
     body { background: #fff; font-size: 11pt; }
@@ -138,6 +143,27 @@
       {% if s.score is not none %}<span class="badge tag">{{ s.score }}/100</span>{% endif %}
     </h2>
     <p class="muted">{{ s.description }}</p>
+    {% if s.id == "liquid" %}{% set risk = s.results | selectattr("id", "equalto", "liquid.risk") | first %}
+    {% if risk %}
+    <div class="card liquid {{ risk.status | status_class }}">
+      <div class="muted">Liquid exposure risk</div>
+      <div class="risk-level">{{ risk.value }}</div>
+      <p><strong>Important:</strong> {{ liquid_limitation }}</p>
+      {% set answers = risk.metrics | selectattr("source", "equalto", "user-reported (checklist)") | list %}
+      {% set evidence = risk.metrics | rejectattr("source", "equalto", "user-reported (checklist)") | list %}
+      <h3>Evidence</h3>
+      {% if evidence %}<table class="metrics"><tr><th>Evidence</th><th>Strength</th><th>Source</th><th class="src">Detail</th></tr>
+        {% for m in evidence %}<tr><td>{{ m.label }}</td><td>{{ m.value }}</td>
+          <td>{% if m.source.startswith("user-reported") %}<span class="badge tag">user-reported</span>{% else %}automatic{% endif %}</td>
+          <td class="src">{{ m.source.partition(": ")[2] }}</td></tr>{% endfor %}
+      </table>{% else %}<p class="muted">No evidence found in the sources that could be checked.</p>{% endif %}
+      <h3>Manual checklist <span class="badge tag">user-reported</span></h3>
+      {% if answers %}<table class="metrics"><tr><th>Question</th><th>Answer</th></tr>
+        {% for m in answers %}<tr><td>{{ m.label }}</td><td>{{ m.value }}</td></tr>{% endfor %}
+      </table>{% else %}<p class="muted">Not done. Use “Liquid checklist…” in PhoneDoctor to check the indicator
+        sticker and answer a few questions.</p>{% endif %}
+    </div>
+    {% endif %}{% endif %}
     <div class="card">
       {% for r in s.results %}
       <div class="result">

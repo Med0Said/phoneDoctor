@@ -1,0 +1,36 @@
+USB MANAGER STATE (dumpsys usb):
+{
+  device_manager={
+    handler={
+      connected=false
+      configured=false
+      usb_charging=false
+      kernel_state=DISCONNECTED
+    }
+    USB Event Log=UsbDeviceManager activity
+    USB Event=[
+      12-01 18:02:10:100 USB UEVENT: {SUBSYSTEM=android_usb, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      12-01 18:02:14:300 USB UEVENT: {SUBSYSTEM=android_usb, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      12-01 18:02:20:000 USB UEVENT: {SUBSYSTEM=android_usb, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      12-01 18:02:31:000 USB UEVENT: {SUBSYSTEM=android_usb, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      12-01 18:03:00:000 USB UEVENT: {SUBSYSTEM=android_usb, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      12-01 18:03:05:000 USB UEVENT: {SUBSYSTEM=android_usb, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+    ]
+  }
+  port_manager={
+    usb_ports={
+      port={
+        id=port0
+        supported_modes=dual
+        supports_compliance_warnings=true
+      }
+      status={
+        connected=false
+        current_mode=none
+        contaminant_presence_status=detected
+        usb_data_status=[disabled-contaminant]
+        compliance_warning_status=[other, missing_rp]
+      }
+    }
+  }
+}

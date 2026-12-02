@@ -1,0 +1,10 @@
+--------- beginning of main
+12-01 18:01:58.120  1200  1300 I UsbPortManager: USB port changed: port=UsbPort{id=port0}, status=UsbPortStatus{connected=false, contaminantPresenceStatus=not-detected}
+12-01 18:02:09.876  1200  1300 W UsbPortManager: Moisture detected on port0, disabling USB data and charging
+12-01 18:02:09.877  1200  1300 I UsbContaminantNotifier: contaminant presence detected, showing notification
+12-01 18:02:40.000  1200  1300 W BatteryService: Charging stopped: moisture in USB port
+12-01 18:05:00.000  1200  1300 I UsbPortManager: contaminant_presence_status=not-detected
+12-01 18:06:00.000   900   950 E ts_fts: touch esd recover triggered
+12-01 18:06:01.000   900   950 E ts_fts: touch esd recover triggered
+12-01 18:06:02.000   900   950 E ts_fts: touch esd recover triggered
+12-01 18:07:00.000  3229  3235 E Diag_Lib: [IMS_AP]"ims-rtp-daemon ims_rtp_qmi_handler_thread_func waiting on select thread>"

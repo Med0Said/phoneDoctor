@@ -4,10 +4,9 @@ A desktop tool that scans a USB-connected Android phone (Android 8+, any brand) 
 produces a health report: battery, storage, device state and more. It is **read-only**: it never
 changes settings, deletes data or installs anything on the phone.
 
-> Status: **stage 3**. All automatic Phase 1 checks (device, battery, storage, memory/CPU, display,
-> sensors, connectivity, camera/audio, software health, apps, security, root extras), the GUI,
-> JSON save/load and the HTML report work. The liquid and charging tests, interactive hardware
-> tests, PDF export, scan comparison and packaging come in later stages.
+> Status: **stage 4**. All automatic Phase 1 checks, the liquid-exposure check with its manual
+> checklist, the GUI, JSON save/load and the HTML report work. The charging test, interactive
+> hardware tests, PDF export, scan comparison and packaging come in later stages.
 
 ## Install (development)
 
@@ -84,6 +83,29 @@ Options: `--full`, `--no-security`, `--root-extras` (rooted phones; accept the r
 
 `core/data/known_risky.json` is deliberately short: add package names only from verified indicator
 sources. The risky-apps check is not a malware scanner.
+
+### Liquid exposure (`core/liquid.py`, `core/checks/liquid.py`)
+
+Software cannot confirm or rule out water damage, so the result is a **risk level** (NONE FOUND /
+POSSIBLE / LIKELY) with its evidence list, and the report always states this limitation. The phrase
+"no water damage" is never produced.
+
+| Evidence | Strength | Source |
+|---|---|---|
+| USB port reports contaminant/moisture now (`dumpsys usb`, Pixel/Samsung-style ports) | strong | automatic |
+| Moisture / liquid / "USB port disabled" events in logcat or dropbox; charging stopped for moisture | strong | automatic |
+| USB compliance warnings, ≥3 rapid disconnect/reconnect cycles, USB over-current/CC faults | moderate | automatic |
+| Speaker/earpiece/mic not detected | moderate | earlier result |
+| Frozen proximity/light/barometer/humidity, missing sensor, touch-controller resets (≥3), display or audio log errors, unexpected restarts, hot battery, voltage sag, plugged-but-discharging | weak | earlier results / log |
+| Indicator sticker red/pink, visible corrosion | strong | user-reported |
+| Fog under lens/screen, known liquid contact | moderate | user-reported |
+| Muffled speaker | weak | user-reported |
+
+Weights: strong 5, moderate 2, weak 1 (all weak items together capped at 3). Total ≥2 or any strong
+item → POSSIBLE; at least one strong item **and** total ≥6 → LIKELY. Weak signals alone can never
+reach LIKELY. After a scan, **Liquid checklist…** on the results page guides you to the indicator
+sticker (per-brand text) and asks four questions; answers are marked *user-reported* and the score
+is recomputed without re-scanning.
 
 ### Privacy
 

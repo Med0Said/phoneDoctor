@@ -229,3 +229,9 @@ def test_redaction():
 def test_scan_examples_are_redacted():
     m = scan(parse_logcat(LOGCAT), r"connected to")
     assert "192.168" not in m.examples[0] and "<mac>" in m.examples[0]
+
+
+def test_redaction_keeps_timestamps_but_removes_ipv6():
+    t = redact("12-02 22:25:57:849 USB UEVENT fe80::1c2d:3eff:fe4f:5a6b 2001:db8:0:0:0:0:2:1")
+    assert "22:25:57:849" in t
+    assert "fe80" not in t and "2001:db8" not in t

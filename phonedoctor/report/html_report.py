@@ -9,6 +9,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from .. import APP_NAME, __version__
 from ..core.categories import CATEGORIES, category_title
+from ..core.liquid import LIMITATION
 from ..core.models import Kind, ScanResult, SEVERITY, Status
 from ..core.scoring import issues, score_label
 from . import svg_chart
@@ -25,6 +26,7 @@ def _env() -> Environment:
     env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=select_autoescape(["html", "j2"]))
     env.filters["status_label"] = lambda s: STATUS_LABEL.get(Status(s), str(s))
     env.filters["status_class"] = lambda s: Status(s).value.lower()
+    env.tests["startswith"] = lambda v, prefix: str(v or "").startswith(prefix)
     env.filters["pretty_json"] = lambda v: json.dumps(v, indent=2, ensure_ascii=False, default=str)
     return env
 
@@ -80,6 +82,7 @@ def build_context(scan: ScanResult) -> dict:
         "unknown_results": unknown,
         "sections": sections,
         "category_title": category_title,
+        "liquid_limitation": LIMITATION,
     }
 
 

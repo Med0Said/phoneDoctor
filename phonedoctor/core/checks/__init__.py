@@ -6,6 +6,7 @@ from .battery import BatteryCheck
 from .camera_audio import CameraAudioCheck
 from .connectivity import ConnectivityCheck
 from .device_info import DeviceInfoCheck
+from .liquid import LiquidCheck
 from .display import DisplayCheck
 from .memory_cpu import MemoryCpuCheck
 from .sensors import SensorsCheck
@@ -27,6 +28,7 @@ ALL_CHECKS: list[type[Check]] = [
     SoftwareCheck,
     AppsCheck,
     SecurityCheck,
+    LiquidCheck,        # after the checks whose results it reuses
     RootExtrasCheck,
 ]
 
@@ -38,7 +40,7 @@ def checks_for(options: ScanOptions) -> list[Check]:
             continue
         # Optional groups: security is left out when unticked; root extras always
         # appears (as Skipped with the reason) so its absence is explained.
-        if cls.option == "security" and not options.security:
+        if cls.option in ("security", "liquid") and not getattr(options, cls.option):
             continue
         out.append(cls())
     return out

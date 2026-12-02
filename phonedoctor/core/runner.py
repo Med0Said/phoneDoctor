@@ -97,6 +97,7 @@ def run_scan(
                 res[0].raw_data = dict(ctx.current_raw)
         for r in res:
             scan.results.append(r)
+            ctx.results.append(r)
             if on_result:
                 on_result(r)
     if on_progress:

@@ -7,7 +7,11 @@ import re
 _RULES: list[tuple[re.Pattern, str]] = [
     (re.compile(r"\b(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}\b"), "<mac>"),
     (re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b"), "<ip>"),
-    (re.compile(r"\b(?:[0-9a-fA-F]{1,4}:){3,7}[0-9a-fA-F]{1,4}\b"), "<ipv6>"),
+    # IPv6: a full 8-group address, or a compressed one containing "::". Times like
+    # 22:25:57:849 have neither, so they are kept.
+    (re.compile(r"\b(?:[0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}\b"
+                r"|(?<![\w:])(?:[0-9a-fA-F]{1,4}:){1,6}:(?:[0-9a-fA-F]{1,4}(?::[0-9a-fA-F]{1,4})*)?(?![\w:])"),
+     "<ipv6>"),
     (re.compile(r"(SSID: )(\"[^\"]*\"|[^,]*)"), r"\1<ssid>"),
     (re.compile(r"\"[^\"\n]{1,64}\"(?=\s*(?:wpa|wep|sae|owe|open|psk|eap|none|MLO))", re.I), "<ssid>"),
     (re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+"), "<email>"),

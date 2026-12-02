@@ -60,6 +60,7 @@ class MainWindow(QMainWindow):
         self.results_page.export_html.connect(self.export_html)
         self.results_page.save_scan.connect(self.save_scan)
         self.results_page.open_scan.connect(self.open_scan)
+        self.results_page.liquid_checklist.connect(self.liquid_checklist)
         for p in (self.connect_page, self.scan_page, self.results_page):
             self.stack.addWidget(p)
         v.addWidget(self.stack, 1)
@@ -122,7 +123,11 @@ class MainWindow(QMainWindow):
             ("root", "Root extras (requires root)"),
         )):
             cb = QCheckBox(label)
-            if key == "security":
+            if key == "liquid":
+                cb.setChecked(True)
+                cb.setToolTip("Look for signs of liquid exposure. A manual checklist is available on the "
+                              "results page.")
+            elif key == "security":
                 cb.setChecked(True)
                 cb.setToolTip("Patch level, SELinux, encryption, unknown sources, Play Protect, risky apps")
             elif key == "root":
@@ -286,6 +291,7 @@ class MainWindow(QMainWindow):
             return
         options = ScanOptions(full=self.full_rb.isChecked(), debug=self.debug_cb.isChecked(),
                               security=self.extra_boxes["security"].isChecked(),
+                              liquid=self.extra_boxes["liquid"].isChecked(),
                               root_extras=self.extra_boxes["root"].isChecked())
         checks = checks_for(options)
         self.scan_checks = checks
@@ -368,6 +374,23 @@ class MainWindow(QMainWindow):
     def _back_to_scan(self) -> None:
         d = self.selected_device()
         self.stack.setCurrentIndex(PAGE_SCAN if d and d.ready else PAGE_CONNECT)
+
+    def liquid_checklist(self) -> None:
+        from ..core.checks.liquid import reassess
+        from .wizards.liquid_wizard import LiquidWizard
+        if not self.last_scan:
+            return
+        wiz = LiquidWizard(self.last_scan.device.get("brand"), self)
+        if wiz.exec() != LiquidWizard.Accepted:
+            return
+        try:
+            reassess(self.last_scan, wiz.answers())
+        except ValueError as e:
+            QMessageBox.information(self, APP_NAME, str(e))
+            return
+        self.results_page.show_scan(self.last_scan)
+        risk = next(r for r in self.last_scan.results if r.id == "liquid.risk")
+        self.statusBar().showMessage(f"Liquid exposure risk: {risk.value} (checklist added)", 10000)
 
     # ------------------------------------------------------------------ files
     def _default_name(self, ext: str) -> str:

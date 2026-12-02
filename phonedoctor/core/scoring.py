@@ -55,6 +55,7 @@ WEIGHTS: dict[str, float] = {
     "security.risky": 3.0,
     "security.unknown_sources": 0.5,
     "security.play_protect": 1.0,
+    "liquid.risk": 3.0,
     "root.flash": 3.0,
     "root.integrity": 3.0,
     "root.kernel": 1.5,

@@ -18,11 +18,14 @@ RAW_LIMIT = 200_000  # chars of raw output kept per command in a scan file
 class ScanOptions:
     full: bool = False            # Full scan (slower commands) vs Quick
     security: bool = True
+    liquid: bool = True
+    liquid_answers: dict | None = None   # manual checklist answers (see core/liquid.py)
     root_extras: bool = False
     debug: bool = False
 
     def to_dict(self) -> dict:
         return {"mode": "full" if self.full else "quick", "security": self.security,
+                "liquid": self.liquid, "liquid_answers": self.liquid_answers,
                 "root_extras": self.root_extras, "debug": self.debug}
 
 
@@ -33,6 +36,8 @@ class ScanContext:
     cache: dict[str, Any] = field(default_factory=dict)
     # raw outputs of the check currently running: {command: stdout}
     current_raw: dict[str, str] = field(default_factory=dict)
+    # results produced so far in this scan (later checks may reuse them)
+    results: list[CheckResult] = field(default_factory=list)
 
     def shell(self, cmd: str, timeout: float | None = None, private: bool = False) -> CommandResult:
         """Run a read-only command. private=True strips personal identifiers
