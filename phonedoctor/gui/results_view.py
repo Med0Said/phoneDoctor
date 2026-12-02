@@ -3,9 +3,8 @@ from __future__ import annotations
 
 import json
 
-from PySide6.QtCore import QByteArray, Qt, Signal
+from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QBrush, QColor, QFont
-from PySide6.QtSvgWidgets import QSvgWidget
 from PySide6.QtWidgets import (QFrame, QGridLayout, QHBoxLayout, QLabel, QListWidget,
                                QListWidgetItem, QPlainTextEdit, QPushButton, QSplitter,
                                QTabWidget, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget)
@@ -13,12 +12,12 @@ from PySide6.QtWidgets import (QFrame, QGridLayout, QHBoxLayout, QLabel, QListWi
 from ..core.categories import category_title
 from ..core.models import CheckResult, ScanResult, SEVERITY, Status
 from ..core.scoring import issues, score_label
-from ..report import svg_chart
+from .category_card import CategoryRow
 from .style import STATUS_COLOR, STATUS_TEXT
 
 
 def _status_item(item: QTreeWidgetItem, col: int, status: Status) -> None:
-    item.setText(col, STATUS_TEXT[status])
+    item.setText(col, STATUS_TEXT[status].upper())
     item.setForeground(col, QBrush(QColor(STATUS_COLOR[status])))
     f = QFont()
     f.setBold(True)
@@ -68,28 +67,32 @@ class ResultsView(QWidget):
         lay.setContentsMargins(20, 14, 20, 14)
 
         bar = QHBoxLayout()
+        bar.setSpacing(6)
         self.back_btn = QPushButton("← New scan")
+        self.back_btn.setObjectName("quiet")
         self.back_btn.clicked.connect(self.back)
         bar.addWidget(self.back_btn)
+        bar.addSpacing(12)
+
+        def add(text, sig, tip, obj=None):
+            btn = QPushButton(text)
+            btn.setToolTip(tip)
+            if obj:
+                btn.setObjectName(obj)
+            btn.clicked.connect(sig)
+            bar.addWidget(btn)
+            return btn
+
+        self.hw_btn = add("Hardware tests…", self.hardware_tests,
+                          "Touchscreen, display, speaker, microphone, cameras, buttons, fingerprint, charging port")
+        self.liquid_btn = add("Liquid checklist…", self.liquid_checklist,
+                              "Check the liquid indicator sticker and answer a few questions")
         bar.addStretch(1)
-        for text, sig, enabled, tip in (
-            ("Export HTML", self.export_html, True, "Save a self-contained HTML report"),
-            ("Export PDF", self.export_pdf, False, "Coming in a later stage"),
-            ("Save scan (JSON)", self.save_scan, True, "Save all results and raw data"),
-            ("Hardware tests…", self.hardware_tests, True,
-             "Touchscreen, display, speaker, microphone, cameras, buttons, fingerprint, charging port"),
-            ("Liquid checklist…", self.liquid_checklist, True,
-             "Check the liquid indicator sticker and answer a few questions"),
-            ("Open scan…", self.open_scan, True, "Open a previously saved scan"),
-            ("Compare…", self.compare, False, "Coming in a later stage"),
-        ):
-            b = QPushButton(text)
-            b.setEnabled(enabled)
-            b.setToolTip(tip)
-            b.clicked.connect(sig)
-            bar.addWidget(b)
-            if text.startswith("Liquid"):
-                self.liquid_btn = b
+        add("Compare…", self.compare, "Compare with a previously saved scan of this phone")
+        add("Open…", self.open_scan, "Open a previously saved scan")
+        add("Save scan", self.save_scan, "Save all results and raw data as JSON")
+        add("Export PDF", self.export_pdf, "Print the report to a PDF file")
+        add("Export HTML", self.export_html, "Save a self-contained HTML report", "primary")
         lay.addLayout(bar)
 
         self.tabs = QTabWidget()
@@ -98,28 +101,72 @@ class ResultsView(QWidget):
         # --- Summary tab
         summary = QWidget()
         s_lay = QVBoxLayout(summary)
+        s_lay.setContentsMargins(16, 14, 16, 12)
+        s_lay.setSpacing(12)
         top = QHBoxLayout()
-        self.gauge = QSvgWidget()
-        self.gauge.setFixedSize(170, 170)
-        top.addWidget(self.gauge)
+        top.setSpacing(28)
+        score_col = QVBoxLayout()
+        score_col.setSpacing(0)
+        eyebrow = QLabel("OVERALL HEALTH")
+        eyebrow.setObjectName("eyebrow")
+        num_row = QHBoxLayout()
+        num_row.setSpacing(4)
+        self.big_score = QLabel("–")
+        self.big_score.setObjectName("bignum")
+        of = QLabel("/100")
+        of.setObjectName("muted")
+        of.setAlignment(Qt.AlignBottom)
+        of.setStyleSheet("padding-bottom: 10px;")
+        num_row.addWidget(self.big_score)
+        num_row.addWidget(of)
+        num_row.addStretch(1)
+        self.score_word = QLabel()
+        self.score_word.setObjectName("h2")
+        score_col.addWidget(eyebrow)
+        score_col.addLayout(num_row)
+        score_col.addWidget(self.score_word)
+        top.addLayout(score_col)
+        rule = QFrame()
+        rule.setFrameShape(QFrame.VLine)
+        rule.setStyleSheet("color: #d9d6cf;")
+        top.addWidget(rule)
         info = QVBoxLayout()
+        info.setSpacing(4)
+        dev_eyebrow = QLabel("DEVICE")
+        dev_eyebrow.setObjectName("eyebrow")
         self.device_label = QLabel()
         self.device_label.setObjectName("h1")
-        self.score_text = QLabel()
-        self.score_text.setObjectName("h2")
         self.meta_label = QLabel()
         self.meta_label.setObjectName("muted")
         self.meta_label.setWordWrap(True)
+        info.addWidget(dev_eyebrow)
         info.addWidget(self.device_label)
-        info.addWidget(self.score_text)
         info.addWidget(self.meta_label)
         info.addStretch(1)
         top.addLayout(info, 1)
+        counts = QGridLayout()
+        counts.setHorizontalSpacing(14)
+        counts.setVerticalSpacing(2)
+        self.count_labels = {}
+        for i, st in enumerate((Status.CRITICAL, Status.WARNING, Status.UNKNOWN)):
+            n = QLabel("0")
+            n.setObjectName("mono")
+            n.setStyleSheet(f"font-size: 22px; font-weight: 600; color: {STATUS_COLOR[st]};")
+            n.setAlignment(Qt.AlignRight)
+            t = QLabel({Status.CRITICAL: "critical", Status.WARNING: "warning",
+                        Status.UNKNOWN: "not readable"}[st])
+            t.setObjectName("muted")
+            counts.addWidget(n, i, 0)
+            counts.addWidget(t, i, 1)
+            self.count_labels[st] = n
+        top.addLayout(counts)
         s_lay.addLayout(top)
         self.cat_grid = QGridLayout()
+        self.cat_grid.setHorizontalSpacing(10)
+        self.cat_grid.setVerticalSpacing(8)
         s_lay.addLayout(self.cat_grid)
-        lbl = QLabel("Issues (most severe first) – click to expand")
-        lbl.setObjectName("h2")
+        lbl = QLabel("ISSUES, MOST SEVERE FIRST")
+        lbl.setObjectName("eyebrow")
         s_lay.addWidget(lbl)
         self.issue_tree = _make_tree(["Status", "Check", "Result"])
         s_lay.addWidget(self.issue_tree, 1)
@@ -145,37 +192,31 @@ class ResultsView(QWidget):
     def show_scan(self, scan: ScanResult) -> None:
         self.scan = scan
         self.liquid_btn.setEnabled(any(r.id == "liquid.risk" for r in scan.results))
-        self.gauge.load(QByteArray(svg_chart.gauge(scan.overall_score, 170, score_label(scan.overall_score)).encode()))
+        self.big_score.setText("–" if scan.overall_score is None else str(scan.overall_score))
+        self.score_word.setText(score_label(scan.overall_score))
         self.device_label.setText(scan.device_name())
-        score = "?" if scan.overall_score is None else scan.overall_score
-        self.score_text.setText(f"Overall health: {score}/100 – {score_label(scan.overall_score)}")
-        meta = [f"Scanned {scan.finished_at or scan.started_at}",
-                f"{round(scan.overall_coverage * 100)}% of scored checks could be read"]
+        meta = []
         if scan.device.get("android"):
-            meta.insert(0, f"Android {scan.device['android']} · patch {scan.device.get('security_patch', '?')}")
+            meta.append(f"Android {scan.device['android']} · security patch {scan.device.get('security_patch', '?')}")
+        meta.append(f"Scanned {(scan.finished_at or scan.started_at).replace('T', ' ')[:16]}")
+        meta.append(f"{round(scan.overall_coverage * 100)} % of scored checks could be read")
         if not scan.complete:
             meta.append("INCOMPLETE: " + "; ".join(scan.errors))
         self.meta_label.setText("\n".join(meta))
+        listed = issues(scan)   # same items as the issue list below
+        self.count_labels[Status.CRITICAL].setText(str(sum(r.status == Status.CRITICAL for r in listed)))
+        self.count_labels[Status.WARNING].setText(str(sum(r.status == Status.WARNING for r in listed)))
+        self.count_labels[Status.UNKNOWN].setText(
+            str(sum(1 for r in scan.results if r.status == Status.UNKNOWN and r.kind.value != "info")))
 
         while self.cat_grid.count():
             w = self.cat_grid.takeAt(0).widget()
             if w:
                 w.deleteLater()
         for i, cs in enumerate(scan.category_scores):
-            card = QFrame()
-            card.setObjectName("card")
-            card.setStyleSheet(f"QFrame#card {{ background:#fff; border:1px solid #e3e6ea; "
-                               f"border-left:6px solid {STATUS_COLOR[cs.worst]}; border-radius:10px; border-top-left-radius:0; border-bottom-left-radius:0; }}")
-            cl = QVBoxLayout(card)
-            t = QLabel(cs.title)
-            t.setObjectName("h2")
-            unk = cs.counts.get("UNKNOWN", 0)
-            sc = QLabel(("–" if cs.score is None else str(cs.score)) + f"   {STATUS_TEXT[cs.worst]}"
-                        + (f"  ({unk} not readable)" if unk and cs.worst != Status.UNKNOWN else ""))
-            sc.setStyleSheet(f"font-size: 18px; font-weight: 700; color: {STATUS_COLOR[cs.worst]};")
-            cl.addWidget(t)
-            cl.addWidget(sc)
-            self.cat_grid.addWidget(card, i // 4, i % 4)
+            row = CategoryRow(cs.category)
+            row.show_score(cs)
+            self.cat_grid.addWidget(row, i // 2, i % 2)
 
         self.issue_tree.clear()
         bad = issues(scan)
@@ -186,7 +227,7 @@ class ResultsView(QWidget):
             it = QTreeWidgetItem(self.issue_tree, ["", f"{category_title(r.category)} – {r.title}", str(r.value or "")])
             _status_item(it, 0, r.status)
             _add_result_children(it, r)
-        for col, w in ((0, 90), (1, 280)):
+        for col, w in ((0, 112), (1, 300)):
             self.issue_tree.setColumnWidth(col, w)
 
         self.all_tree.clear()
@@ -203,7 +244,7 @@ class ResultsView(QWidget):
             it = QTreeWidgetItem(parent, ["", r.title, "not available" if r.value is None else str(r.value)])
             _status_item(it, 0, r.status)
             _add_result_children(it, r)
-        for col, w in ((0, 90), (1, 280)):
+        for col, w in ((0, 112), (1, 300)):
             self.all_tree.setColumnWidth(col, w)
 
         self.raw_list.clear()

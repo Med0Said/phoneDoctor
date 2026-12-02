@@ -4,10 +4,9 @@ A desktop tool that scans a USB-connected Android phone (Android 8+, any brand) 
 produces a health report: battery, storage, device state and more. It is **read-only**: it never
 changes settings, deletes data or installs anything on the phone.
 
-> Status: **stage 6**. All automatic Phase 1 checks, the liquid-exposure check with its manual
-> checklist, the interactive hardware tests, the GUI, JSON save/load and the HTML report work.
-> The charging-speed test (stage 5, postponed), PDF export, scan comparison and packaging are not
-> built yet.
+> Status: **stage 7**. All automatic checks, the liquid-exposure check, interactive hardware
+> tests, HTML and PDF reports, scan comparison and Windows packaging work. The charging-speed
+> test (stage 5) was postponed and is not built yet.
 
 ## Install (development)
 
@@ -37,13 +36,21 @@ locations. If none is found it **asks** before downloading Google's official pla
    all checks, and raw command output. **Export HTML** writes a single self-contained file;
    **Save scan** writes JSON that can be reopened later with **Open scan…**.
 
+Reports: **Export HTML** writes one self-contained file (no external requests); **Export PDF**
+prints the same page to A4 with Qt WebEngine (ships with PySide6, nothing else to install on
+Windows). **Compare…** opens an earlier saved scan of the phone and lists what got worse, better
+or changed: battery capacity, free storage, charge cycles and every check whose status moved. The
+comparison can be exported as HTML.
+
 Headless scan (handy for testing):
 
 ```powershell
 .\.venv\Scripts\python.exe -m phonedoctor --scan-to scan.json --html report.html --debug
 ```
 
-Options: `--full`, `--no-security`, `--root-extras` (rooted phones; accept the root prompt).
+Options: `--full`, `--no-security`, `--root-extras` (rooted phones; accept the root prompt),
+`--pdf FILE`. Reports from a saved scan without a phone:
+`python -m phonedoctor --report-from scan.json --html r.html --pdf r.pdf`.
 `--debug` writes verbose logs and saves every raw command output to
 `%LOCALAPPDATA%\PhoneDoctor\debug\<timestamp>\`. Logs are in `%LOCALAPPDATA%\PhoneDoctor\logs\`.
 
@@ -216,6 +223,24 @@ class MyCheck(Check):
 Rules: read-only commands only; return `UNKNOWN` with an explanation when a value is missing or
 implausible; never raise for vendor differences (the runner turns crashes into `UNKNOWN`, but
 don't rely on it); mark root-only checks with `requires_root = True`.
+
+## Packaging (Windows)
+
+```powershell
+.uild.ps1             # dist\PhoneDoctor\PhoneDoctor.exe (folder build, ~565 MB, mostly Qt WebEngine)
+.uild.ps1 -BundleAdb  # also downloads Google's platform-tools and bundles adb
+```
+
+`phonedoctor.spec` also builds on macOS (`.app`) and Linux with `pyinstaller phonedoctor.spec`;
+build on each target OS. Without bundled adb the app uses the one on the PC or offers to download
+it on first run. The packaged app is windowed: CLI flags still work, output goes to the log file.
+
+## Design
+
+The interface is deliberately quiet: warm paper background, a near-black header band, one deep
+teal accent, muted status colours (forest green / amber-brown / brick red) that survive printing,
+and tabular monospace numbers. Colours live in `gui/style.py` and at the top of
+`report/templates/report.html.j2`; keep the two in sync.
 
 ## Disclaimer
 

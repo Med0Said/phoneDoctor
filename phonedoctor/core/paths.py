@@ -52,8 +52,9 @@ def setup_logging(debug: bool = False) -> Path:
     )
     fh.setFormatter(fmt)
     root.addHandler(fh)
-    sh = logging.StreamHandler()
-    sh.setFormatter(fmt)
-    sh.setLevel(logging.DEBUG if debug else logging.WARNING)
-    root.addHandler(sh)
+    if sys.stderr is not None:          # windowed (PyInstaller) builds have no console
+        sh = logging.StreamHandler()
+        sh.setFormatter(fmt)
+        sh.setLevel(logging.DEBUG if debug else logging.WARNING)
+        root.addHandler(sh)
     return log_file

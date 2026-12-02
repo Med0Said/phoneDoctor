@@ -44,11 +44,25 @@ def _cli_scan(out_json: str, html: str | None, full: bool, debug: bool, serial: 
     return 0
 
 
+def _cli_pdf(scan_json: str, pdf: str) -> int:
+    import PySide6.QtWebEngineCore  # noqa: F401  (before QApplication)
+    from PySide6.QtWidgets import QApplication
+
+    from .core.models import ScanResult
+    from .report.pdf_report import write_pdf
+    app = QApplication.instance() or QApplication(sys.argv[:1])  # noqa: F841
+    write_pdf(ScanResult.load(scan_json), pdf)
+    print(f"PDF {pdf}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="phonedoctor", description=f"{APP_NAME} {__version__}")
     ap.add_argument("--debug", action="store_true", help="verbose log + save raw command outputs")
     ap.add_argument("--scan-to", metavar="JSON", help="run a scan without the GUI and save it")
     ap.add_argument("--html", metavar="FILE", help="with --scan-to: also write an HTML report")
+    ap.add_argument("--pdf", metavar="FILE", help="with --scan-to or --report-from: also write a PDF report")
+    ap.add_argument("--report-from", metavar="JSON", help="write --html/--pdf from a saved scan (no phone needed)")
     ap.add_argument("--full", action="store_true", help="with --scan-to: full scan")
     ap.add_argument("--serial", help="with --scan-to: device serial when several are connected")
     ap.add_argument("--no-security", action="store_true", help="with --scan-to: skip security checks")
@@ -59,9 +73,23 @@ def main(argv: list[str] | None = None) -> int:
     logging.getLogger(__name__).info("%s %s starting, log at %s", APP_NAME, __version__, log_file)
 
     if args.scan_to:
-        return _cli_scan(args.scan_to, args.html, args.full, args.debug, args.serial,
-                         security=not args.no_security, root_extras=args.root_extras)
+        rc = _cli_scan(args.scan_to, args.html, args.full, args.debug, args.serial,
+                       security=not args.no_security, root_extras=args.root_extras)
+        if rc == 0 and args.pdf:
+            return _cli_pdf(args.scan_to, args.pdf)
+        return rc
+    if args.report_from:
+        from .core.models import ScanResult
+        from .report.html_report import write_html
+        if args.html:
+            write_html(ScanResult.load(args.report_from), args.html)
+            print(f"Report {args.html}")
+        return _cli_pdf(args.report_from, args.pdf) if args.pdf else 0
 
+    try:  # Qt WebEngine must be imported before the QApplication is created
+        import PySide6.QtWebEngineCore  # noqa: F401
+    except ImportError:
+        pass
     from PySide6.QtCore import QTimer
     from PySide6.QtWidgets import QApplication
 

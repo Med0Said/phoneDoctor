@@ -12,7 +12,7 @@ def _wrap(text: str, muted: bool = False) -> QLabel:
     lbl = QLabel(text)
     lbl.setWordWrap(True)
     if muted:
-        lbl.setStyleSheet("color: #5b6470;")
+        lbl.setStyleSheet("color: #6c6f73;")
     return lbl
 
 

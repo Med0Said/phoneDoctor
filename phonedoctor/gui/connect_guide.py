@@ -30,7 +30,7 @@ manufacturer's site, or Google's USB driver for Pixel phones.</li>
 <li>Try another cable or port: many cheap cables only carry power.</li>
 <li>In Developer options, tap <b>Revoke USB debugging authorizations</b>, then reconnect.</li>
 </ul>
-<p style="color:#5b6470">PhoneDoctor only reads information from your phone. It never changes settings,
+<p style="color:#6c6f73">PhoneDoctor only reads information from your phone. It never changes settings,
 deletes data or installs apps.</p>
 """
 
@@ -44,6 +44,8 @@ class ConnectGuide(QWidget):
         self.setObjectName("page")
         lay = QVBoxLayout(self)
         lay.setContentsMargins(32, 24, 32, 24)
+        eyebrow = QLabel("SETUP")
+        eyebrow.setObjectName("eyebrow")
         title = QLabel("Connect your phone")
         title.setObjectName("h1")
         self.status = QLabel("Looking for devices…")
@@ -51,21 +53,24 @@ class ConnectGuide(QWidget):
         self.status.setWordWrap(True)
         self.status.setTextInteractionFlags(Qt.TextSelectableByMouse)
         guide = QTextBrowser()
+        guide.document().setDefaultStyleSheet("h3 { font-size: 14px; margin-top: 14px; } li { margin: 2px 0; }")
         guide.setOpenExternalLinks(False)
         guide.setHtml(GUIDE_HTML)
         btns = QHBoxLayout()
         retry = QPushButton("Check again")
+        retry.setObjectName("primary")
         retry.clicked.connect(self.retry)
         open_btn = QPushButton("Open a saved scan…")
         open_btn.clicked.connect(self.open_scan)
         btns.addWidget(retry)
         btns.addWidget(open_btn)
         btns.addStretch(1)
+        lay.addWidget(eyebrow)
         lay.addWidget(title)
         lay.addWidget(self.status)
         lay.addWidget(guide, 1)
         lay.addLayout(btns)
 
-    def set_status(self, text: str, color: str = "#1d232b") -> None:
+    def set_status(self, text: str, color: str = "#1b1d1f") -> None:
         self.status.setText(text)
         self.status.setStyleSheet(f"color: {color};")

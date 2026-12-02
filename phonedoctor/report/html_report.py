@@ -94,3 +94,11 @@ def write_html(scan: ScanResult, path: str | Path) -> Path:
     path = Path(path)
     path.write_text(render_html(scan), encoding="utf-8")
     return path
+
+
+def render_compare(cmp) -> str:
+    """HTML page for a core.compare.Comparison."""
+    return _env().get_template("compare.html.j2").render(
+        app=APP_NAME, version=__version__, cmp=cmp, device_name=cmp.new.device_name(),
+        old_date=_fmt_date(cmp.old.started_at or cmp.old.finished_at),
+        new_date=_fmt_date(cmp.new.started_at or cmp.new.finished_at), category_title=category_title)

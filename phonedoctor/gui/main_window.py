@@ -7,7 +7,7 @@ from pathlib import Path
 
 from PySide6.QtCore import Qt, QThread, QUrl
 from PySide6.QtGui import QAction, QDesktopServices
-from PySide6.QtWidgets import (QButtonGroup, QCheckBox, QComboBox, QFileDialog, QFrame,
+from PySide6.QtWidgets import (QApplication, QButtonGroup, QCheckBox, QComboBox, QFileDialog, QFrame,
                                QGridLayout, QHBoxLayout, QLabel, QMainWindow, QMessageBox,
                                QProgressBar, QPushButton, QRadioButton, QScrollArea,
                                QStackedWidget, QVBoxLayout, QWidget)
@@ -58,6 +58,8 @@ class MainWindow(QMainWindow):
         self.results_page = ResultsView()
         self.results_page.back.connect(self._back_to_scan)
         self.results_page.export_html.connect(self.export_html)
+        self.results_page.export_pdf.connect(self.export_pdf)
+        self.results_page.compare.connect(self.compare_scans)
         self.results_page.save_scan.connect(self.save_scan)
         self.results_page.open_scan.connect(self.open_scan)
         self.results_page.liquid_checklist.connect(self.liquid_checklist)
@@ -74,13 +76,16 @@ class MainWindow(QMainWindow):
         h = QFrame()
         h.setObjectName("header")
         lay = QHBoxLayout(h)
-        lay.setContentsMargins(20, 10, 20, 10)
+        lay.setContentsMargins(18, 9, 18, 9)
         title = QLabel(APP_NAME)
-        title.setObjectName("h1")
+        title.setObjectName("brand")
+        ver = QLabel(__version__)
+        ver.setStyleSheet("color: #8b8f93; font-size: 11px;")
         lay.addWidget(title)
+        lay.addWidget(ver)
         lay.addStretch(1)
-        self.dot = QLabel("●")
-        self.dot.setStyleSheet("color: #b5bac2; font-size: 18px;")
+        self.dot = QLabel("■")
+        self.dot.setStyleSheet("color: #6c6f73; font-size: 11px;")
         self.device_label = QLabel("No device")
         self.device_combo = QComboBox()
         self.device_combo.setMinimumWidth(260)
@@ -95,28 +100,36 @@ class MainWindow(QMainWindow):
         page = QWidget()
         page.setObjectName("page")
         lay = QVBoxLayout(page)
-        lay.setContentsMargins(32, 20, 32, 20)
+        lay.setContentsMargins(28, 22, 28, 18)
+        lay.setSpacing(10)
+        eyebrow = QLabel("SCAN")
+        eyebrow.setObjectName("eyebrow")
+        lay.addWidget(eyebrow)
         self.scan_title = QLabel("Ready to scan")
         self.scan_title.setObjectName("h1")
         lay.addWidget(self.scan_title)
-        sub = QLabel("The scan only reads information from the phone. Keep it connected and unlocked.")
+        sub = QLabel("Read-only: nothing on the phone is changed. Keep it connected and unlocked.")
         sub.setObjectName("muted")
         lay.addWidget(sub)
 
         opts = QFrame()
-        opts.setObjectName("card")
+        opts.setObjectName("panel")
         ol = QGridLayout(opts)
         ol.setContentsMargins(16, 12, 16, 12)
+        ol.setHorizontalSpacing(22)
+        ol.setVerticalSpacing(8)
         self.quick_rb = QRadioButton("Quick scan")
         self.full_rb = QRadioButton("Full scan")
         self.quick_rb.setChecked(True)
         grp = QButtonGroup(self)
         grp.addButton(self.quick_rb)
         grp.addButton(self.full_rb)
-        ol.addWidget(QLabel("<b>Scan type</b>"), 0, 0)
+        for r, text in ((0, "TYPE"), (1, "INCLUDE")):
+            lbl = QLabel(text)
+            lbl.setObjectName("eyebrow")
+            ol.addWidget(lbl, r, 0)
         ol.addWidget(self.quick_rb, 0, 1)
         ol.addWidget(self.full_rb, 0, 2)
-        ol.addWidget(QLabel("<b>Extras</b>"), 1, 0)
         self.extra_boxes = {}
         for i, (key, label) in enumerate((
             ("hardware", "Hardware tests"), ("security", "Security checks"),
@@ -138,12 +151,13 @@ class MainWindow(QMainWindow):
                 cb.setToolTip("Only runs on a rooted phone. Accept the root prompt on the phone. Read-only.")
             else:
                 cb.setEnabled(False)
-                cb.setToolTip("Coming in a later stage")
+                cb.setToolTip("Not built yet")
             self.extra_boxes[key] = cb
             ol.addWidget(cb, 1 + i // 3, 1 + i % 3)
         self.debug_cb = QCheckBox("Debug: save raw command outputs")
         self.debug_cb.setChecked(self.debug)
         ol.addWidget(self.debug_cb, 3, 1, 1, 2)
+        ol.setColumnStretch(4, 1)
         lay.addWidget(opts)
 
         row = QHBoxLayout()
@@ -175,8 +189,11 @@ class MainWindow(QMainWindow):
         holder = QWidget()
         holder.setObjectName("page")
         self.card_grid = QGridLayout(holder)
-        self.card_grid.setSpacing(12)
-        self.card_grid.setAlignment(Qt.AlignTop | Qt.AlignLeft)
+        self.card_grid.setHorizontalSpacing(10)
+        self.card_grid.setVerticalSpacing(8)
+        self.card_grid.setAlignment(Qt.AlignTop)
+        self.card_grid.setColumnStretch(0, 1)
+        self.card_grid.setColumnStretch(1, 1)
         scroll.setWidget(holder)
         lay.addWidget(scroll, 1)
         return page
@@ -184,7 +201,8 @@ class MainWindow(QMainWindow):
     def _build_menu(self) -> None:
         m = self.menuBar().addMenu("&File")
         for text, fn in (("Open scan…", self.open_scan), ("Save scan…", self.save_scan),
-                         ("Export HTML report…", self.export_html), (None, None),
+                         ("Export HTML report…", self.export_html), ("Export PDF report…", self.export_pdf),
+                         ("Compare with a saved scan…", self.compare_scans), (None, None),
                          ("Choose adb…", self.choose_adb), (None, None), ("Quit", self.close)):
             if text is None:
                 m.addSeparator()
@@ -210,7 +228,7 @@ class MainWindow(QMainWindow):
         if not path:
             self.connect_page.set_status(
                 "ADB (Android platform-tools) is not available. Use File > Choose adb…, "
-                "or restart PhoneDoctor to download it.", "#d64545")
+                "or restart PhoneDoctor to download it.", "#a3261f")
             self.statusBar().showMessage("adb not found")
             return
         self._use_adb(path)
@@ -222,7 +240,7 @@ class MainWindow(QMainWindow):
         self.statusBar().showMessage(f"adb: {path}  ({self.adb.version()})")
         self.monitor = DeviceMonitor(self.adb)
         self.monitor.devices_changed.connect(self._on_devices)
-        self.monitor.adb_error.connect(lambda e: self.connect_page.set_status(f"ADB error: {e}", "#d64545"))
+        self.monitor.adb_error.connect(lambda e: self.connect_page.set_status(f"ADB error: {e}", "#a3261f"))
         self.monitor.start()
 
     def choose_adb(self) -> None:
@@ -260,15 +278,15 @@ class MainWindow(QMainWindow):
         d = self.selected_device()
         scanning = self.worker is not None
         if d is None:
-            self.dot.setStyleSheet("color: #b5bac2; font-size: 18px;")
+            self.dot.setStyleSheet("color: #6c6f73; font-size: 11px;")
             self.device_label.setText("No device")
             self.connect_page.set_status("No phone detected. Follow the steps below.")
             if not scanning and self.stack.currentIndex() != PAGE_RESULTS:
                 self.stack.setCurrentIndex(PAGE_CONNECT)
             self.scan_btn.setEnabled(False)
             return
-        color = "#2e9e5b" if d.ready else "#e08a00"
-        self.dot.setStyleSheet(f"color: {color}; font-size: 18px;")
+        color = "#5fae78" if d.ready else "#d39a3a"
+        self.dot.setStyleSheet(f"color: {color}; font-size: 11px;")
         self.device_label.setText(d.describe() if len(self.devices) == 1 else f"{len(self.devices)} devices")
         if d.ready:
             self.scan_title.setText(f"Ready to scan {d.model or d.serial}")
@@ -282,7 +300,7 @@ class MainWindow(QMainWindow):
                 "offline": "The phone is offline. Unplug and replug the cable, or restart USB debugging.",
                 "no permissions": "This computer has no permission to access the phone (Linux: add a udev rule).",
             }.get(d.state, f"The phone is in '{d.state}' mode. Boot it normally to scan.")
-            self.connect_page.set_status(msg, "#e08a00")
+            self.connect_page.set_status(msg, "#9a5b00")
             self.scan_btn.setEnabled(False)
             if not scanning and self.stack.currentIndex() == PAGE_SCAN:
                 self.stack.setCurrentIndex(PAGE_CONNECT)
@@ -308,7 +326,7 @@ class MainWindow(QMainWindow):
             if c.category not in self.cards:
                 card = CategoryCard(c.category)
                 i = len(self.cards)
-                self.card_grid.addWidget(card, i // 4, i % 4)
+                self.card_grid.addWidget(card, i // 2, i % 2)
                 self.cards[c.category] = card
         self.progress.setRange(0, len(checks))
         self.progress.setValue(0)
@@ -448,6 +466,46 @@ class MainWindow(QMainWindow):
             QMessageBox.critical(self, APP_NAME, f"Could not write the report:\n{e}")
             return
         if QMessageBox.question(self, APP_NAME, f"Report saved to\n{path}\n\nOpen it now?") == QMessageBox.Yes:
+            QDesktopServices.openUrl(QUrl.fromLocalFile(path))
+
+    def compare_scans(self) -> None:
+        from ..core.compare import compare
+        from .wizards.compare_dialog import CompareDialog
+        if not self.last_scan:
+            QMessageBox.information(self, APP_NAME, "Run or open a scan first, then compare it with a saved one.")
+            return
+        path, _ = QFileDialog.getOpenFileName(self, "Choose an earlier scan to compare with", str(Path.home()),
+                                              "PhoneDoctor scan (*.json)")
+        if not path:
+            return
+        try:
+            other = ScanResult.load(path)
+        except Exception as e:
+            QMessageBox.critical(self, APP_NAME, f"Could not open this file:\n{e}")
+            return
+        CompareDialog(compare(other, self.last_scan), self).exec()
+
+    def export_pdf(self) -> None:
+        from ..report.pdf_report import write_pdf
+        if not self.last_scan:
+            QMessageBox.information(self, APP_NAME, "Run or open a scan first.")
+            return
+        path, _ = QFileDialog.getSaveFileName(self, "Export PDF report", self._default_name("pdf"),
+                                              "PDF (*.pdf)")
+        if not path:
+            return
+        self.statusBar().showMessage("Writing PDF…")
+        QApplication.setOverrideCursor(Qt.WaitCursor)
+        try:
+            write_pdf(self.last_scan, path)
+        except Exception as e:
+            log.exception("PDF export failed")
+            QMessageBox.critical(self, APP_NAME, f"Could not write the PDF:\n{e}")
+            return
+        finally:
+            QApplication.restoreOverrideCursor()
+            self.statusBar().clearMessage()
+        if QMessageBox.question(self, APP_NAME, f"PDF saved to\n{path}\n\nOpen it now?") == QMessageBox.Yes:
             QDesktopServices.openUrl(QUrl.fromLocalFile(path))
 
     def save_scan(self) -> None:

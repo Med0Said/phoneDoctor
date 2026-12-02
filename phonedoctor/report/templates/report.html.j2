@@ -6,112 +6,137 @@
 <title>{{ app }} report – {{ device_name }}</title>
 <style>
   :root {
-    --ink: #1d232b; --muted: #5b6470; --line: #e3e6ea; --bg: #f6f7f9; --card: #fff;
-    --ok: #2e9e5b; --warning: #e08a00; --critical: #d64545; --unknown: #8a8f98; --skipped: #b5bac2;
+    --paper: #efede8; --surface: #ffffff; --ink: #1b1d1f; --muted: #6c6f73; --line: #d9d6cf;
+    --band: #17191b; --accent: #1d5c55;
+    --ok: #2d6a3e; --warning: #9a5b00; --critical: #a3261f; --unknown: #6c6f73; --skipped: #9b9ea2;
+    --ok-t: #e3efe5; --warning-t: #f6ead6; --critical-t: #f5dedc; --unknown-t: #e8e8e5; --skipped-t: #efefec;
+    --mono: "Cascadia Mono", "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 15px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
-         color: var(--ink); background: var(--bg); }
-  .page { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
-  h1, h2, h3 { line-height: 1.25; margin: 0 0 .4em; }
-  h2 { font-size: 1.35rem; margin-top: 1.6em; }
-  h3 { font-size: 1.05rem; }
+  body { margin: 0; font: 14.5px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+         color: var(--ink); background: var(--paper); }
+  .band { background: var(--band); color: #ecebe7; padding: 10px 0; }
+  .band .page { padding-top: 0; padding-bottom: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .band b { font-weight: 600; letter-spacing: .3px; } .band span { color: #9a9ea2; font-size: .85rem; }
+  .page { max-width: 980px; margin: 0 auto; padding: 22px 16px 48px; }
+  h1, h2, h3 { line-height: 1.25; margin: 0 0 .4em; font-weight: 600; }
+  h1 { font-size: 1.7rem; } h2 { font-size: 1.25rem; margin-top: 1.8em; } h3 { font-size: 1rem; margin-top: 1.1em; }
+  .eyebrow { font-size: .72rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
   .muted { color: var(--muted); }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin: 12px 0; }
-  .cover { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
-  .cover .meta { flex: 1 1 320px; }
-  .cover h1 { font-size: 1.9rem; }
-  .kv { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; font-size: .92rem; }
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 16px 18px; margin: 12px 0; }
+  .cover { display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: start; }
+  .cover .score { border-right: 1px solid var(--line); padding-right: 28px; }
+  .cover .big { font-family: var(--mono); font-size: 3.4rem; font-weight: 600; line-height: 1; }
+  .cover .big small { font-size: .95rem; color: var(--muted); font-weight: 400; }
+  .counts { display: grid; grid-template-columns: auto auto; gap: 2px 10px; align-items: baseline; }
+  .counts .n { font-family: var(--mono); font-size: 1.35rem; font-weight: 600; text-align: right; }
+  @media screen and (max-width: 700px) { .cover { grid-template-columns: 1fr; } .cover .score { border: 0; padding: 0; } }
+  .kv { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; font-size: .9rem; margin-top: 6px; }
   .kv dt { color: var(--muted); } .kv dd { margin: 0; overflow-wrap: anywhere; }
-  .badge { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: .78rem; font-weight: 600;
-           color: #fff; white-space: nowrap; vertical-align: middle; }
-  .badge.ok { background: var(--ok); } .badge.warning { background: var(--warning); }
-  .badge.critical { background: var(--critical); } .badge.unknown { background: var(--unknown); }
-  .badge.skipped { background: var(--skipped); }
-  .badge.tag { background: #eef1f4; color: var(--muted); font-weight: 500; }
-  .cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
-  .cat { border: 1px solid var(--line); border-left: 5px solid var(--unknown); border-radius: 10px; padding: 10px 12px; background: var(--card); }
-  .cat .score { font-size: 1.5rem; font-weight: 700; }
-  .issue { border-left: 4px solid var(--warning); padding: 8px 12px; margin: 8px 0; background: #fffaf2; border-radius: 0 8px 8px 0; }
-  .issue.critical { border-color: var(--critical); background: #fdf3f3; }
-  .issue p { margin: .2em 0; }
+  .chip { display: inline-block; padding: 1px 7px; border-radius: 2px; font-size: .7rem; font-weight: 700;
+          letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; vertical-align: middle; }
+  .chip.ok { color: var(--ok); background: var(--ok-t); } .chip.warning { color: var(--warning); background: var(--warning-t); }
+  .chip.critical { color: var(--critical); background: var(--critical-t); } .chip.unknown { color: var(--unknown); background: var(--unknown-t); }
+  .chip.skipped { color: var(--skipped); background: var(--skipped-t); }
+  .tag { display: inline-block; padding: 0 6px; border: 1px solid var(--line); border-radius: 2px; font-size: .72rem;
+         color: var(--muted); vertical-align: middle; white-space: nowrap; }
+  table.cats { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); }
+  table.cats td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  table.cats td.score { font-family: var(--mono); font-weight: 600; text-align: right; width: 3.5em; }
+  table.cats td.bar { width: 34%; }
+  .meter { height: 4px; background: #e4e1da; border-radius: 2px; overflow: hidden; }
+  .meter i { display: block; height: 100%; }
+  .issue { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .issue:last-child { border-bottom: 0; }
+  .issue p { margin: .15em 0; }
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  @media (max-width: 700px) { .split { grid-template-columns: 1fr; } }
+  @media screen and (max-width: 700px) { .split { grid-template-columns: 1fr; } }
+  .split p { margin: .3em 0; }
   .result { border-top: 1px solid var(--line); padding: 12px 0; }
   .result:first-of-type { border-top: 0; }
   .result-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
   .result-head .value { font-weight: 600; }
-  table.metrics { width: 100%; border-collapse: collapse; font-size: .88rem; margin-top: 6px; }
-  table.metrics th, table.metrics td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  table.metrics th { color: var(--muted); font-weight: 600; }
+  table.metrics { width: 100%; border-collapse: collapse; font-size: .86rem; margin-top: 6px; }
+  table.metrics th, table.metrics td { text-align: left; padding: 4px 8px; border-bottom: 1px solid #ebe8e2; vertical-align: top; }
+  table.metrics th { color: var(--muted); font-weight: 600; font-size: .78rem; }
   table.metrics td { overflow-wrap: anywhere; }
-  table.metrics td.src { color: var(--muted); font-size: .8rem; }
-  @media (max-width: 600px) { table.metrics .src, table.metrics th.src { display: none; } }
-  .rec { background: #f0f6ff; border-radius: 8px; padding: 6px 10px; margin-top: 6px; font-size: .92rem; }
-  details { margin-top: 6px; }
+  table.metrics td.src { color: var(--muted); font-size: .78rem; }
+  @media screen and (max-width: 600px) { table.metrics .src, table.metrics th.src { display: none; } }
+  .rec { border-left: 2px solid var(--accent); padding: 2px 10px; margin-top: 6px; font-size: .92rem; }
+  details { margin-top: 8px; }
   details summary { cursor: pointer; color: var(--muted); font-size: .85rem; }
-  pre { white-space: pre-wrap; word-break: break-all; font-size: .75rem; background: #f3f4f6; padding: 8px; border-radius: 6px; max-height: 360px; overflow: auto; }
-  .card.liquid { border-left: 6px solid var(--ok); }
-  .card.liquid.warning { border-left-color: var(--warning); }
-  .card.liquid.critical { border-left-color: var(--critical); }
-  .card.liquid.unknown { border-left-color: var(--unknown); }
-  .risk-level { font-size: 1.6rem; font-weight: 700; margin: 2px 0 8px; }
-  .disclaimer { font-size: .85rem; color: var(--muted); border-top: 1px solid var(--line); margin-top: 32px; padding-top: 12px; }
+  pre { white-space: pre-wrap; word-break: break-all; font: .74rem/1.4 var(--mono); background: #f6f5f1;
+        padding: 8px; border: 1px solid #ebe8e2; max-height: 360px; overflow: auto; }
+  .card.liquid { border-top: 3px solid var(--ok); }
+  .card.liquid.warning { border-top-color: var(--warning); }
+  .card.liquid.critical { border-top-color: var(--critical); }
+  .card.liquid.unknown { border-top-color: var(--unknown); }
+  .risk-level { font-family: var(--mono); font-size: 1.5rem; font-weight: 600; margin: 2px 0 8px; }
+  .disclaimer { font-size: .82rem; color: var(--muted); border-top: 1px solid var(--line); margin-top: 32px; padding-top: 12px; }
   @media print {
-    body { background: #fff; font-size: 11pt; }
-    .page { max-width: none; padding: 0; }
-    .card, .cat { break-inside: avoid; }
-    .section { break-before: page; }
+    body { background: #fff; font-size: 10pt; }
+    .band { background: #fff; color: var(--ink); border-bottom: 2px solid var(--ink); }
+    .page { max-width: none; padding: 0 0 12px; }
+    .cover, table.cats tr, .issue, .result, .card.liquid { break-inside: avoid; }
+    h2, h3 { break-after: avoid; }
+    .section h2 { margin-top: 1.2em; }
     details { display: none; }
-    .issue, .badge, .cat { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .chip, .meter i { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
 </style>
 </head>
 <body>
+<div class="band"><div class="page"><b>{{ app }}</b><span>Health report · {{ date }}</span></div></div>
 <div class="page">
 
   <!-- ======================= COVER ======================= -->
   <section class="card cover">
-    <div>{{ gauge | safe }}</div>
-    <div class="meta">
-      <div class="muted">{{ app }} health report</div>
+    <div class="score">
+      <div class="eyebrow">Overall health</div>
+      <div class="big">{{ scan.overall_score if scan.overall_score is not none else "–" }}<small>/100</small></div>
+      <div><strong>{{ score_label }}</strong></div>
+    </div>
+    <div>
+      <div class="eyebrow">Device</div>
       <h1>{{ device_name }}</h1>
       <dl class="kv">
-        <dt>Date</dt><dd>{{ date }}</dd>
         {% if device.android %}<dt>Android</dt><dd>{{ device.android }}{% if device.vendor_ui %} · {{ device.vendor_ui }}{% endif %}</dd>{% endif %}
-        {% if device.security_patch %}<dt>Security patch</dt><dd>{{ device.security_patch }}</dd>{% endif %}
-        {% if device.serial %}<dt>Serial</dt><dd>{{ device.serial }}</dd>{% endif %}
-        <dt>Overall health</dt><dd><strong>{{ scan.overall_score if scan.overall_score is not none else "?" }}/100</strong> – {{ score_label }}</dd>
-        <dt>Data coverage</dt><dd>{{ coverage_pct }}% of scored checks could be read
-          {% if coverage_pct < 70 %}<span class="badge unknown">low confidence</span>{% endif %}</dd>
-        <dt>Scan</dt><dd>{{ scan.options.mode | default("quick") | capitalize }} scan, {{ app }} {{ version }}</dd>
+        {% if device.security_patch %}<dt>Security patch</dt><dd class="num">{{ device.security_patch }}</dd>{% endif %}
+        {% if device.serial %}<dt>Serial</dt><dd class="num">{{ device.serial }}</dd>{% endif %}
+        <dt>Scanned</dt><dd>{{ date }}</dd>
+        <dt>Data coverage</dt><dd>{{ coverage_pct }} % of scored checks could be read
+          {% if coverage_pct < 70 %}<span class="chip unknown">low confidence</span>{% endif %}</dd>
+        <dt>Scan</dt><dd>{{ scan.options.mode | default("quick") | capitalize }}, {{ app }} {{ version }}</dd>
       </dl>
-      {% if not scan.complete %}
-      <p class="issue critical"><strong>Incomplete scan.</strong> {{ scan.errors | join("; ") }}</p>
-      {% endif %}
+      {% if not scan.complete %}<p><span class="chip critical">Incomplete</span> {{ scan.errors | join("; ") }}</p>{% endif %}
+    </div>
+    <div class="counts">
+      <span class="n" style="color: var(--critical)">{{ top_issues | selectattr("status.value", "equalto", "CRITICAL") | list | length }}</span><span class="muted">critical</span>
+      <span class="n" style="color: var(--warning)">{{ top_issues | selectattr("status.value", "equalto", "WARNING") | list | length }}</span><span class="muted">warning</span>
+      <span class="n" style="color: var(--unknown)">{{ unknown_results | length }}</span><span class="muted">not readable</span>
     </div>
   </section>
 
   <!-- ======================= SUMMARY ======================= -->
   <h2>Summary</h2>
-  <div class="cats">
+  <table class="cats">
     {% for s in sections %}
-    <div class="cat" style="border-left-color: {{ s.score_color }}">
-      <div class="muted">{{ s.title }}</div>
-      <div class="score">{{ s.score if s.score is not none else "–" }}</div>
-      {{ s.bar | safe }}
-      <div><span class="badge {{ s.worst | status_class }}">{{ s.worst | status_label }}</span>
-        {% if s.unknown and s.worst.value != "UNKNOWN" %}<span class="badge tag">{{ s.unknown }} not readable</span>{% endif %}</div>
-    </div>
+    <tr>
+      <td><strong>{{ s.title }}</strong>{% if s.unknown and s.worst.value != "UNKNOWN" %} <span class="muted">· {{ s.unknown }} not readable</span>{% endif %}</td>
+      <td class="bar"><div class="meter"><i style="width: {{ s.score or 0 }}%; background: var(--{{ s.worst | status_class }})"></i></div></td>
+      <td style="width: 7em"><span class="chip {{ s.worst | status_class }}">{{ s.worst | status_label }}</span></td>
+      <td class="score">{{ s.score if s.score is not none else "–" }}</td>
+    </tr>
     {% endfor %}
-  </div>
+  </table>
 
   <div class="card">
-    <h3>What needs attention</h3>
+    <div class="eyebrow">What needs attention</div>
     {% if top_issues %}
       {% for r in top_issues %}
-      <div class="issue {{ r.status | status_class }}">
-        <p><span class="badge {{ r.status | status_class }}">{{ r.status | status_label }}</span>
+      <div class="issue">
+        <p><span class="chip {{ r.status | status_class }}">{{ r.status | status_label }}</span>
            <strong>{{ category_title(r.category) }} – {{ r.title }}</strong>{% if r.value is not none %}: {{ r.value }}{% endif %}</p>
         {% if r.recommendation %}<p>{{ r.recommendation }}</p>{% endif %}
       </div>
@@ -124,14 +149,14 @@
 
   <div class="split">
     <div class="card">
-      <h3>Hardware issues</h3>
-      {% for r in hardware_issues %}<p><span class="badge {{ r.status | status_class }}">{{ r.status | status_label }}</span> {{ r.title }}{% if r.value is not none %} – {{ r.value }}{% endif %}</p>
-      {% else %}<p class="muted">None found.</p>{% endfor %}
+      <div class="eyebrow">Hardware</div>
+      {% for r in hardware_issues %}<p><span class="chip {{ r.status | status_class }}">{{ r.status | status_label }}</span> {{ r.title }}{% if r.value is not none %} – {{ r.value }}{% endif %}</p>
+      {% else %}<p class="muted">No hardware issues found.</p>{% endfor %}
     </div>
     <div class="card">
-      <h3>Software & security issues</h3>
-      {% for r in software_issues %}<p><span class="badge {{ r.status | status_class }}">{{ r.status | status_label }}</span> {{ r.title }}{% if r.value is not none %} – {{ r.value }}{% endif %}</p>
-      {% else %}<p class="muted">None found.</p>{% endfor %}
+      <div class="eyebrow">Software & security</div>
+      {% for r in software_issues %}<p><span class="chip {{ r.status | status_class }}">{{ r.status | status_label }}</span> {{ r.title }}{% if r.value is not none %} – {{ r.value }}{% endif %}</p>
+      {% else %}<p class="muted">No software or security issues found.</p>{% endfor %}
     </div>
   </div>
 
@@ -139,8 +164,8 @@
   {% for s in sections %}
   <section class="section">
     <h2>{{ s.title }}
-      <span class="badge {{ s.worst | status_class }}">{{ s.worst | status_label }}</span>
-      {% if s.score is not none %}<span class="badge tag">{{ s.score }}/100</span>{% endif %}
+      <span class="chip {{ s.worst | status_class }}">{{ s.worst | status_label }}</span>
+      {% if s.score is not none %}<span class="tag num">{{ s.score }}/100</span>{% endif %}
     </h2>
     <p class="muted">{{ s.description }}</p>
     {% if s.id == "liquid" %}{% set risk = s.results | selectattr("id", "equalto", "liquid.risk") | first %}
@@ -154,10 +179,10 @@
       <h3>Evidence</h3>
       {% if evidence %}<table class="metrics"><tr><th>Evidence</th><th>Strength</th><th>Source</th><th class="src">Detail</th></tr>
         {% for m in evidence %}<tr><td>{{ m.label }}</td><td>{{ m.value }}</td>
-          <td>{% if m.source.startswith("user-reported") %}<span class="badge tag">user-reported</span>{% else %}automatic{% endif %}</td>
+          <td>{% if m.source.startswith("user-reported") %}<span class="tag">user-reported</span>{% else %}automatic{% endif %}</td>
           <td class="src">{{ m.source.partition(": ")[2] }}</td></tr>{% endfor %}
       </table>{% else %}<p class="muted">No evidence found in the sources that could be checked.</p>{% endif %}
-      <h3>Manual checklist <span class="badge tag">user-reported</span></h3>
+      <h3>Manual checklist <span class="tag">user-reported</span></h3>
       {% if answers %}<table class="metrics"><tr><th>Question</th><th>Answer</th></tr>
         {% for m in answers %}<tr><td>{{ m.label }}</td><td>{{ m.value }}</td></tr>{% endfor %}
       </table>{% else %}<p class="muted">Not done. Use “Liquid checklist…” in PhoneDoctor to check the indicator
@@ -168,10 +193,10 @@
       {% for r in s.results %}
       <div class="result">
         <div class="result-head">
-          <div><span class="badge {{ r.status | status_class }}">{{ r.status | status_label }}</span>
+          <div><span class="chip {{ r.status | status_class }}">{{ r.status | status_label }}</span>
             <strong>{{ r.title }}</strong>
-            {% if r.kind.value == "hardware" %}<span class="badge tag">hardware</span>{% elif r.kind.value == "software" %}<span class="badge tag">software</span>{% endif %}
-            {% if r.requires_root %}<span class="badge tag">requires root</span>{% endif %}
+            {% if r.kind.value == "hardware" %}<span class="tag">hardware</span>{% elif r.kind.value == "software" %}<span class="tag">software</span>{% endif %}
+            {% if r.requires_root %}<span class="tag">requires root</span>{% endif %}
           </div>
           <div class="value">{{ r.value if r.value is not none else "not available" }}</div>
         </div>
