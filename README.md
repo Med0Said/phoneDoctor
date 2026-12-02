@@ -4,9 +4,10 @@ A desktop tool that scans a USB-connected Android phone (Android 8+, any brand) 
 produces a health report: battery, storage, device state and more. It is **read-only**: it never
 changes settings, deletes data or installs anything on the phone.
 
-> Status: **stage 4**. All automatic Phase 1 checks, the liquid-exposure check with its manual
-> checklist, the GUI, JSON save/load and the HTML report work. The charging test, interactive
-> hardware tests, PDF export, scan comparison and packaging come in later stages.
+> Status: **stage 6**. All automatic Phase 1 checks, the liquid-exposure check with its manual
+> checklist, the interactive hardware tests, the GUI, JSON save/load and the HTML report work.
+> The charging-speed test (stage 5, postponed), PDF export, scan comparison and packaging are not
+> built yet.
 
 ## Install (development)
 
@@ -106,6 +107,33 @@ item → POSSIBLE; at least one strong item **and** total ≥6 → LIKELY. Weak 
 reach LIKELY. After a scan, **Liquid checklist…** on the results page guides you to the indicator
 sticker (per-brand text) and asks four questions; answers are marked *user-reported* and the score
 is recomputed without re-scanning.
+
+### Interactive hardware tests (`core/hwtest/`, `helper_web/index.html`)
+
+After a scan, **Hardware tests…** on the results page (or tick *Hardware tests* before scanning)
+opens a guided list. The app asks before it touches the phone, then:
+
+1. starts a small web server on **127.0.0.1 only**, with a random token in every URL;
+2. runs `adb reverse tcp:P tcp:P` so the phone reaches it as `http://localhost:P` (a secure origin,
+   so the browser allows camera, microphone, vibration and torch);
+3. opens the page in an installed Chromium browser (Chrome, Brave, Edge, Samsung Internet…), or
+   Android's chooser if none is found. **Nothing is installed**;
+4. removes the `adb reverse` rule when the dialog closes.
+
+| Test | Runs on | How it is judged |
+|---|---|---|
+| Touchscreen grid (8 columns), multi-touch | phone page | automatic when every square / ≥2 fingers respond, otherwise you decide; a few dead squares (<5 %) = Warning |
+| Display colours (red, green, blue, white, black, grey) | phone page | you |
+| Loudspeaker (rising tone + left/right) | phone page | you |
+| Microphone (record 4 s, level meter, playback) | phone page | you (peak level recorded) |
+| Vibration, flashlight (torch constraint), rear/front camera preview | phone page | you; "not testable here" when the browser cannot control it |
+| Earpiece | by hand (call voicemail) | you; browsers cannot route to the earpiece |
+| Physical buttons | PC: `getevent -lq` (read-only) | automatic: Volume up, Volume down, Power |
+| Fingerprint | PC: `dumpsys fingerprint` accept/reject counters | automatic: unlock succeeds → pass; only rejections → fail |
+| Charging port | PC: watches the phone disconnect and reconnect, then checks it is powered | automatic; always last because it interrupts the page |
+
+Results go into the *Hardware tests* category of the current scan (and the saved JSON/report),
+marked as judged automatically or by you. Failures count as Critical hardware issues.
 
 ### Privacy
 

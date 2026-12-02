@@ -61,6 +61,7 @@ class MainWindow(QMainWindow):
         self.results_page.save_scan.connect(self.save_scan)
         self.results_page.open_scan.connect(self.open_scan)
         self.results_page.liquid_checklist.connect(self.liquid_checklist)
+        self.results_page.hardware_tests.connect(self.hardware_tests)
         for p in (self.connect_page, self.scan_page, self.results_page):
             self.stack.addWidget(p)
         v.addWidget(self.stack, 1)
@@ -123,7 +124,10 @@ class MainWindow(QMainWindow):
             ("root", "Root extras (requires root)"),
         )):
             cb = QCheckBox(label)
-            if key == "liquid":
+            if key == "hardware":
+                cb.setToolTip("After the scan, guide you through touchscreen, display, speaker, microphone, "
+                              "camera, button, fingerprint and charging-port tests")
+            elif key == "liquid":
                 cb.setChecked(True)
                 cb.setToolTip("Look for signs of liquid exposure. A manual checklist is available on the "
                               "results page.")
@@ -361,6 +365,8 @@ class MainWindow(QMainWindow):
         self.view_btn.setVisible(True)
         self.results_page.show_scan(scan)
         self.stack.setCurrentIndex(PAGE_RESULTS)
+        if scan.complete and self.extra_boxes["hardware"].isChecked():
+            self.hardware_tests()
         if not scan.complete:
             QMessageBox.warning(self, APP_NAME,
                                 "The scan did not finish:\n" + "\n".join(scan.errors) +
@@ -374,6 +380,34 @@ class MainWindow(QMainWindow):
     def _back_to_scan(self) -> None:
         d = self.selected_device()
         self.stack.setCurrentIndex(PAGE_SCAN if d and d.ready else PAGE_CONNECT)
+
+    def hardware_tests(self) -> None:
+        from ..core.hwtest.results import merge_into_scan
+        from .wizards.hardware_dialog import HardwareTestDialog
+        d = self.selected_device()
+        if not (self.adb and d and d.ready):
+            QMessageBox.information(self, APP_NAME, "Connect and authorise the phone first.")
+            return
+        if not self.last_scan:
+            QMessageBox.information(self, APP_NAME, "Run a scan first; the test results are added to it.")
+            return
+        if self.last_scan.device.get("serial") not in (None, d.serial):
+            if QMessageBox.question(self, APP_NAME, "The connected phone is not the one in this scan. "
+                                    "Add the test results to this scan anyway?") != QMessageBox.Yes:
+                return
+        features = None
+        try:
+            out = self.adb.device(d.serial).shell("pm list features", timeout=30).stdout
+            features = {ln.split(":", 1)[1].split("=")[0].strip() for ln in out.splitlines()
+                        if ln.startswith("feature:")}
+        except Exception:
+            log.exception("could not read features")
+        dlg = HardwareTestDialog(self.adb, d.serial, features, self)
+        dlg.exec()
+        if dlg.results:
+            merge_into_scan(self.last_scan, dlg.results)
+            self.results_page.show_scan(self.last_scan)
+            self.statusBar().showMessage(f"{len(dlg.results)} hardware test result(s) added", 10000)
 
     def liquid_checklist(self) -> None:
         from ..core.checks.liquid import reassess

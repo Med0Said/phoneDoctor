@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>PhoneDoctor tests</title>
+<style>
+  :root { --bg:#101418; --card:#1b2229; --ink:#eef1f4; --muted:#9aa4ae; --ok:#2e9e5b; --bad:#d64545; --acc:#3b82f6; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--ink);
+              font:16px/1.45 system-ui,-apple-system,Roboto,sans-serif; overscroll-behavior:none; }
+  #app { padding:16px; max-width:560px; margin:0 auto; }
+  h1 { font-size:1.35rem; margin:.2em 0 .4em; } p { margin:.4em 0; } .muted { color:var(--muted); }
+  .card { background:var(--card); border-radius:14px; padding:16px; margin:12px 0; }
+  button { font:inherit; border:0; border-radius:12px; padding:14px 18px; margin:6px 6px 6px 0;
+           background:#2a333c; color:var(--ink); min-width:120px; }
+  button.primary { background:var(--acc); } button.ok { background:var(--ok); } button.bad { background:var(--bad); }
+  .row { display:flex; flex-wrap:wrap; }
+  video { width:100%; border-radius:12px; background:#000; max-height:60vh; }
+  .meter { height:18px; background:#2a333c; border-radius:9px; overflow:hidden; }
+  .meter > div { height:100%; width:0; background:var(--ok); transition:width .05s; }
+  #full { position:fixed; inset:0; display:none; z-index:10; touch-action:none; }
+  #full canvas { width:100%; height:100%; display:block; }
+  #fullbar { position:fixed; top:8px; left:50%; transform:translateX(-50%); z-index:11; display:none;
+             background:rgba(0,0,0,.65); color:#fff; border-radius:10px; padding:6px 10px; font-size:14px; }
+  #fullbar button { min-width:0; padding:8px 14px; margin:0 0 0 8px; }
+  .status { font-size:.9rem; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="full"><canvas id="cv"></canvas></div>
+<div id="fullbar"><span id="fullmsg"></span><button id="fullbtn">Done</button></div>
+<script>
+"use strict";
+const BASE = location.pathname.endsWith("/") ? location.pathname : location.pathname + "/";
+const app = document.getElementById("app");
+let current = { test: null, seq: -1 };
+let cleanup = [];
+
+function h(html) { app.innerHTML = html; }
+function $(id) { return document.getElementById(id); }
+function stopAll() { cleanup.forEach(f => { try { f(); } catch (e) {} }); cleanup = []; hideFull(); }
+
+async function post(test, result, data = {}, judged_by = "user", detail = "") {
+  try {
+    await fetch(BASE + "api/result", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ test, result, data, judged_by, detail }) });
+    stopAll();
+    h(`<div class="card"><h1>${result === "pass" ? "✓ Saved" : "Saved"}</h1>
+       <p class="muted">Result “${result}” sent. Continue on the computer.</p></div>`);
+  } catch (e) {
+    alert("Could not reach PhoneDoctor on the computer. Is the cable still connected?");
+  }
+}
+
+function verdict(test, data = {}, judged_by = "user") {
+  return `<div class="row">
+    <button class="ok" onclick='post("${test}","pass",${JSON.stringify(data)},"${judged_by}")'>Works</button>
+    <button class="bad" onclick='post("${test}","fail",${JSON.stringify(data)},"${judged_by}")'>Problem</button>
+    <button onclick='post("${test}","skip")'>Skip</button></div>`;
+}
+
+// ------------------------------------------------------------ fullscreen helpers
+function showFull(msg, btnText, onBtn) {
+  $("full").style.display = "block"; $("fullbar").style.display = "block";
+  $("fullmsg").textContent = msg; $("fullbtn").textContent = btnText; $("fullbtn").onclick = onBtn;
+  const el = document.documentElement;
+  if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+}
+function hideFull() {
+  $("full").style.display = "none"; $("fullbar").style.display = "none";
+  if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+}
+
+// ------------------------------------------------------------ tests
+const views = {
+  idle() {
+    h(`<div class="card"><h1>PhoneDoctor hardware tests</h1>
+       <p>Connected to your computer. Choose a test there and follow its instructions.</p>
+       <p class="muted status">Nothing is installed on this phone. Close this tab when you are done.</p></div>`);
+  },
+
+  touch() {
+    h(`<div class="card"><h1>Touchscreen</h1>
+       <p>Slide your finger over every square until the whole screen is green.</p>
+       <button class="primary" id="go">Start</button></div>`);
+    $("go").onclick = () => {
+      const cv = $("cv"), ctx = cv.getContext("2d");
+      showFull("", "Done", finish);
+      const dpr = window.devicePixelRatio || 1;
+      setTimeout(() => {
+        cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+        const cols = 8, cellW = cv.width / cols, rows = Math.round(cv.height / cellW), cellH = cv.height / rows;
+        const hit = new Uint8Array(cols * rows);
+        function draw() {
+          for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+            ctx.fillStyle = hit[r * cols + c] ? "#2e9e5b" : "#3a4550";
+            ctx.fillRect(c * cellW + 1, r * cellH + 1, cellW - 2, cellH - 2);
+          }
+          const left = hit.length - hit.reduce((a, b) => a + b, 0);
+          $("fullmsg").textContent = left ? `${left} squares left` : "All squares done!";
+          if (!left) setTimeout(finish, 400);
+        }
+        function mark(e) {
+          e.preventDefault();
+          for (const t of e.touches) {
+            const c = Math.floor(t.clientX * dpr / cellW), r = Math.floor(t.clientY * dpr / cellH);
+            if (c >= 0 && c < cols && r >= 0 && r < rows) hit[r * cols + c] = 1;
+          }
+          draw();
+        }
+        cv.addEventListener("touchstart", mark, { passive: false });
+        cv.addEventListener("touchmove", mark, { passive: false });
+        cleanup.push(() => { cv.removeEventListener("touchstart", mark); cv.removeEventListener("touchmove", mark); });
+        draw();
+        views._touchState = { hit, cols, rows };
+      }, 300);
+      function finish() {
+        const s = views._touchState; if (!s) return;
+        const dead = []; s.hit.forEach((v, i) => { if (!v) dead.push(i); });
+        hideFull();
+        const data = { cells: s.hit.length, dead_cells: dead.length, cols: s.cols, rows: s.rows,
+                       dead_positions: dead.slice(0, 40).map(i => `r${Math.floor(i / s.cols) + 1}c${i % s.cols + 1}`) };
+        if (!dead.length) { post("touch", "pass", data, "automatic", "Every square responded to touch."); return; }
+        h(`<div class="card"><h1>${dead.length} square(s) never responded</h1>
+           <p>Did you slide over them? If you did and they stayed grey, those areas are dead zones.</p>
+           <div class="row"><button class="bad" id="f">They don't respond</button>
+           <button id="again">Try again</button><button class="ok" id="ok">I skipped them (works)</button></div></div>`);
+        $("f").onclick = () => post("touch", "fail", data, "user", `${dead.length} of ${s.hit.length} squares did not respond.`);
+        $("ok").onclick = () => post("touch", "pass", data);
+        $("again").onclick = () => views.touch();
+      }
+    };
+  },
+
+  multitouch() {
+    h(`<div class="card"><h1>Multi-touch</h1><p>Put several fingers on the screen at once.</p>
+       <button class="primary" id="go">Start</button></div>`);
+    $("go").onclick = () => {
+      const cv = $("cv"), ctx = cv.getContext("2d"); let max = 0;
+      showFull("Touch with several fingers", "Done", done);
+      const dpr = window.devicePixelRatio || 1;
+      setTimeout(() => { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; paint([]); }, 300);
+      function paint(ts) {
+        ctx.fillStyle = "#101418"; ctx.fillRect(0, 0, cv.width, cv.height);
+        ts.forEach((t, i) => { ctx.beginPath(); ctx.fillStyle = `hsl(${i * 60},80%,55%)`;
+          ctx.arc(t.clientX * dpr, t.clientY * dpr, 45 * dpr, 0, 7); ctx.fill(); });
+        $("fullmsg").textContent = `Now: ${ts.length} · Most at once: ${max}`;
+      }
+      function on(e) { e.preventDefault(); max = Math.max(max, e.touches.length); paint([...e.touches]); }
+      ["touchstart", "touchmove", "touchend", "touchcancel"].forEach(ev => cv.addEventListener(ev, on, { passive: false }));
+      cleanup.push(() => ["touchstart", "touchmove", "touchend", "touchcancel"].forEach(ev => cv.removeEventListener(ev, on)));
+      function done() {
+        hideFull();
+        if (max >= 2) { post("multitouch", "pass", { max_touches: max }, "automatic", `${max} touches detected at once.`); return; }
+        h(`<div class="card"><h1>Only ${max} touch detected at once</h1>${verdict("multitouch", { max_touches: max })}</div>`);
+      }
+    };
+  },
+
+  display() {
+    const colours = [["#ff0000", "Red"], ["#00ff00", "Green"], ["#0000ff", "Blue"], ["#ffffff", "White"],
+                     ["#000000", "Black"], ["#808080", "Grey"]];
+    h(`<div class="card"><h1>Display colours</h1><p>The screen fills with one colour at a time. Tap to go to the next.
+       Look for dots that stay a different colour, lines, ghost images and uneven tint.</p>
+       <button class="primary" id="go">Start</button></div>`);
+    $("go").onclick = () => {
+      let i = 0; const cv = $("cv"), ctx = cv.getContext("2d");
+      showFull("", "Next", next); $("fullbar").style.opacity = ".35";
+      function paint() { cv.width = innerWidth; cv.height = innerHeight; ctx.fillStyle = colours[i][0];
+        ctx.fillRect(0, 0, cv.width, cv.height); $("fullmsg").textContent = `${colours[i][1]} (${i + 1}/${colours.length})`; }
+      function next() { i++; if (i >= colours.length) return finish(); paint(); }
+      cv.onclick = next; cleanup.push(() => { cv.onclick = null; $("fullbar").style.opacity = "1"; });
+      setTimeout(paint, 300);
+      function finish() { hideFull(); $("fullbar").style.opacity = "1";
+        h(`<div class="card"><h1>Did the screen look right?</h1><p>No dead/stuck pixels, lines, burn-in or strong tint.</p>
+           ${verdict("display")}</div>`); }
+    };
+  },
+
+  speaker() {
+    h(`<div class="card"><h1>Loudspeaker</h1><p>Turn the media volume up, then play the tone.</p>
+       <button class="primary" id="go">Play tone</button><p id="st" class="muted"></p>${verdict("speaker")}</div>`);
+    $("go").onclick = async () => {
+      const AC = window.AudioContext || window.webkitAudioContext; const ac = new AC(); cleanup.push(() => ac.close());
+      const o = ac.createOscillator(), g = ac.createGain(); o.connect(g); g.connect(ac.destination);
+      const t = ac.currentTime; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.6, t + 0.1);
+      o.frequency.setValueAtTime(300, t); o.frequency.exponentialRampToValueAtTime(2500, t + 2.5);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 2.6); o.start(t); o.stop(t + 2.7);
+      $("st").textContent = "Rising tone… then left, then right.";
+      [-1, 1].forEach((pan, k) => {
+        const o2 = ac.createOscillator(), g2 = ac.createGain(), p = ac.createStereoPanner ? ac.createStereoPanner() : null;
+        o2.frequency.value = 660; g2.gain.value = 0.5;
+        if (p) { p.pan.value = pan; o2.connect(g2); g2.connect(p); p.connect(ac.destination); } else { o2.connect(g2); g2.connect(ac.destination); }
+        o2.start(t + 3 + k * 1.0); o2.stop(t + 3.6 + k * 1.0);
+      });
+    };
+  },
+
+  microphone() {
+    h(`<div class="card"><h1>Microphone</h1><p>Tap Record and speak normally for 4 seconds.</p>
+       <button class="primary" id="go">Record</button><div class="meter"><div id="lv"></div></div>
+       <p id="st" class="muted"></p><div id="pb"></div>${verdict("microphone")}</div>`);
+    $("go").onclick = async () => {
+      let stream;
+      try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false } }); }
+      catch (e) { $("st").textContent = "Microphone not available: " + e.name;
+        return post("microphone", e.name === "NotAllowedError" ? "skip" : "fail", { error: e.name }, "automatic",
+                    "The browser could not open the microphone (" + e.name + ")."); }
+      cleanup.push(() => stream.getTracks().forEach(t => t.stop()));
+      const AC = window.AudioContext || window.webkitAudioContext, ac = new AC(); cleanup.push(() => ac.close());
+      const an = ac.createAnalyser(); an.fftSize = 1024; ac.createMediaStreamSource(stream).connect(an);
+      const buf = new Float32Array(an.fftSize); let peak = 0, run = true;
+      (function loop() { if (!run) return; an.getFloatTimeDomainData(buf);
+        let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v)); peak = Math.max(peak, m);
+        $("lv").style.width = Math.min(100, m * 200) + "%"; requestAnimationFrame(loop); })();
+      const chunks = [], rec = new MediaRecorder(stream); rec.ondataavailable = e => chunks.push(e.data);
+      rec.onstop = () => { run = false;
+        const url = URL.createObjectURL(new Blob(chunks)); $("pb").innerHTML = `<audio controls autoplay src="${url}"></audio>`;
+        $("st").textContent = peak < 0.02 ? "Almost no sound was picked up." : "Recorded. Listen to the playback.";
+        const data = { peak_level: Math.round(peak * 1000) / 1000 };
+        document.querySelectorAll("#app .row button").forEach(b => {
+          const res = b.classList.contains("ok") ? "pass" : b.classList.contains("bad") ? "fail" : "skip";
+          b.onclick = () => post("microphone", res, data); });
+        stream.getTracks().forEach(t => t.stop()); };
+      rec.start(); $("st").textContent = "Recording…"; setTimeout(() => rec.state !== "inactive" && rec.stop(), 4000);
+    };
+  },
+
+  vibration() {
+    if (!navigator.vibrate) { h(`<div class="card"><h1>Vibration</h1><p>This browser cannot control vibration.</p></div>`);
+      return post("vibration", "unsupported", {}, "automatic", "The browser cannot control the vibration motor."); }
+    h(`<div class="card"><h1>Vibration motor</h1><p>Hold the phone and tap Vibrate.</p>
+       <button class="primary" id="go">Vibrate</button>${verdict("vibration")}</div>`);
+    $("go").onclick = () => navigator.vibrate([500, 200, 500]);
+  },
+
+  async flashlight() {
+    h(`<div class="card"><h1>Flashlight</h1><p>Point the back of the phone away from your eyes and tap Torch on.</p>
+       <button class="primary" id="go">Torch on</button><p id="st" class="muted"></p>${verdict("flashlight")}</div>`);
+    $("go").onclick = async () => {
+      let stream;
+      try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { exact: "environment" } } }); }
+      catch (e) { $("st").textContent = "Camera not available: " + e.name; return; }
+      cleanup.push(() => stream.getTracks().forEach(t => t.stop()));
+      const track = stream.getVideoTracks()[0], caps = track.getCapabilities ? track.getCapabilities() : {};
+      if (!caps.torch) { stream.getTracks().forEach(t => t.stop());
+        return post("flashlight", "unsupported", {}, "automatic", "The browser cannot control the flash on this phone; test it with the torch quick setting."); }
+      await track.applyConstraints({ advanced: [{ torch: true }] });
+      $("st").textContent = "Torch on for 3 seconds…";
+      setTimeout(() => { track.applyConstraints({ advanced: [{ torch: false }] }).catch(() => {});
+        stream.getTracks().forEach(t => t.stop()); $("st").textContent = "Did the flash light up?"; }, 3000);
+    };
+  },
+
+  camera_back() { cameraView("camera_back", "environment", "Rear camera"); },
+  camera_front() { cameraView("camera_front", "user", "Front camera"); },
+};
+
+async function cameraView(test, facing, title) {
+  h(`<div class="card"><h1>${title}</h1><p>Allow camera access. Check focus, spots, cracks and haze.</p>
+     <video id="v" playsinline autoplay muted></video><p id="st" class="muted"></p>${verdict(test)}</div>`);
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { exact: facing } } });
+    cleanup.push(() => stream.getTracks().forEach(t => t.stop()));
+    $("v").srcObject = stream;
+    const s = stream.getVideoTracks()[0].getSettings();
+    $("st").textContent = s.width ? `Preview ${s.width}×${s.height}` : "";
+  } catch (e) {
+    $("st").textContent = e.name === "NotAllowedError" ? "Camera access was refused. Allow it and reopen the test."
+      : `The camera could not start (${e.name}). If other camera apps fail too, tap “Problem”.`;
+  }
+}
+
+// ------------------------------------------------------------ polling
+async function poll() {
+  try {
+    const r = await fetch(BASE + "api/state", { cache: "no-store" }); const s = await r.json();
+    if (s.seq !== current.seq) { current = s; stopAll(); (views[s.test] || views.idle)(); }
+  } catch (e) { /* computer side stopped */ }
+  setTimeout(poll, 700);
+}
+views.idle(); poll();
+</script>
+</body>
+</html>

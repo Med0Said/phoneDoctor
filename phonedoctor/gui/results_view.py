@@ -58,6 +58,7 @@ class ResultsView(QWidget):
     open_scan = Signal()
     compare = Signal()
     liquid_checklist = Signal()
+    hardware_tests = Signal()
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -75,6 +76,8 @@ class ResultsView(QWidget):
             ("Export HTML", self.export_html, True, "Save a self-contained HTML report"),
             ("Export PDF", self.export_pdf, False, "Coming in a later stage"),
             ("Save scan (JSON)", self.save_scan, True, "Save all results and raw data"),
+            ("Hardware tests…", self.hardware_tests, True,
+             "Touchscreen, display, speaker, microphone, cameras, buttons, fingerprint, charging port"),
             ("Liquid checklist…", self.liquid_checklist, True,
              "Check the liquid indicator sticker and answer a few questions"),
             ("Open scan…", self.open_scan, True, "Open a previously saved scan"),
