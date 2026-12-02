@@ -135,3 +135,22 @@ def test_service_call_permission_denied():
 def test_uptime():
     assert parse_uptime("356521.44 1290112.20\n") == 356521.44
     assert parse_uptime("") is None
+
+
+def test_adb_on_pc_preferred_over_bundled(monkeypatch, tmp_path):
+    import phonedoctor.core.adb as adbmod
+    monkeypatch.delenv("PHONEDOCTOR_ADB", raising=False)
+    monkeypatch.setattr(adbmod.shutil, "which", lambda name: None)
+    monkeypatch.setenv("ANDROID_HOME", str(tmp_path / "sdk"))
+    monkeypatch.delenv("ANDROID_SDK_ROOT", raising=False)
+    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "nolocal"))
+    monkeypatch.setattr(adbmod.Path, "home", classmethod(lambda cls: tmp_path / "nohome"))
+    monkeypatch.setattr(adbmod, "bundled_dir", lambda: tmp_path / "bundle")
+    monkeypatch.setattr(adbmod, "app_data_dir", lambda: tmp_path / "data")
+    for d in ("sdk", "bundle"):
+        p = tmp_path / d / "platform-tools" / adbmod.ADB_EXE
+        p.parent.mkdir(parents=True)
+        p.write_text("x")
+    assert adbmod.find_adb() == tmp_path / "sdk" / "platform-tools" / adbmod.ADB_EXE
+    (tmp_path / "sdk" / "platform-tools" / adbmod.ADB_EXE).unlink()
+    assert adbmod.find_adb() == tmp_path / "bundle" / "platform-tools" / adbmod.ADB_EXE

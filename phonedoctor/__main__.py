@@ -86,6 +86,12 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Report {args.html}")
         return _cli_pdf(args.report_from, args.pdf) if args.pdf else 0
 
+    if sys.platform == "win32":  # own taskbar entry/icon instead of python.exe's
+        try:
+            import ctypes
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("PhoneDoctor.App")
+        except (AttributeError, OSError):
+            pass
     try:  # Qt WebEngine must be imported before the QApplication is created
         import PySide6.QtWebEngineCore  # noqa: F401
     except ImportError:
@@ -96,8 +102,16 @@ def main(argv: list[str] | None = None) -> int:
     from .gui.main_window import MainWindow
     from .gui.style import APP_QSS
 
+    from PySide6.QtGui import QIcon
+
+    from .core.paths import bundled_dir
+
     app = QApplication(sys.argv)
     app.setApplicationName(APP_NAME)
+    for icon in (bundled_dir() / "assets" / "phonedoctor.ico", bundled_dir().parent / "assets" / "phonedoctor.ico"):
+        if icon.exists():
+            app.setWindowIcon(QIcon(str(icon)))
+            break
     app.setStyle("Fusion")
     app.setStyleSheet(APP_QSS)
     win = MainWindow(debug=args.debug)

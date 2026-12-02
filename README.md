@@ -227,13 +227,26 @@ don't rely on it); mark root-only checks with `requires_root = True`.
 ## Packaging (Windows)
 
 ```powershell
-.\build.ps1             # dist\PhoneDoctor\PhoneDoctor.exe (folder build, ~565 MB, mostly Qt WebEngine)
-.\build.ps1 -BundleAdb  # also downloads Google's platform-tools and bundles adb
+.\build.ps1                         # dist\PhoneDoctor\PhoneDoctor.exe (folder build)
+.\build.ps1 -BundleAdb              # also bundle Google's adb (downloaded from dl.google.com)
+.\build.ps1 -BundleAdb -Installer   # also dist\PhoneDoctor-Setup-<version>.exe (~150 MB)
 ```
 
-`phonedoctor.spec` also builds on macOS (`.app`) and Linux with `pyinstaller phonedoctor.spec`;
-build on each target OS. Without bundled adb the app uses the one on the PC or offers to download
-it on first run. The packaged app is windowed: CLI flags still work, output goes to the log file.
+The installer needs [Inno Setup 6](https://jrsoftware.org/isinfo.php) on the build PC
+(`winget install JRSoftware.InnoSetup`). It produces a standard setup wizard
+(`installer/phonedoctor.iss`):
+
+- installs to Program Files, or "for me only" without admin rights (the wizard asks);
+- Start-menu shortcut, optional desktop shortcut, entry in *Apps & features* with uninstaller;
+- stops the bundled adb server before upgrading or uninstalling so no files stay locked;
+- silent install for IT use: `PhoneDoctor-Setup-0.1.0.exe /VERYSILENT /CURRENTUSER`.
+
+adb priority: an adb already on the PC (PATH, Android SDK) is used first; the bundled copy is only
+a fallback. Two different adb versions would otherwise keep killing each other's server and disturb
+Android Studio. Scans, reports and logs stay in the user's data folder and are not removed on uninstall.
+
+The icon is drawn by `tools/make_icon.py` (writes `assets/phonedoctor.ico`). `phonedoctor.spec` also
+builds on macOS (`.app`) and Linux with `pyinstaller phonedoctor.spec`; build on each target OS.
 
 ## Design
 

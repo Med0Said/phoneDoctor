@@ -10,6 +10,7 @@ datas = [
     ("phonedoctor/helper_web", "phonedoctor/helper_web"),
     ("phonedoctor/report/templates", "phonedoctor/report/templates"),
     ("phonedoctor/core/data", "phonedoctor/core/data"),
+    ("assets/phonedoctor.ico", "assets"),
 ]
 if os.path.isdir("platform-tools"):
     datas.append(("platform-tools", "platform-tools"))
@@ -28,10 +29,12 @@ exe = EXE(
     pyz, a.scripts, [],
     exclude_binaries=True,
     name="PhoneDoctor",
+    icon="assets/phonedoctor.ico",
+    version="version_info.txt",
     console=False,          # GUI app; the CLI flags still work (output goes to the log file)
     disable_windowed_traceback=False,
 )
 coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False, name="PhoneDoctor")
 
 if sys.platform == "darwin":
-    app = BUNDLE(coll, name="PhoneDoctor.app", bundle_identifier="app.phonedoctor")
+    app = BUNDLE(coll, name="PhoneDoctor.app", icon=None, bundle_identifier="app.phonedoctor")

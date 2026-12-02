@@ -54,6 +54,12 @@ class DeviceUnauthorized(AdbError):
 
 
 def _candidate_paths() -> list[Path]:
+    """adb already on the PC first, our own copies last.
+
+    Two different adb versions fight over the one background server (each kills the
+    other's), which would disrupt Android Studio and other tools, so a bundled or
+    downloaded adb is only used when the PC has none.
+    """
     cands: list[Path] = []
     env = os.environ.get("PHONEDOCTOR_ADB")
     if env:
@@ -61,8 +67,6 @@ def _candidate_paths() -> list[Path]:
     which = shutil.which("adb")
     if which:
         cands.append(Path(which))
-    cands.append(app_data_dir() / "platform-tools" / ADB_EXE)
-    cands.append(bundled_dir() / "platform-tools" / ADB_EXE)
     for var in ("ANDROID_HOME", "ANDROID_SDK_ROOT"):
         if os.environ.get(var):
             cands.append(Path(os.environ[var]) / "platform-tools" / ADB_EXE)
@@ -72,6 +76,8 @@ def _candidate_paths() -> list[Path]:
         cands.append(Path.home() / "Library" / "Android" / "sdk" / "platform-tools" / ADB_EXE)
     else:
         cands.append(Path.home() / "Android" / "Sdk" / "platform-tools" / ADB_EXE)
+    cands.append(app_data_dir() / "platform-tools" / ADB_EXE)
+    cands.append(bundled_dir() / "platform-tools" / ADB_EXE)
     return cands
 
 

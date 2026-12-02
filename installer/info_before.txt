@@ -1,0 +1,10 @@
+PhoneDoctor checks the health of an Android phone connected by USB.
+
+It only reads information from the phone: it never changes settings, deletes data
+or installs anything on it. The optional hardware tests open a temporary page in
+the phone's browser, and only after you agree.
+
+Before scanning, enable Developer options and USB debugging on the phone and
+accept the "Allow USB debugging?" prompt. The app shows step-by-step help.
+
+Your scans, reports and logs stay on this computer.
